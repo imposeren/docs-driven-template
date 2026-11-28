@@ -28,7 +28,8 @@ The **application architecture** is added as behavior and scenario docs are writ
 
 - [docs-tooling.md](docs-tooling.md) — How docs are checked, rendered with per-doc history, and served, by docspecsite.
 - [quality-gate.md](quality-gate.md) — review before commit, prek hooks on commit, CI after push.
-- [dev-environment.md](dev-environment.md) — docker compose as the single entry point; host requirements.
+{% if uses_ruff_base %}- [ruff-rules.md](ruff-rules.md) — The Ruff rules every Python file is checked against, from the template's Ruff base, and what the project may change in its own `pyproject.toml`.
+{% endif %}- [dev-environment.md](dev-environment.md) — docker compose as the single entry point; host requirements.
 - [versioning.md](versioning.md) — Release versions (SemVer tied to the public interface) and where they are defined.
 - [decisions/](decisions/index.md) — Architecture decision records ([ADRs](../meta/glossary.md#adr)).
 - [components.md](components.md) — The list of components (front-matter values and path segments).

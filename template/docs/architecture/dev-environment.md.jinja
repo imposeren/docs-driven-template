@@ -9,6 +9,10 @@ components: [dev-environment]
 tags: [docker, compose, local-dev]
 related:
   - architecture/decisions/BASE-0003-docker-compose-as-entry-point.md
+{#- PYCHK-0001 is linked only from the Dependency cooldown section, so it is related only with the uv cooldown. #}
+{%- if uses_uv_cooldown %}
+  - architecture/decisions/PYCHK-0001-prebuilt-python-checks.md
+{%- endif %}
   - architecture/docs-tooling.md
   - guides/contributor-setup.md
 ---
@@ -26,6 +30,33 @@ Rationale: [BASE-0003](decisions/BASE-0003-docker-compose-as-entry-point.md) (an
 | Docker Engine + Compose v2 | yes | Runs everything. |
 | git | yes | Source and doc versions. |
 | prek | yes, for contributors | Commit hooks ([quality-gate.md](quality-gate.md)). |
+{%- if uses_uv_cooldown %}
+
+## Dependency cooldown
+
+The project's `pyproject.toml` sets two keys under `[tool.uv]` ([PYCHK-0001](decisions/PYCHK-0001-prebuilt-python-checks.md)):
+
+```toml
+[tool.uv]
+required-version = ">={{ uv_version }}"
+exclude-newer = "{{ uv_cooldown_days }} days"
+```
+
+- `exclude-newer = "{{ uv_cooldown_days }} days"`: `uv lock` takes only package versions uploaded to the index at least {{ uv_cooldown_days }} days before it resolves, for direct and transitive dependencies ([uv docs at tag {{ uv_version }}, "Dependency cooldowns"](https://github.com/astral-sh/uv/blob/{{ uv_version }}/docs/concepts/resolution.md#dependency-cooldowns)).
+  `uv.lock` records the span (`exclude-newer-span = "P{{ uv_cooldown_days }}D"` under `[options]`), not a date, so `uv lock --check` stays satisfied as time passes; uv resolves again only on `--upgrade`, `--refresh` or a changed requirement.
+  Whatever installs from the lock (`uv sync`, the project's containers, CI) gets what the lock holds.
+- `required-version = ">={{ uv_version }}"`: {{ uv_version }} is the uv version the commit hooks pin, with which the cooldown was checked.
+  An older uv, from 0.9.17 on, stops with uv's version error instead of locking.
+  uv before 0.9.17 cannot read the span: it only warns that it cannot parse `pyproject.toml`'s settings, ignores the floor with them, and locks without the cooldown; the `uv-lock` commit hook ([quality-gate.md](quality-gate.md#prek-on-commit)) then reports the lock as out of date.
+
+The lock is written with the uv that the `uv-lock` hook pins, so uv on the host stays optional: `prek exec uv-lock -- uv lock`.
+The same form runs any other uv command, such as `prek exec uv-lock -- uv lock --upgrade`.
+A new project writes its first lock this way, after setting `requires-python` in `pyproject.toml` to its Python version; the `uv-lock` hook fails until `uv.lock` exists.
+
+A release needed sooner (a security fix, or a requirement only a newer version meets) is let through for its package alone with an `exclude-newer-package` entry under `[tool.uv]` that gives a shorter duration, e.g. `exclude-newer-package = { setuptools = "2 days" }`, not `false`, which would lift the cooldown for that package for good.
+The entry is removed in the first `uv lock --upgrade` after that release is older than {{ uv_cooldown_days }} days.
+Nothing removes it automatically; exemptions are rare enough to track by hand.
+{%- endif %}
 
 ## Services
 

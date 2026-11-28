@@ -29,3 +29,8 @@ CLAUDE.local.md
 
 # Local direnv setup, such as the project's tools first on the PATH
 /.envrc
+{%- if uses_python %}
+
+# Python bytecode
+__pycache__/
+{%- endif %}

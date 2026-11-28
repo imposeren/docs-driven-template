@@ -1,0 +1,34 @@
+[project]
+name = "{{ python_project_name }}"
+version = "0.1.0"
+requires-python = ">=3.14" # the project's Python; edit before the first lock
+dependencies = []
+{%- set dev_pins = [] %}
+{%- if uses_pyrefly_check %}{% set dev_pins = dev_pins + [("pyrefly", pyrefly_version)] %}{% endif %}
+{%- if uses_ruff_base %}{% set dev_pins = dev_pins + [("ruff", ruff_version)] %}{% endif %}
+{%- if dev_pins %}
+
+[dependency-groups]
+dev = [
+{%- for name, version in dev_pins %}
+    "{{ name }}=={{ version }}",
+{%- endfor %}
+]
+{%- endif %}
+{%- if uses_uv_cooldown %}
+
+[tool.uv]
+required-version = ">={{ uv_version }}"
+exclude-newer = "{{ uv_cooldown_days }} days"
+{%- endif %}
+{%- if uses_ruff_base %}
+
+[tool.ruff]
+# Rules come from ruff-base.toml; what a project may set here: docs/architecture/ruff-rules.md.
+extend = "ruff-base.toml"
+{%- endif %}
+{%- if uses_pyrefly_check %}
+
+[tool.pyrefly]
+preset = "strict"
+{%- endif %}

@@ -14,6 +14,10 @@ _exclude:
   - .DS_Store
   - .svn
   - "{% if not uses_pyrefly %}/docs/architecture/decisions/PYRF-0001-pyrefly-language-server.md{% endif %}"
+  - "{% if not uses_ruff_base %}/ruff-base.toml{% endif %}"
+  - "{% if not uses_ruff_base %}/docs/architecture/ruff-rules.md{% endif %}"
+  - "{% if not uses_python_checks %}/docs/architecture/decisions/PYCHK-0001-prebuilt-python-checks.md{% endif %}"
+  - "{% if not uses_python %}/pyproject.toml{% endif %}"
   - "{% if not has_language_servers %}/.claude/settings.json{% endif %}"
 # Files a project owns once it exists: created from the template, never overwritten by a later copy or update,
 # so they also never receive template changes (see README.md, "Update a project").
@@ -23,6 +27,7 @@ _skip_if_exists:
   - README.md
   - compose.yaml
   - .pre-commit-config.yaml
+  - pyproject.toml
   - docs/index.md
   - docs/behavior/index.md
   - docs/scenarios/index.md
@@ -77,38 +82,127 @@ other_languages:
   validator: >-
     {% set names = other_languages.lower().replace(' ', '').split(',') %}{% if '|' in other_languages %}Leave out "|".{% elif names | select('in', ['python', 'typescript', 'javascript', 'html', 'css']) | list %}Choose Python, TypeScript, JavaScript, HTML or CSS in the languages question instead.{% endif %}
 
+# Computed, not asked: the uv dependency cooldown in days (PYCHK-0001): uv ignores releases younger than this.
+uv_cooldown_days:
+  type: int
+  when: false
+  default: 14
+
+# Computed, not asked: whether Python is one of the project's languages.
+uses_python:
+  type: bool
+  when: false
+  default: "{{ 'python' in languages }}"
+
+# Computed, not asked: whether TypeScript/JavaScript is one of the project's languages.
+uses_typescript_javascript:
+  type: bool
+  when: false
+  default: "{{ 'typescript-javascript' in languages }}"
+
+# The default ticks all checks for a project new to Python.
+# Relies on undocumented Copier behavior: a default sees the recorded or --data-passed answer of a later question
+# (python_language_server), and an unanswered one is undefined. So a new Python project (python_language_server not
+# answered yet) gets all checks ticked, and a project that already has a language-server answer (an update, or a copy
+# passing one) gets none. Copier 9.19.1 gives a default nothing that tells a copy from an update (_commit,
+# _copier_conf and _copier_phase are equal in both), so no explicit test is possible. The update samples in
+# scripts/check-sample-project.sh pin this (tried with Copier 9.19.1). Caveat: an answer for python_language_server
+# from a user-level Copier `defaults:` entry or a --data-file also counts as an answer, and then nothing is ticked.
+# (A separate computed flag for this condition did not work: Copier evaluated it as false in a copy too.)
+python_checks:
+  type: str
+  multiselect: true
+  help: Prebuilt Python checks to add to the project
+  when: "{{ uses_python }}"
+  choices:
+    Ruff lint and format, with the template's rule set: ruff
+    Pyrefly strict type check (also selects Pyrefly's language server): pyrefly
+    uv {{ uv_cooldown_days }}-day dependency cooldown and lock check: uv-cooldown
+  default: "{{ ['ruff', 'pyrefly', 'uv-cooldown'] if uses_python and python_language_server is not defined else [] }}"
+
+# Computed, not asked: whether the project ticked the Pyrefly check (PYCHK-0001).
+uses_pyrefly_check:
+  type: bool
+  when: false
+  default: "{{ uses_python and 'pyrefly' in python_checks }}"
+
 python_language_server:
   type: str
   help: Language server agents use for Python
-  when: "{{ 'python' in languages }}"
+  when: "{{ uses_python }}"
   choices:
     Anthropic's pyright-lsp (Pyright): official
     pyrefly-lsp, for projects that type-check with Pyrefly (PYRF-0001): pyrefly
-  default: official
+  default: "{{ 'pyrefly' if uses_pyrefly_check else 'official' }}"
+  validator: "{% if python_language_server == 'official' and uses_pyrefly_check %}The Pyrefly check needs Pyrefly's language server (PYRF-0001): choose pyrefly-lsp, or untick the Pyrefly check.{% endif %}"
 
 # Computed, not asked: whether any chosen language has a language-server plugin.
 has_language_servers:
   type: bool
   when: false
-  default: "{{ 'python' in languages or 'typescript-javascript' in languages }}"
+  default: "{{ uses_python or uses_typescript_javascript }}"
 
 # Computed, not asked: whether the project uses the Pyrefly option (PYRF-0001).
 uses_pyrefly:
   type: bool
   when: false
-  default: "{{ 'python' in languages and python_language_server == 'pyrefly' }}"
+  default: "{{ uses_python and python_language_server == 'pyrefly' }}"
+
+# Computed, not asked: which prebuilt Python checks the project ticked (PYCHK-0001).
+uses_ruff_base:
+  type: bool
+  when: false
+  default: "{{ uses_python and 'ruff' in python_checks }}"
+
+uses_uv_cooldown:
+  type: bool
+  when: false
+  default: "{{ uses_python and 'uv-cooldown' in python_checks }}"
+
+# Whether any prebuilt Python check is ticked.
+uses_python_checks:
+  type: bool
+  when: false
+  default: "{{ uses_ruff_base or uses_pyrefly_check or uses_uv_cooldown }}"
+
+# The template's Ruff pin, written once: the base's header and floor and the docs text use it.
+# Pins are raised only to a release at least 14 days old.
+ruff_version:
+  type: str
+  when: false
+  default: "0.17.3"
+
+# The tool pins of the starter pyproject.toml and the hook blocks (PYCHK-0001); raised only to a release at least
+# 14 days old. The Pyrefly pin is also the hook repo's rev.
+pyrefly_version:
+  type: str
+  when: false
+  default: "1.4.0"
+
+uv_version:
+  type: str
+  when: false
+  default: "0.13.7"
+
+# Computed, not asked: the project's name as a Python package name (lowercase letters, digits and hyphens).
+# Runs of other characters (non-ASCII letters included) become one hyphen, the ends are trimmed, and an empty
+# result becomes python-project.
+python_project_name:
+  type: str
+  when: false
+  default: "{{ (project_name.lower() | regex_replace('[^a-z0-9]+', '-') | regex_replace('^-+|-+$', '')) or 'python-project' }}"
 
 # Computed, not asked: the prefixes of all the template's ADRs; an option's prefix comes with that option.
 template_adr_prefixes:
   type: yaml
   when: false
-  default: "[BASE, PYRF]"
+  default: "[BASE, PYRF, PYCHK]"
 
 # Computed, not asked: the template ADR prefixes this project holds (BASE, plus those of its chosen options).
 external_adr_prefixes:
   type: yaml
   when: false
-  default: "{{ ['BASE'] + (['PYRF'] if uses_pyrefly else []) }}"
+  default: "{{ ['BASE'] + (['PYRF'] if uses_pyrefly else []) + (['PYCHK'] if uses_python_checks else []) }}"
 
 docspecsite_version:
   type: str
