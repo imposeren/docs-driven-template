@@ -6,14 +6,12 @@
 # Local and personal files
 .env
 .env.*
-/notes/
 CLAUDE.local.md
 .claude/settings.local.json
 
 # Files the template's .gitignore.jinja ignores in rendered projects; they stay ignored under template/ here
 /template/.claude/settings.local.json
 /template/.claude/design-rules/where.md
-/template/notes/
 /template/site/
 /template/.docspecsite-cache/
 /template/.envrc
