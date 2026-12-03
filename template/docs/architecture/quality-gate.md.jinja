@@ -33,7 +33,7 @@ Rationale: [BASE-0002](decisions/BASE-0002-quality-gate-no-mistakes-and-prek.md)
 | -- | -- | -- |
 | `docs-check` | `docspecsite check --staged`, from docspecsite's repo at the pinned version ([docs-tooling.md](docs-tooling.md)), on every commit (a commit that only deletes a doc stages no file for a filter to match) | Front matter, links, indexes, vocabulary, and rejects staged `D`/`R` changes under `docs/` ([meta/versioning.md](../meta/versioning.md#no-delete-no-rename)). |
 | `mdformat` | mdformat on Markdown, with compact tables and front matter passed through ([BASE-0004](decisions/BASE-0004-mdformat-for-markdown.md)); settings in `.mdformat.toml`; skips the doc templates in `docs/meta/templates/` and a branch's working notes in `notes/` ([meta/structure.md](../meta/structure.md#outside-docs)), which are not docs | Consistent Markdown; never re-wraps lines. |
-| `no-fixed-config-dir` | a pattern check over text files | The Claude Code config directory is written as `${CLAUDE_CONFIG_DIR:-~/.claude}`, never as a fixed path. |
+| `no-fixed-config-dir` | a pattern check over text files; skips a branch's working notes in `notes/` | The Claude Code config directory is written as `${CLAUDE_CONFIG_DIR:-~/.claude}`, never as a fixed path. |
 {%- if uses_ruff_base %}
 | `ruff-check`, `ruff-format` | Ruff lint with `--fix`, then Ruff format, from Astral's `ruff-pre-commit` repo at the Ruff version pinned in `.pre-commit-config.yaml` ({{ ruff_version }}, kept equal to the `ruff` pin in `pyproject.toml`); rules in `ruff-base.toml`, which `[tool.ruff]` in `pyproject.toml` extends ([ruff-rules.md](ruff-rules.md), [PYCHK-0001](decisions/PYCHK-0001-prebuilt-python-checks.md)) | Python style and common bugs; lint fixes what it safely can. |
 {%- endif %}
