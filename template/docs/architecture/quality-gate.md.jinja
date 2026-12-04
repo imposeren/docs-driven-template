@@ -55,7 +55,8 @@ A project adds the hooks for its own languages (linters, formatters, type checke
 Where hooks run:
 
 {% if uses_python_checks -%}
-{%- set prek_tools = (['Ruff'] if uses_ruff_base else []) + (['Pyrefly'] if uses_pyrefly_check else []) + (['uv (for `uv-lock`)'] if uses_uv_cooldown else []) -%}
+{%- set uv_tool = 'uv (for `uv-lock`)' -%}
+{%- set prek_tools = (['Ruff'] if uses_ruff_base else []) + (['Pyrefly'] if uses_pyrefly_check else []) + ([uv_tool] if uses_uv_cooldown else []) -%}
 - {{ prek_tools | join(', ') }} and mdformat run in environments that prek creates and pins itself; `docs-check` is defined in docspecsite's repo, and prek installs it at the pinned version. None of them needs anything on the host.
 {% else -%}
 - mdformat runs in an environment that prek creates and pins itself; `docs-check` is defined in docspecsite's repo, and prek installs it at the pinned version. Neither needs anything on the host.

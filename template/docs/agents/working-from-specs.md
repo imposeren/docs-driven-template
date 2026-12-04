@@ -2,7 +2,7 @@
 title: Working from specs
 summary: How agents (and people) design new work with the user, prepare a task brief from the specs, turn specified docs into code, write or change specs, and record technical decisions as ADRs.
 layer: agents
-status: [implemented, specified]
+status: implemented
 components: [agents]
 tags: [agents, workflow, adr, project-management]
 related:
@@ -107,8 +107,6 @@ Use the `/new-doc` skill (Claude Code) or copy a [template](../meta/templates/in
 Write its text as [Writing and editing doc text](#writing-and-editing-doc-text) says.
 
 ## Writing and editing doc text
-
-> **Not built yet.** The pinned docspecsite release does not report the `text.sentences-per-line`, `text.line-length` and `doc.size` warning kinds yet.
 
 Follow these steps whenever you write or edit a doc.
 

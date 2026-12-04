@@ -58,10 +58,12 @@ Other files, such as `.gitignore`, `docspecsite.toml` and `.claude/settings.json
 After an update that changes the base, run `ruff check` and fix its new findings in a commit of their own; when Ruff stops with "Required version … does not match the running version", raise the project's two Ruff pins (the dev group in `pyproject.toml` and the hook `rev` in `.pre-commit-config.yaml`) first.
 Later Pyrefly, uv and hook changes and other pin bumps do not reach an existing project; the release notes list them to carry over by hand.
 An ADR is never deleted: when the project drops an option, such as Pyrefly, supersede the option's ADR instead of letting the update remove it.
-Two changes need a manual fix after every update:
+Some changes need a manual fix after an update:
 
 - the template docs (`docs/meta/`, `docs/agents/`) arrive with the template's `status`, which follows what the pinned docspecsite release builds; where the project's own status differs (docspecsite itself builds ahead of its last release), set it back;
 - template files the project deleted, such as an unused `docs/reference/` section, come back; delete them again.
+
+- the update to v0.6.0 raises the project's recorded docspecsite pin, because Copier keeps a project's recorded answers otherwise: run `uvx copier==9.19.1 update --data docspecsite_version=v0.4.0`.
 
 Review the result and commit it like any change.
 

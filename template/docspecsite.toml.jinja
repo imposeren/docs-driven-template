@@ -4,3 +4,6 @@ adr-prefix = {{ adr_prefix | tojson }}
 external-adr-prefixes = {{ external_adr_prefixes | tojson }}
 {% if repo_url %}source-url = {{ repo_url | tojson }}
 {% endif %}
+# Warnings of this level or above fail the check (docs/behavior/check-warnings.md).
+[check]
+fail-on = 3
