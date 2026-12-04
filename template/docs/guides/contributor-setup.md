@@ -35,7 +35,8 @@ Why the setup looks like this: [architecture/dev-environment.md](../architecture
 - Commit as usual; the hooks run automatically.
 - Before committing, get the change reviewed against its docs ([architecture/quality-gate.md](../architecture/quality-gate.md#review-before-commit)).
 - Push to `origin` as usual; CI runs the checks again.
-- To read the docs as a site: `docker compose run --rm docs-build && docker compose up docs-serve`, then open http://127.0.0.1:8071. `docker compose run --rm docs build --include-worktree` shows uncommitted edits.
+- To read the docs as a site: `docker compose run --rm docs-build && docker compose up docs-serve`, then open http://127.0.0.1:8071.
+  `docker compose run --rm docs build --include-worktree` shows uncommitted edits.
 - After an interactive rebase, run `prek run --from-ref <base> --to-ref HEAD`: rebases don't run the commit hooks.
 
 ## Check that it worked

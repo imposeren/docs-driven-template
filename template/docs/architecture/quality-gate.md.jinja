@@ -27,23 +27,38 @@ Rationale: [BASE-0002](decisions/BASE-0002-quality-gate-no-mistakes-and-prek.md)
 
 ## prek (on commit)
 
-[prek](https://github.com/j178/prek) is a fast, drop-in reimplementation of `pre-commit` and reads the standard `.pre-commit-config.yaml`. Hooks:
+[prek](https://github.com/j178/prek) is a fast, drop-in reimplementation of `pre-commit` and reads the standard `.pre-commit-config.yaml`.
+Hooks:
 
 | Hook | Runs | Purpose |
 | -- | -- | -- |
-| `docs-check` | `docspecsite check --staged`, from docspecsite's repo at the pinned version ([docs-tooling.md](docs-tooling.md)), on every commit (a commit that only deletes a doc stages no file for a filter to match) | Front matter, links, indexes, vocabulary, and rejects staged `D`/`R` changes under `docs/` ([meta/versioning.md](../meta/versioning.md#no-delete-no-rename)). |
-| `mdformat` | mdformat on Markdown, with compact tables and front matter passed through ([BASE-0004](decisions/BASE-0004-mdformat-for-markdown.md)); settings in `.mdformat.toml`; skips the doc templates in `docs/meta/templates/` and a branch's working notes in `notes/` ([meta/structure.md](../meta/structure.md#outside-docs)), which are not docs | Consistent Markdown; never re-wraps lines. |
+| `docs-check` | `docspecsite check --staged`, from docspecsite's repo at the pinned version ([docs-tooling.md](docs-tooling.md)), on every commit | Front matter, links, indexes, vocabulary, and rejects staged `D`/`R` changes under `docs/` ([meta/versioning.md](../meta/versioning.md#no-delete-no-rename)). |
+| `mdformat` | mdformat on Markdown, with compact tables and front matter passed through ([BASE-0004](decisions/BASE-0004-mdformat-for-markdown.md)); settings in `.mdformat.toml` | Consistent Markdown; never re-wraps lines. |
 | `no-fixed-config-dir` | a pattern check over text files; skips a branch's working notes in `notes/` | The Claude Code config directory is written as `${CLAUDE_CONFIG_DIR:-~/.claude}`, never as a fixed path. |
 {%- if uses_ruff_base %}
-| `ruff-check`, `ruff-format` | Ruff lint with `--fix`, then Ruff format, from Astral's `ruff-pre-commit` repo at the Ruff version pinned in `.pre-commit-config.yaml` ({{ ruff_version }}, kept equal to the `ruff` pin in `pyproject.toml`); rules in `ruff-base.toml`, which `[tool.ruff]` in `pyproject.toml` extends ([ruff-rules.md](ruff-rules.md), [PYCHK-0001](decisions/PYCHK-0001-prebuilt-python-checks.md)) | Python style and common bugs; lint fixes what it safely can. |
+| `ruff-check`, `ruff-format` | Ruff lint with `--fix`, then Ruff format; rules in `ruff-base.toml`, which `[tool.ruff]` in `pyproject.toml` extends ([ruff-rules.md](ruff-rules.md), [PYCHK-0001](decisions/PYCHK-0001-prebuilt-python-checks.md)) | Python style and common bugs; lint fixes what it safely can. |
 {%- endif %}
 {%- if uses_pyrefly_check %}
-| `pyrefly-check` | Pyrefly in strict mode (`preset = "strict"` under `[tool.pyrefly]` in `pyproject.toml`), from the `pyrefly-pre-commit` repo at the Pyrefly version pinned in `.pre-commit-config.yaml` ({{ pyrefly_version }}, kept equal to the `pyrefly` pin in `pyproject.toml`) ([PYCHK-0001](decisions/PYCHK-0001-prebuilt-python-checks.md)) | Python types. |
+| `pyrefly-check` | Pyrefly in strict mode (`preset = "strict"` under `[tool.pyrefly]` in `pyproject.toml`) ([PYCHK-0001](decisions/PYCHK-0001-prebuilt-python-checks.md)) | Python types. |
 {%- endif %}
 {%- if uses_uv_cooldown %}
-| `uv-lock` | `uv lock --check`, from Astral's `uv-pre-commit` repo at the uv version pinned in `.pre-commit-config.yaml` ({{ uv_version }}), when `pyproject.toml`, `uv.lock` or `uv.toml` at the repository root is staged; settings under `[tool.uv]` in `pyproject.toml` ([PYCHK-0001](decisions/PYCHK-0001-prebuilt-python-checks.md)) | `uv.lock` matches `pyproject.toml`, dependency cooldown included ([dev-environment.md](dev-environment.md#dependency-cooldown)). |
+| `uv-lock` | `uv lock --check`, when `pyproject.toml`, `uv.lock` or `uv.toml` at the repository root is staged; settings under `[tool.uv]` in `pyproject.toml` ([PYCHK-0001](decisions/PYCHK-0001-prebuilt-python-checks.md)) | `uv.lock` matches `pyproject.toml`, dependency cooldown included ([dev-environment.md](dev-environment.md#dependency-cooldown)). |
 {%- endif %}
 | standard hygiene | prek's built-in hooks: trailing whitespace, EOF newline, YAML validity, large files |  |
+
+Hook details:
+
+- `docs-check` runs on every commit, because a commit that only deletes a doc stages no file for a filter to match.
+- `mdformat` skips the doc templates in `docs/meta/templates/` and a branch's working notes in `notes/` ([meta/structure.md](../meta/structure.md#outside-docs)), which are not docs.
+{%- if uses_ruff_base %}
+- `ruff-check` and `ruff-format` come from Astral's `ruff-pre-commit` repo at the Ruff version pinned in `.pre-commit-config.yaml` ({{ ruff_version }}, kept equal to the `ruff` pin in `pyproject.toml`).
+{%- endif %}
+{%- if uses_pyrefly_check %}
+- `pyrefly-check` comes from the `pyrefly-pre-commit` repo at the Pyrefly version pinned in `.pre-commit-config.yaml` ({{ pyrefly_version }}, kept equal to the `pyrefly` pin in `pyproject.toml`).
+{%- endif %}
+{%- if uses_uv_cooldown %}
+- `uv-lock` comes from Astral's `uv-pre-commit` repo at the uv version pinned in `.pre-commit-config.yaml` ({{ uv_version }}).
+{%- endif %}
 
 {% if uses_python_checks -%}
 The Python hooks come with the template's prebuilt Python checks ([PYCHK-0001](decisions/PYCHK-0001-prebuilt-python-checks.md)).
@@ -57,9 +72,11 @@ Where hooks run:
 {% if uses_python_checks -%}
 {%- set uv_tool = 'uv (for `uv-lock`)' -%}
 {%- set prek_tools = (['Ruff'] if uses_ruff_base else []) + (['Pyrefly'] if uses_pyrefly_check else []) + ([uv_tool] if uses_uv_cooldown else []) -%}
-- {{ prek_tools | join(', ') }} and mdformat run in environments that prek creates and pins itself; `docs-check` is defined in docspecsite's repo, and prek installs it at the pinned version. None of them needs anything on the host.
+- {{ prek_tools | join(', ') }} and mdformat run in environments that prek creates and pins itself; `docs-check` is defined in docspecsite's repo, and prek installs it at the pinned version.
+  None of them needs anything on the host.
 {% else -%}
-- mdformat runs in an environment that prek creates and pins itself; `docs-check` is defined in docspecsite's repo, and prek installs it at the pinned version. Neither needs anything on the host.
+- mdformat runs in an environment that prek creates and pins itself; `docs-check` is defined in docspecsite's repo, and prek installs it at the pinned version.
+  Neither needs anything on the host.
 {% endif -%}
 {% if uses_pyrefly_check -%}
 - The `pyrefly-check` hook sees only the standard library and the project's own code: prek's environment for it holds Pyrefly alone, not the project's dependencies.
@@ -73,7 +90,8 @@ Hooks run on what a commit stages.
 ## Review (before commit)
 
 Every change is reviewed against the docs it implements before it is committed: does the code do what its `specified` docs say, are statuses honest (`specified` → `implemented`), and does nothing contradict an `implemented` doc ([agents/working-from-specs.md](../agents/working-from-specs.md)).
-Agent work gets two agent reviews, each in a fresh context: a spec review against the docs it implements, and a code review of the code itself (in Claude Code, `/code-review` or an equivalent review skill), as [step 6 of implementing a doc](../agents/working-from-specs.md#implementing-a-specified-doc) describes; then the maintainer's review. Nothing is committed before all of them.
+Agent work gets two agent reviews, each in a fresh context: a spec review against the docs it implements, and a code review of the code itself (in Claude Code, `/code-review` or an equivalent review skill), as [step 6 of implementing a doc](../agents/working-from-specs.md#implementing-a-specified-doc) describes; then the maintainer's review.
+Nothing is committed before all of them.
 A change that alters behavior is also checked live — the changed command or endpoint is run and its output inspected — not only through its tests.
 
 Pushing goes straight to `origin`; there is no separate push gate.

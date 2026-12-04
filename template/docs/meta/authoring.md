@@ -132,13 +132,18 @@ The check reports a nested parenthesis as the `text.nested-parentheses` warning 
   Concepts, capabilities, rules, limits.
   Test: could a non-developer user review it?
   Exact encodings go to a list, a table or scenario cases, not into running prose.
-- **scenarios** — Gherkin in ```` ```gherkin ```` blocks. One `Feature` per doc (or per section), one behavior per `Scenario`, actor stated in each. Each `Feature`'s intro, the text before its block, links the section of the behavior or ui doc whose rule it gives cases for ([lifecycle.md](lifecycle.md#scenario-docs)). Use `Background` for shared setup and `Scenario Outline` + `Examples` for variations. Steps describe *what*, not *how* ("When I place the order", not "When I click the blue button").
+- **scenarios** — Gherkin in ```` ```gherkin ```` blocks.
+  One `Feature` per doc (or per section), one behavior per `Scenario`, actor stated in each.
+  Each `Feature`'s intro, the text before its block, links the section of the behavior or ui doc whose rule it gives cases for ([lifecycle.md](lifecycle.md#scenario-docs)).
+  Use `Background` for shared setup and `Scenario Outline` + `Examples` for variations.
+  Steps describe *what*, not *how* ("When I place the order", not "When I click the blue button").
 - **architecture** — technical, with reasoning.
   It names the parts that carry a design decision and leaves a full catalogue of classes or modules to the code reference.
   Diagrams as Mermaid code blocks.
   Decisions as ADRs ([architecture decision records](glossary.md#adr)); design docs link to the ADRs that justify them.
 - **ui** — what the user sees: screens, flows, layout; diagrams as Mermaid or committed images. No implementation details.
-- **guides** — imperative, numbered steps with exact commands, what success looks like, and how to undo. Link to architecture for the *why*.
+- **guides** — imperative, numbered steps with exact commands, what success looks like, and how to undo.
+  Link to architecture for the *why*.
 - **agents** — imperative and short.
   Rules first, explanations after.
 - **docstrings** (shown in the reference layer) — the contract of the code element: what, inputs, outputs, errors, and `Docs:` links to the spec it implements.

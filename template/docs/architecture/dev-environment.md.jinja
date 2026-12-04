@@ -65,7 +65,10 @@ Nothing removes it automatically; exemptions are rare enough to track by hand.
 | `docs` | `docs` (run-once) | Any `docspecsite` command, e.g. `docker compose run --rm docs list --status specified`; built from docspecsite's repo at the pinned tag ([docs-tooling.md](docs-tooling.md#version)). |
 | `docs-check` | `docs` (run-once) | `docspecsite check` |
 | `docs-build` | `docs` (run-once) | `docspecsite build` → `./site` |
-| `docs-serve` | `docs` | Pinned official Caddy image (`caddy:2.11.8`) serving `./site` with `docker/docs-serve/Caddyfile`, both from the repo mounted read-only (so Docker never creates a root-owned `./site`, and an edited Caddyfile is picked up after a restart), published on the host as **`127.0.0.1:8071`**; pages are sent with `Cache-Control: no-cache`, so a normal reload shows a rebuilt site. |
+| `docs-serve` | `docs` | Pinned official Caddy image (`caddy:2.11.8`) serving `./site` with `docker/docs-serve/Caddyfile`, published on the host as **`127.0.0.1:8071`**. |
+
+`docs-serve` takes `./site` and the Caddyfile from the repo mounted read-only, so Docker never creates a root-owned `./site`, and an edited Caddyfile is picked up after a restart.
+It sends pages with `Cache-Control: no-cache`, so a normal reload shows a rebuilt site.
 
 A project adds its own services (application, database, tools) to the same file.
 
