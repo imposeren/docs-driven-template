@@ -32,7 +32,7 @@ Hooks:
 
 | Hook | Runs | Purpose |
 | -- | -- | -- |
-| `docs-check` | `docspecsite check --staged`, from docspecsite's repo at the pinned version ([docs-tooling.md](docs-tooling.md)), on every commit | Front matter, links, indexes, vocabulary, and rejects staged `D`/`R` changes under `docs/` ([meta/versioning.md](../meta/versioning.md#no-delete-no-rename)). |
+| `docs-check` | `docspecsite check`, from docspecsite's repo at the pinned version ([docs-tooling.md](docs-tooling.md)), on every commit | Front matter, links, indexes, vocabulary. |
 | `mdformat` | mdformat on Markdown, with compact tables and front matter passed through ([BASE-0004](decisions/BASE-0004-mdformat-for-markdown.md)); settings in `.mdformat.toml` | Consistent Markdown; never re-wraps lines. |
 | `no-fixed-config-dir` | a pattern check over text files; skips a branch's working notes in `notes/` | The Claude Code config directory is written as `${CLAUDE_CONFIG_DIR:-~/.claude}`, never as a fixed path. |
 {%- if uses_ruff_base %}
@@ -48,7 +48,7 @@ Hooks:
 
 Hook details:
 
-- `docs-check` runs on every commit, because a commit that only deletes a doc stages no file for a filter to match.
+- `docs-check` runs on every commit, with no file filter; [docspecsite's distribution.md](https://github.com/imposeren/docspecsite/blob/main/docs/architecture/distribution.md#prek-hook) says why.
 - `mdformat` skips the doc templates in `docs/meta/templates/` and a branch's working notes in `notes/` ([meta/structure.md](../meta/structure.md#outside-docs)), which are not docs.
 {%- if uses_ruff_base %}
 - `ruff-check` and `ruff-format` come from Astral's `ruff-pre-commit` repo at the Ruff version pinned in `.pre-commit-config.yaml` ({{ ruff_version }}, kept equal to the `ruff` pin in `pyproject.toml`).
