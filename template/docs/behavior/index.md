@@ -1,5 +1,5 @@
 ---
-title: What the system does
+title: Behavior
 summary: Plain-language overview of the product — what people can do with it and why; not written yet beyond this outline.
 layer: behavior
 status: draft
@@ -10,7 +10,7 @@ related:
   - architecture/index.md
 ---
 
-# What the system does
+# Behavior
 
 `<Two to five sentences, in plain language: what people can do with the product, and why it matters to them.>`
 

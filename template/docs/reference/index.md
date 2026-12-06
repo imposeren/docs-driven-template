@@ -1,5 +1,5 @@
 ---
-title: Generated reference
+title: Reference
 summary: Entry point for precise lookup information — the generated code reference and HTTP (web) API reference, and hand-written facts about the external platforms the project depends on.
 layer: reference
 status: specified
