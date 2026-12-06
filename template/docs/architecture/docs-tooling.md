@@ -2,7 +2,7 @@
 title: Docs tooling
 summary: Docs are checked and rendered by docspecsite at a pinned version — a prek hook on commit, docker compose services for listing, building and serving the site, and settings in docspecsite.toml.
 layer: architecture
-status: [implemented, changed]
+status: implemented
 components: [docs-system]
 tags: [docs, tooling, rendering]
 related:
@@ -28,8 +28,6 @@ The project pins one docspecsite version, a git tag of its repo, in two places t
 A mismatch between the two is a review finding.
 
 ## Where it runs
-
-> **Changed, not built yet.** With docspecsite `v0.4.0` and older, the hook runs `docspecsite check --staged`, which also rejects staged deletes and renames under `docs/`.
 
 - **On commit:** the `docs-check` hook from docspecsite's repo runs `docspecsite check` on every commit ([quality-gate.md](quality-gate.md)).
 - **Through docker compose** ([dev-environment.md](dev-environment.md)):

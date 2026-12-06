@@ -63,7 +63,8 @@ Some changes need a manual fix after an update:
 - the template docs (`docs/meta/`, `docs/agents/`) arrive with the template's `status`, which follows what the pinned docspecsite release builds; where the project's own status differs (docspecsite itself builds ahead of its last release), set it back;
 - template files the project deleted, such as an unused `docs/reference/` section, come back; delete them again.
 
-- the update to v0.6.0 raises the project's recorded docspecsite pin, because Copier keeps a project's recorded answers otherwise: run `uvx copier==9.19.1 update --data docspecsite_version=v0.4.0`.
+- an update raises the project's recorded docspecsite pin only when asked, because Copier keeps a project's recorded answers otherwise: for v0.7.1 run `uvx copier==9.19.1 update --data docspecsite_version=v0.5.0`;
+- the update to v0.7.0 changes hard rule 2 of the project's own `CLAUDE.md`, which updates leave alone: copy the new rule from the template's `CLAUDE.md.jinja` (delete or rename a doc only when the task says so).
 
 Review the result and commit it like any change.
 
