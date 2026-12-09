@@ -2,7 +2,6 @@
 title: Glossary — technical terms and tools
 summary: Short definitions of technical terms, tools and services used in the architecture docs (docspecsite, prek, mdformat, compose, Caddy, SemVer…).
 layer: architecture
-status: implemented
 components: []
 tags: [glossary]
 related:

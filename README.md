@@ -63,9 +63,10 @@ Some changes need a manual fix after an update:
 - the template docs (`docs/meta/`, `docs/agents/`) arrive with the template's `status`, which follows what the pinned docspecsite release builds; where the project's own status differs (docspecsite itself builds ahead of its last release), set it back;
 - template files the project deleted, such as an unused `docs/reference/` section, come back; delete them again.
 
-- an update raises the project's recorded docspecsite pin only when asked, because Copier keeps a project's recorded answers otherwise: for v0.7.1 run `uvx copier==9.19.1 update --data docspecsite_version=v0.5.0`;
+- an update raises the project's recorded docspecsite pin only when asked, because Copier keeps a project's recorded answers otherwise: for v0.8.0 run `uvx copier==9.19.1 update --data docspecsite_version=v0.6.0`;
 - the update to v0.7.0 changes hard rule 2 of the project's own `CLAUDE.md`, which updates leave alone: copy the new rule from the template's `CLAUDE.md.jinja` (delete or rename a doc only when the task says so);
-- the update to v0.7.2 asks for `index.md` titles that read well as the parent of their folder's docs, in the sidebar and the breadcrumb ([authoring.md](template/docs/meta/authoring.md#page-shape)); updates leave the project's own index docs alone, so retitle them by hand ("Architecture overview" becomes "Architecture", "What the system does" becomes "Behavior").
+- the update to v0.7.2 asks for `index.md` titles that read well as the parent of their folder's docs, in the sidebar and the breadcrumb ([authoring.md](template/docs/meta/authoring.md#page-shape)); updates leave the project's own index docs alone, so retitle them by hand ("Architecture overview" becomes "Architecture", "What the system does" becomes "Behavior");
+- the update to v0.8.0 gives glossaries no build status ([lifecycle.md](template/docs/meta/lifecycle.md#docs-without-a-build-status)) and changes hard rule 6 of the project's own `CLAUDE.md`: copy the new rule from the template's `CLAUDE.md.jinja`, change the project's links to `lifecycle.md#layers-without-a-build-status` into `#docs-without-a-build-status`, and remove `status` (unless `draft`, `deprecated` or `redirect`), `milestone` and `priority` from the project's glossaries; a scenario doc whose `related` field names a glossary but no other behavior or ui doc now gets a problem, so add the doc whose rules it gives cases for.
 
 Review the result and commit it like any change.
 

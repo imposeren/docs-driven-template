@@ -91,6 +91,8 @@ When it needs sub-docs:
 - lowercase, words separated by `-`: `order-sync.md`;
 - no `#`, `%` or `?` in file or directory names: they have a meaning in URLs and break links to the rendered page;
 - name the *thing*, not an action: `checkout.md`, not `add-checkout.md`;
+- a glossary is named `glossary.md`, in any directory; one that grows into a directory becomes `glossary/` ([growing a doc into a directory](#growing-a-doc-into-a-directory)).
+  Every doc named `glossary.md`, and every doc below a directory named `glossary/` at any depth, is a glossary: a doc that defines terms and has no build status ([lifecycle.md](lifecycle.md#docs-without-a-build-status));
 - ADRs ([architecture decision records](glossary.md#adr)): `architecture/decisions/<PREFIX>-NNNN-<slug>.md`, see [ADR IDs](#adr-ids).
 
 ## ADR IDs
