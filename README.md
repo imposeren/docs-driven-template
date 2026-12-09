@@ -48,7 +48,8 @@ Then:
 
 Taking the template's later changes is optional. Either:
 
-- run `uvx copier==9.19.1 update` in the project on a clean working tree: it applies the changes since the recorded version as a 3-way merge, with conflict markers where the project changed the same lines; or
+- run `uvx copier==9.19.1 update` in the project on a clean working tree: it applies the changes since the recorded version as a 3-way merge, with conflict markers where the project changed the same lines;
+  in a repo whose git objects are SHA-256 (`git rev-parse --show-object-format` prints `sha256`), run it as `GIT_DEFAULT_HASH=sha256 uvx copier==9.19.1 update`, since Copier's scratch repo is SHA-1 otherwise and cannot read the project's objects; or
 - let an agent compare the template versions and carry over what fits.
 
 Files the project owns once it exists are never overwritten: its `CLAUDE.md`, `README.md`, compose and prek config, `pyproject.toml`, the layer index pages, the roadmap, components, glossaries, decisions index and contributor guide, and the architecture docs it extends with its own tools (dev environment, quality gate, versioning).
