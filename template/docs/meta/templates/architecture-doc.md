@@ -17,7 +17,7 @@ code: []
 
 <Keep the headings below that this doc has an answer for, and delete the others. A statement that holds for the whole folder goes to the folder's index.md. The questions and the rules are in docs/meta/architecture-docs.md.>
 
-## Responsibilities and boundaries
+## Context and scope
 
 <What it owns. Relies on: … Offers: … Leaves to: …>
 

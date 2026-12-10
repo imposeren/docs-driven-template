@@ -23,6 +23,6 @@ Scenarios use these actor phrasings consistently:
 
 - `<actor phrasing>` — `<who this actor is>`, e.g. "an anonymous visitor" — not signed in, or "a signed-in customer" — has an account.
 
-## Children
+## Docs in this folder
 
 _No docs yet._

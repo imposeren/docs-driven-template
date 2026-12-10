@@ -17,6 +17,6 @@ Integration designs (in architecture) build on these facts.
 
 > Not written yet. Each platform gets a doc at a path matching the component that integrates it.
 
-## Children
+## Docs in this folder
 
 _No docs yet._

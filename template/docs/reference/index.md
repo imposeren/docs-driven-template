@@ -15,7 +15,7 @@ related:
 Precise lookup information.
 Two parts are **generated** during the docs build and never edited by hand; one is **hand-written**.
 
-## Children
+## Docs in this folder
 
 - [code/](code/index.md) — generated from docstrings and signatures; for developers and agents working inside the code.
 - [web-api/](web-api/index.md) — generated from the committed schema of the web API; for frontend developers, API clients, agents.

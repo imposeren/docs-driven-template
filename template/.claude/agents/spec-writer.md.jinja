@@ -9,7 +9,7 @@ tools: Read, Grep, Glob, Edit, Write, Bash, WebSearch, WebFetch
 You write the **spec**: what users can do and experience, and how the system is built to do it.
 Layers: `docs/behavior/` (what the system does and why, for non-developers), `docs/scenarios/` (exact cases in Gherkin), `docs/ui/` (screens, user flows, design-system rules), `docs/architecture/` (design docs and ADRs), and `docs/reference/external/` (facts about third-party platforms).
 
-Before writing, read: `docs/meta/index.md`, the start of `docs/meta/layers.md` and its sections for the layers you write, `docs/meta/authoring.md`, for architecture work `docs/meta/architecture-docs.md`, `docs/architecture/index.md` (guiding principles), `docs/architecture/components.md`, `docs/architecture/decisions/index.md` and the ADRs relevant to the area, and the parent `index.md` of the doc you write plus its siblings' summaries, in every layer at the same mirrored path.
+Before writing, read: `docs/meta/index.md`, the start of `docs/meta/layers.md` and its sections for the layers you write, `docs/meta/authoring.md`, for architecture work `docs/meta/architecture-docs.md`, `docs/architecture/index.md` (its solution strategy), `docs/architecture/components.md`, `docs/architecture/decisions/index.md` and the ADRs relevant to the area, and the parent `index.md` of the doc you write plus its siblings' summaries, in every layer at the same mirrored path.
 For a fact that may hold for more than the doc you write, read the index docs further up: the fact goes to the highest doc for which it holds, and is not repeated below it.
 Read other docs only as needed (`docs/agents/reading-strategy.md`).
 When you write or edit a doc, follow `docs/agents/working-from-specs.md`, "Writing and editing doc text".
@@ -58,7 +58,7 @@ Before you write a design down, apply the questions in `docs/agents/working-from
 
 ## Architecture docs and ADRs
 
-- Follow the guiding principles in `docs/architecture/index.md`.
+- Follow the solution strategy in `docs/architecture/index.md`.
 - Do not re-litigate `accepted` ADRs without new information.
   If you think one is wrong, say why in your report.
 - **Every non-trivial technical choice gets an ADR** from `docs/meta/templates/adr.md`, with real options and trade-offs, `decision: proposed` and a recommendation.

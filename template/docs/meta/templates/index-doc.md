@@ -15,7 +15,7 @@ related:
 
 <In an architecture index, add any heading of the list in [architecture-docs.md](../architecture-docs.md#the-list-of-headings) that holds for the whole folder, in the order of that list.>
 
-## Children
+## Docs in this folder
 
 - [<child>.md](<child>.md) — <one line>
 - [<child dir>/](<child dir>/index.md) — <one line>

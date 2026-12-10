@@ -24,7 +24,7 @@ The [architecture-doc template](templates/architecture-doc.md) has them all.
 
 | Heading | The question it answers | Comes from |
 | -- | -- | -- |
-| Responsibilities and boundaries | What does this part own? What does it rely on and offer? What does it leave to whom? | this method; arc42's context and scope; the non-goals of Google's design docs |
+| Context and scope | What does this part own? What does it rely on and offer? What does it leave to whom? | this method; arc42's context and scope; the non-goals of Google's design docs |
 | Requirements fulfilled | Which behavior rules does this doc enforce, and in which section? | arc42's field of a building block; the correspondences of ISO/IEC/IEEE 42010 |
 | Solution strategy | How does it work, in a few lines, and why this way? | arc42, section 4 |
 | Terms | Which words does this part use in a meaning of its own? | this method |
@@ -37,11 +37,11 @@ The [architecture-doc template](templates/architecture-doc.md) has them all.
 | Crosscutting concepts | Which mechanisms does this part share with other parts? | arc42, section 8 |
 | Interfaces | Through which calls, events or files does this part offer what it offers, and use what it relies on? | this method |
 | Operational notes | What does an operator need to know? | this method |
-| Children | Which docs does this folder hold? Only in an `index.md` ([structure.md](structure.md#every-directory-has-an-indexmd)). | this method |
+| Docs in this folder | Which docs does this folder hold? Only in an `index.md` ([structure.md](structure.md#every-directory-has-an-indexmd)). | this method |
 | Decisions | Which ADRs apply? | this method |
 | See also | Where are the counterparts in other layers? | this method |
 
-In the layer's `index.md`, "Solution strategy" holds the approaches that everything follows ("Guiding principles"), and "Crosscutting concepts" lists the docs of mechanisms that several parts use.
+In the layer's `index.md`, "Solution strategy" holds the approaches that everything follows, and "Crosscutting concepts" lists the docs of mechanisms that several parts use.
 
 ## Where a piece goes
 

@@ -34,7 +34,7 @@ What any docs tooling must provide is specified in [docspecsite's docs](https://
 9. **Summary first.**
    A reader (human or agent) should be able to stop after the document brief, the first paragraph → [authoring.md](authoring.md).
 
-## Children
+## Docs in this folder
 
 - [layers.md](layers.md) — What each layer is for and what does *not* belong in it.
 - [architecture-docs.md](architecture-docs.md) — The headings an architecture doc picks from, and how it links the rules it enforces.

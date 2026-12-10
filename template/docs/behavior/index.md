@@ -17,6 +17,6 @@ related:
 > This layer is not written yet.
 > Docs here describe the product in non-technical language; see [meta/layers.md](../meta/layers.md#behavior) for what belongs here and [meta/templates/behavior-doc.md](../meta/templates/behavior-doc.md) to start a doc.
 
-## Children
+## Docs in this folder
 
 - [glossary.md](glossary.md) — Product terms in plain language.

@@ -17,6 +17,6 @@ It complements [behavior](../behavior/index.md) (what the system does) and [scen
 
 > This layer is not written yet; it starts when the user interface is designed.
 
-## Children
+## Docs in this folder
 
 _No docs yet._
