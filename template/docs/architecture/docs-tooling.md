@@ -18,15 +18,6 @@ It reads `docs/` and git history, checks every doc, and writes a static site wit
 What it provides and how it works is in [docspecsite's docs](https://github.com/imposeren/docspecsite/blob/main/docs/behavior/index.md).
 Why this tool: [BASE-0001](decisions/BASE-0001-docs-checked-and-rendered-by-docspecsite.md) (an [architecture decision record](../meta/glossary.md#adr)).
 
-## Version
-
-The project pins one docspecsite version, a git tag of its repo, in two places that are kept equal:
-
-- `.pre-commit-config.yaml`: the `rev` of the docspecsite hook repo;
-- `compose.yaml`: the tag in the build context of the `docs` service.
-
-A mismatch between the two is a review finding.
-
 ## Where it runs
 
 - **On commit:** the `docs-check` hook from docspecsite's repo runs `docspecsite check` on every commit ([quality-gate.md](quality-gate.md)).
@@ -41,16 +32,28 @@ docker compose up docs-serve            # serves ./site on http://127.0.0.1:8071
 
 The `docs` image is built from docspecsite's repo at the pinned tag; the repo is bind-mounted at `/repo`.
 
-## Settings
+## Settings and limits
 
-`docspecsite.toml` at the repo root holds the project's settings:
+### Version
 
-| Key | Meaning |
-| -- | -- |
-| `adr-prefix` | This repo's ADR prefix ([meta/structure.md](../meta/structure.md#adr-ids)). |
-| `source-url` | The repo's web URL, for links to source files from the rendered site. |
-| `code-dirs` | The directories that hold the project's Python packages (globs allowed, e.g. `["src"]`), for the generated code reference; only once the project has code. |
-| `code-components` | Which components each code package belongs to, for the generated code reference; only once the project has code. |
+The docspecsite version is one git tag of docspecsite's repo, pinned in two places that are kept equal.
+A mismatch between the two is a review finding.
+
+- `.pre-commit-config.yaml`: the `rev` of the docspecsite hook repo, for the [`docs-check` hook](#where-it-runs).
+- `compose.yaml`: the tag in the build context of the `docs` service, for the [`docs` image](#where-it-runs).
+
+### docspecsite.toml
+
+`docspecsite.toml`, at the repo root, holds the project's settings.
+docspecsite's check and build read them.
+What each key does is in docspecsite's own docs ([configuration](https://github.com/imposeren/docspecsite/blob/main/docs/behavior/configuration.md)).
+
+- `adr-prefix`: this repo's ADR prefix ([meta/structure.md](../meta/structure.md#adr-ids)).
+- `source-url`: the repo's web URL, for links to source files from the rendered site.
+- `code-dirs`: the directories that hold the project's Python packages (globs allowed, e.g. `["src"]`), for the generated code reference.
+  Set only once the project has code.
+- `code-components`: which components each code package belongs to, for the generated code reference.
+  Set only once the project has code.
 
 ## See also
 

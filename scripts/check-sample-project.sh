@@ -162,7 +162,7 @@ expect_file no-languages no pyproject.toml
 copy_sample python-official --data 'languages=["python", "html-css"]' --data 'python_checks=["ruff"]' || fail "creating 'python-official'"
 check_sample python-official
 expect_line python-official .claude/settings.json '"pyright-lsp@claude-plugins-official": true'
-expect_line python-official docs/agents/code-lookup.md "| HTML and CSS | none: agents use grep |"
+expect_line python-official docs/agents/code-lookup.md "- **HTML and CSS**: none (agents use grep)"
 expect_no_pyrefly python-official
 expect_line python-official .copier-answers.yml "python_language_server: official"   # the default follows the tick
 
@@ -175,7 +175,7 @@ expect_line python-pyrefly-ts .claude/settings.json '"repo": "imposeren/claude-p
 expect_line python-pyrefly-ts .claude/settings.json '"typescript-lsp@claude-plugins-official": true'
 expect_file python-pyrefly-ts yes docs/architecture/decisions/PYRF-0001-pyrefly-language-server.md
 expect_line python-pyrefly-ts docspecsite.toml 'external-adr-prefixes = ["BASE", "PYRF"]'
-expect_line python-pyrefly-ts docs/agents/code-lookup.md "| SQL | none: agents use grep |"
+expect_line python-pyrefly-ts docs/agents/code-lookup.md "- **SQL**: none (agents use grep)"
 expect_no_python_checks python-pyrefly-ts
 expect_minimal_pyproject python-pyrefly-ts
 

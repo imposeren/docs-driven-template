@@ -19,11 +19,11 @@ Why this scheme: [BASE-0005](decisions/BASE-0005-semver-from-git-tags.md) ([arch
 The version describes compatibility of the project's **public interface**: whatever others depend on, such as an HTTP API, a library's programming interface, a command line or a file format.
 The project's own architecture docs say what its public interface is and how an incompatible change is recognized.
 
-| Bump | When |
-| -- | -- |
-| **MAJOR** | The public interface changes incompatibly: something is removed or renamed, an input becomes required, an output changes shape. |
-| **MINOR** | New features, including backward-compatible additions to the interface. |
-| **PATCH** | Fixes and internal changes with no new features and an unchanged interface. |
+The part a release bumps:
+
+- **MAJOR**: the public interface changes incompatibly (something is removed or renamed, an input becomes required, an output changes shape).
+- **MINOR**: new features, including backward-compatible additions to the interface.
+- **PATCH**: fixes and internal changes with no new features and an unchanged interface.
 
 Before `v1.0.0`, the interface is not considered stable: incompatible changes bump MINOR.
 

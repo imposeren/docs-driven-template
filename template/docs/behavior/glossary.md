@@ -15,5 +15,4 @@ related:
 Plain-language meanings of product words.
 Developer terms are in [architecture/glossary.md](../architecture/glossary.md); documentation terms in [meta/glossary.md](../meta/glossary.md).
 
-| Term | Meaning |
-| -- | -- |
+<!-- Entries follow meta/authoring.md, "Terms and abbreviations" and "Two columns are a list". -->
