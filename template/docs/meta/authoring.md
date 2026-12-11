@@ -71,6 +71,7 @@ The front matter and the title are required, and `docspecsite check` enforces th
   A spec says what the system does.
   Why another way was not taken goes to the ADR of the decision, or briefly to an architecture doc's "Ways not taken" ([architecture-docs.md](architecture-docs.md#ways-not-taken)), and the spec links the ADR.
   A statement of what is not covered, with where it lives, stays allowed.
+  A draft may also hold what [lifecycle.md](lifecycle.md#drafts) lists, such as open questions.
 
 ## Terms and abbreviations
 

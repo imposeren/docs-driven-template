@@ -19,3 +19,10 @@ Milestone ids (the values used in the `milestone` field) never change once used.
 | -- | -- |
 | `foundation` | The project's machinery works: docs tooling, development environment, quality gate and CI. |
 | `<first-milestone>` | `<The first goal of the product itself, defined with the product scope (behavior layer).>` |
+| `later` | Wanted or maybe wanted, not prioritized yet, as the list below the table says. |
+
+The `later` row in detail:
+
+- `<an item: a link to its draft doc, or one line>`
+
+What `later` means, and when an item leaves it, is in [meta/lifecycle.md](meta/lifecycle.md#the-later-milestone).

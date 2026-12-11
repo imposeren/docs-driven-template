@@ -72,6 +72,9 @@ Some changes need a manual fix after an update:
 - the update to v0.9.0 needs docspecsite v0.7.0, which reads a folder's docs under `## Docs in this folder`: run it with `--data docspecsite_version=v0.7.0`, then set that tag in the project's own `compose.yaml` (the build context and the image) and as the docspecsite `rev` in its `.pre-commit-config.yaml`, since updates leave both alone;
 - the update to v0.9.0 renames three headings, and the project's own docs keep the old ones: rename them, and the links to their anchors, with `grep -rlZ -e '^## Children$' -e '^## Responsibilities and boundaries$' -e '^## Guiding principles$' -e '#children)' -e '#responsibilities-and-boundaries)' -e '#guiding-principles)' docs | xargs -0 sed -i -e 's/^## Children$/## Docs in this folder/' -e 's/^## Responsibilities and boundaries$/## Context and scope/' -e 's/^## Guiding principles$/## Solution strategy/' -e 's/#children)/#docs-in-this-folder)/g' -e 's/#responsibilities-and-boundaries)/#context-and-scope)/g' -e 's/#guiding-principles)/#solution-strategy)/g'`, then run the docs check.
 
+- the update to v0.10.0 lets drafts and ideas stay on the default branch and adds a last roadmap milestone, `later` ([lifecycle.md](template/docs/meta/lifecycle.md#drafts)).
+  Updates leave the project's `docs/roadmap.md` and `CLAUDE.md` alone: add the `later` row and the list below it to the roadmap by hand, since a draft with `milestone: later` fails the docs check without the row, and copy from the template's `CLAUDE.md.jinja` hard rule 3 (docs as the target state in present tense, except in a `draft` doc), the Milestones line (`later` and drafts) and the "Design and planning" sentence on draft docs.
+
 Review the result and commit it like any change.
 
 ## Develop the template
