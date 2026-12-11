@@ -56,7 +56,7 @@ An `index.md` must:
 2. list every direct child doc and child directory in a `## Docs in this folder` section, one list item each with a one-line description: `- [name.md](name.md) — …`, or `- [name/](name/index.md) — …` for a directory ([link text](linking.md#syntax-rules); redirect docs may be left out).
    The index may have other sections before or after it; links to children elsewhere do not count as listing them.
 
-An entry states the child's role or main purpose.
+An entry states the child's role or main purpose, as its general idea, like the child's [summary](front-matter.md#fields).
 It does not describe how the child's subject works: its rules, cases, steps, conditions or values.
 Naming a few of the child's topics is fine.
 The entry does not copy a long `summary` front-matter field either.
