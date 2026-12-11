@@ -92,6 +92,11 @@ The tool pins (`ruff_version`, `pyrefly_version`, `uv_version`) are constants in
 A template doc is `implemented` only when the default docspecsite release builds what it describes, so a spec that docspecsite has not released yet stays `specified` here.
 When you raise the default `docspecsite_version`, set every template doc that the new release builds to `implemented` in the same change.
 
+## Review rules of the method
+
+`design-rules/` holds design review rules for docs made from this template, laid out like the rules folder of the `design-review` skill in [claude-config](https://github.com/imposeren/claude-config) (`user/skills/design-review/rules/`): `common/<topic>/*.md`.
+Projects do not get a copy: a reviewer's config names the folder as an extra rule root and selects its rules (`extra-rule-roots` and `extend-select = ["extra"]` in the `[design]` table of a `review-rules.toml`).
+
 ## License
 
 MIT No Attribution (MIT-0), see [LICENSE](LICENSE). Projects created from the template don't get this license; each chooses its own.
