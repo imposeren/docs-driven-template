@@ -123,7 +123,8 @@ In Claude Code this is the superpowers `brainstorming` skill, then `writing-plan
    Then a builder check on the specs: a fresh subagent that can read the code, and look up its symbols and their uses with the language server where the project has one, reads the new and changed specs as the planner of their implementation would, and lists every place where it would have to guess: a missing message or rule, a case two requirements answer differently, a planned code location that does not fit the code.
    Each one is fixed in the spec or goes to the user.
    A missing rule is fixed in the layer that owns it, and the other layer gets at most a link.
-   The user reviews the specs after these steps, so they read the text once, in its final form; each step is its own commit on the spec branch, so its changes show as a plain diff.
+   When behavior, scenario or ui specs have rules that architecture docs enforce, these steps and the user's review run layer by layer, as [Reviewing across layers](#reviewing-across-layers) says.
+   The user reviews each layer after its steps, so they read its text once, in its final form; each step is its own commit on the spec branch, so its changes show as a plain diff.
 3. **Plan:** only once those docs are `specified` (scenario docs: agreed, without `status`), an implementation plan in `notes/<topic>/plan.md` that cites them as its spec, starting with a [task brief](#preparing-a-task-brief) for work that touches two or more docs in one layer, or sections of a partly built doc; then [implementing](#implementing-a-specified-doc) as above.
 
 ### Thinking ahead
@@ -137,6 +138,25 @@ Every design, in a design note or written straight into specs, questions each as
   Leave a value fixed only when changing it would break the method or other projects; the doc says why.
 - **Names that leave room.** A generic word (backend, plugin, provider, handler, source) gets the domain it belongs to, in terms, headings, and settings or code names outside a namespace, whenever another thing of its kind is plausible.
 - Group settings by what they belong to: options of one part go in its own section (for example `[versioning.git]` for the git backend), and an option that only applies with another one goes under it.
+
+## Reviewing across layers
+
+A spec change to behavior, scenario or ui docs whose rules architecture docs enforce is reviewed layer by layer, whether the change edits those architecture docs or not:
+
+1. The behavior, scenario and ui docs get their reviews, and their fixes are applied: the plain-language rewrite, the meaning check and the builder check of [Designing before specifying](#designing-before-specifying), then the user's review.
+2. The architecture docs that enforce their rules are brought in line with the fixed docs: each changed rule is enforced as it now reads. A dropped rule loses its entry, and its mechanism goes too unless another rule still relies on it.
+3. A **traceability check** by a fresh agent that did not write the architecture docs takes each architecture doc that step 2 changed or whose `related:` field names a changed doc. It compares the doc with the behavior and ui docs its `related:` field names, and lists:
+   - a rule of those docs that the architecture doc enforces but leaves out of its [Requirements fulfilled](../meta/architecture-docs.md#requirements-fulfilled) list;
+   - an entry whose section does not enforce its rule as the doc that states it now reads, or whose link no longer leads to the rule;
+   - a rule a person or an operator can observe that the architecture doc states with no behavior or ui home ([meta/layers.md](../meta/layers.md#choosing-a-layer)).
+
+   It does not list a rule that the doc only mentions while another architecture doc enforces and lists it, or draft-only content of a `draft` doc ([meta/lifecycle.md](../meta/lifecycle.md#drafts)).
+   Each item is fixed in the layer that owns the fact, or goes to the user.
+4. The architecture docs get their reviews: the builder check, then the user's.
+
+When step 3 or step 4 changes a behavior, scenario or ui doc, the agent proposes one more run of steps 2 and 3 to the user, limited to the rules that changed. The proposal names what could drift without it: an architecture doc that enforces the old form of a rule, or an entry that links a rule that is gone. The user decides, and steps 2 and 3 run at most twice.
+
+Reviewed together, the architecture is checked against behavior that is still changing: the same problem can be found in both layers, and an architecture fix can follow text that a behavior fix replaces.
 
 ## Writing a new doc
 

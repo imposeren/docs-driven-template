@@ -25,7 +25,7 @@ The [architecture-doc template](templates/architecture-doc.md) has them all.
 | Heading | The question it answers | Comes from |
 | -- | -- | -- |
 | Context and scope | What does this part own? What does it rely on and offer? What does it leave to whom? | this method; arc42's context and scope; the non-goals of Google's design docs |
-| Requirements fulfilled | Which behavior rules does this doc enforce, and in which section? | arc42's field of a building block; the correspondences of ISO/IEC/IEEE 42010 |
+| Requirements fulfilled | Which behavior and ui rules does this doc enforce, and in which section? | arc42's field of a building block; the correspondences of ISO/IEC/IEEE 42010 |
 | Solution strategy | How does it work, in a few lines, and why this way? | arc42, section 4 |
 | Terms | Which words does this part use in a meaning of its own? | this method |
 | Building blocks | Which things does it consist of, and what does each own, read, write and guarantee? | arc42, section 5 |
@@ -73,9 +73,9 @@ In the layer's `index.md`, "Solution strategy" holds the approaches that everyth
 
 ## Requirements fulfilled
 
-- A list, one entry per behavior rule that the doc enforces: `- [The rule](link to the behavior section): [the section here](#anchor)`, with a clause when the place needs one.
-- An entry always names a place. A behavior link without a place of enforcement is not written.
-- An entry links the behavior section that holds the rule, and names the rule in its link text.
+- A list, one entry per behavior or ui rule that the doc enforces: `- [The rule](link to the behavior or ui section): [the section here](#anchor)`, with a clause when the place needs one.
+- An entry always names a place. A link to a rule without a place of enforcement is not written.
+- An entry links the behavior or ui section that holds the rule, and names the rule in its link text.
   Several entries may share one target.
   A behavior doc gives each rule of a section a heading of its own when two or more architecture docs enforce rules of that section.
 - The writer fills the list before writing the rest of the doc.

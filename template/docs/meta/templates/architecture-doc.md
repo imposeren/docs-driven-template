@@ -23,7 +23,7 @@ code: []
 
 ## Requirements fulfilled
 
-- [<The rule>](<link to the behavior section>): [<the section here that enforces it>](#<anchor>)
+- [<The rule>](<link to the behavior or ui section>): [<the section here that enforces it>](#<anchor>)
 
 ## Solution strategy
 
