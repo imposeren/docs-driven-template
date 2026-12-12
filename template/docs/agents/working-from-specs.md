@@ -145,12 +145,12 @@ A spec change to behavior, scenario or ui docs whose rules architecture docs enf
 
 1. The behavior, scenario and ui docs get their reviews, and their fixes are applied: the plain-language rewrite, the meaning check and the builder check of [Designing before specifying](#designing-before-specifying), then the user's review.
 
-2. The architecture docs that enforce their rules are brought in line with the fixed docs: each changed rule is enforced as it now reads. A dropped rule loses its entry, and its mechanism goes too unless another rule still relies on it.
+2. The architecture docs that enforce their rules are brought in line with the fixed docs: each changed rule is enforced as it now reads. A dropped rule leaves the places that enforced it. Its section's entry goes only when the doc enforces no other rule of that section, and its mechanism goes unless another rule still relies on it.
 
 3. A **traceability check** by a fresh agent that did not write the architecture docs takes each architecture doc that step 2 changed or whose `related:` field names a changed doc. It compares the doc with the behavior and ui docs its `related:` field names, and lists:
 
-   - a rule of those docs that the architecture doc enforces but leaves out of its [Requirements fulfilled](../meta/architecture-docs.md#requirements-fulfilled) list;
-   - an entry whose section does not enforce its rule as the doc that states it now reads, or whose link no longer leads to the rule;
+   - a section of those docs with a rule that the architecture doc enforces, missing from its [Requirements fulfilled](../meta/architecture-docs.md#requirements-fulfilled) list;
+   - an entry whose places do not enforce the section's rules as that section now reads them, or whose link no longer leads to the section;
    - a rule a person or an operator can observe that the architecture doc states with no behavior or ui home ([meta/layers.md](../meta/layers.md#choosing-a-layer)).
 
    It does not list a rule that the doc only mentions while another architecture doc enforces and lists it.
