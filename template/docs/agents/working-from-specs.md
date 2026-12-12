@@ -153,7 +153,9 @@ A spec change to behavior, scenario or ui docs whose rules architecture docs enf
    - an entry whose section does not enforce its rule as the doc that states it now reads, or whose link no longer leads to the rule;
    - a rule a person or an operator can observe that the architecture doc states with no behavior or ui home ([meta/layers.md](../meta/layers.md#choosing-a-layer)).
 
-   It does not list a rule that the doc only mentions while another architecture doc enforces and lists it, or draft-only content of a `draft` doc ([meta/lifecycle.md](../meta/lifecycle.md#drafts)).
+   It does not list a rule that the doc only mentions while another architecture doc enforces and lists it.
+   For a `draft` doc that the work leaves a draft, such as a parked idea, it does not list draft-only content either.
+   For a doc the work is bringing to agreed, draft-only content is listed like any other item, since it must be gone before the doc is agreed ([meta/lifecycle.md](../meta/lifecycle.md#drafts)).
    Each item is fixed in the layer that owns the fact, or goes to the user.
 
 4. The architecture docs get their reviews: the builder check, then the user's.
