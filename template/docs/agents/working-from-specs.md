@@ -24,7 +24,7 @@ Work that touches two or more docs of one layer still gets a task brief, also wh
 2. The brief points to the docs instead of retelling them, and adds no requirement of its own.
    It has six parts:
    - **Scope:** each doc and section to build, with its status (`specified`, `changed`, or the status notes of a partly built doc) and, for `changed` docs, the commit that changed them.
-     A `draft` doc is never in the scope.
+     A `draft` or `parked-draft` doc is never in the scope.
      A draft whose `related` front-matter field names a doc in the scope goes on the reading list as context, and its open questions are not the brief's open questions.
      Work the user has already described as a task (a list of code-only fixes whose spec is right, say) goes below that as one line, a link to the list or its items word for word when it is only in the request, not mapped doc by doc or turned into questions.
    - **Acceptance criteria:** links to the scenario sections that decide whether the work is done: those whose `Feature` intros link the sections being built ([meta/lifecycle.md](../meta/lifecycle.md#scenario-docs)).
@@ -88,7 +88,8 @@ Write and edit the doc text as [Writing and editing doc text](#writing-and-editi
 
 Outside the docs written from an approved design ([Designing before specifying](#designing-before-specifying)), write a draft or an idea into `docs/` only when the user asks for it ([meta/structure.md](../meta/structure.md#outside-docs)).
 
-1. Write it from its template at the path of its part ([Writing a new doc](#writing-a-new-doc)), or as an idea draft named and placed as [meta/lifecycle.md](../meta/lifecycle.md#idea-drafts) says, with `status: draft`.
+1. Write it from its template at the path of its part ([Writing a new doc](#writing-a-new-doc)), or as an idea draft named and placed as [meta/lifecycle.md](../meta/lifecycle.md#idea-drafts) says.
+   Give it the status by the rule in [meta/lifecycle.md](../meta/lifecycle.md#drafts): `draft` when it is the work under way or the user takes it up at once, otherwise `parked-draft`.
    Its `related:` links go one way, from the draft ([meta/lifecycle.md](../meta/lifecycle.md#links-to-a-draft)).
 2. Set its `milestone` to the one the user names, else `later`.
    A scenario doc or glossary gets none.
@@ -101,8 +102,9 @@ What a draft may hold, its moves, and where an idea for a scenario doc starts ar
 A draft gets the docs check (hard rule 6 in [index.md](index.md#hard-rules)).
 The plain-language review and the builder check of [Designing before specifying](#designing-before-specifying) run on its move to `specified`, not on each edit.
 
-When the user takes a draft up, the work goes through [Designing before specifying](#designing-before-specifying) with the draft as input.
+When the user takes a draft up, its status becomes `draft`, and the work goes through [Designing before specifying](#designing-before-specifying) with the draft as input.
 The draft then makes the move that [meta/lifecycle.md](../meta/lifecycle.md#drafts) gives for its kind.
+When work on it stops before it is agreed, its status becomes `parked-draft` ([meta/lifecycle.md](../meta/lifecycle.md#drafts)).
 
 ## Designing before specifying
 
@@ -154,8 +156,8 @@ A spec change to behavior, scenario or ui docs whose rules architecture docs enf
    - a rule a person or an operator can observe that the architecture doc states with no behavior or ui home ([meta/layers.md](../meta/layers.md#choosing-a-layer)).
 
    It does not list a rule that the doc only mentions while another architecture doc enforces and lists it.
-   For a `draft` doc that the work leaves a draft, such as a parked idea, it does not list draft-only content either.
-   For a doc the work is bringing to agreed, draft-only content is listed like any other item, since it must be gone before the doc is agreed ([meta/lifecycle.md](../meta/lifecycle.md#drafts)).
+   It lists nothing for a `parked-draft` doc, nor for a `draft` doc outside the work, which is treated as a parked draft until the user answers whether to park it.
+   For a `draft` doc of the work, its draft-only content is listed like any other item, since it must be gone before the doc is agreed ([meta/lifecycle.md](../meta/lifecycle.md#drafts)).
    Each item is fixed in the layer that owns the fact, or goes to the user.
 
 4. The architecture docs get their reviews: the builder check, then the user's.
