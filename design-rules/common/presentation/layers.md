@@ -33,5 +33,5 @@ What each doc layer keeps, as the method's `docs/meta/layers.md` says.
 ## `detail-in-its-layer`: each layer keeps the detail its readers need
 
 **Rule:** architecture text names the parts that carry a design decision and leaves a full catalogue of classes or modules to the code or its reference. Behavior text keeps rules a non-developer can review, and exact encodings go to a list, a table or example cases.
-**How to check:** flag an architecture sentence that names five or more code identifiers without a decision or reason for each, and a behavior sentence with character-level encoding or escaping rules. Not: a sentence that names the one owner of an invariant; a decision with its reason; draft-only content of a `draft` doc (the template's `docs/meta/lifecycle.md#drafts`). Naming a part stays allowed, as `common/presentation/altitude#altitude` says.
+**How to check:** flag an architecture sentence that names five or more code identifiers without a decision or reason for each, and a behavior sentence with character-level encoding or escaping rules. Not: a sentence that names the one owner of an invariant; a decision with its reason; draft-only content of a `draft` doc (the template's `docs/meta/lifecycle.md#drafts`). Naming a part stays allowed, as `common/placement/right-document#altitude` says.
 **Tags:** long-lines, core
