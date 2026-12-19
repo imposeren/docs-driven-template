@@ -87,6 +87,9 @@ Where hooks run:
 Hooks run on what a commit stages.
 `git rebase -i` (squash, fixup) does not run them; after a rebase, `prek run --from-ref <base> --to-ref HEAD` checks every file the branch changed.
 
+Tests do not run on a commit: work in progress is committed often, and a test run would slow down each of those commits.
+Run them by hand: the tests of what changed when a piece of work is done, and the full suite before a branch is merged.
+
 ## Review (before commit)
 
 Every change is reviewed against the docs it implements before it is committed: does the code do what its `specified` docs say, are statuses honest (`specified` → `implemented`), and does nothing contradict an `implemented` doc ([agents/working-from-specs.md](../agents/working-from-specs.md)).
