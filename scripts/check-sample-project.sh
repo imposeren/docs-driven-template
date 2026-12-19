@@ -24,10 +24,23 @@ UV_VERSION=0.13.7
 # release tags in the clone (not a shallow or tagless one).
 PRE_PYTHON_CHECKS_REF=v0.2.9
 template_dir="$(cd "$(dirname "$0")/.." && pwd)"
-git -C "$template_dir" rev-parse --verify --quiet "refs/tags/$PRE_PYTHON_CHECKS_REF" > /dev/null || {
-    echo "FAIL: tag $PRE_PYTHON_CHECKS_REF is missing in $template_dir (fetch the tags: git fetch --tags)" >&2
-    exit 1
-}
+tag_exit_code=0
+git -C "$template_dir" rev-parse --verify --quiet "refs/tags/$PRE_PYTHON_CHECKS_REF" > /dev/null || tag_exit_code=$?
+# Only exit code 1 means a missing tag. Git exits with another code when it cannot read the repository, such as one
+# of another owner.
+case "$tag_exit_code" in
+    0) ;;
+    1)
+        echo "FAIL: tag $PRE_PYTHON_CHECKS_REF is missing in $template_dir (fetch the tags: git fetch --tags)" >&2
+        exit 1
+        ;;
+    *)
+        echo "FAIL: git could not look up tag $PRE_PYTHON_CHECKS_REF in $template_dir (exit code $tag_exit_code, its error is above)" >&2
+        exit 1
+        ;;
+esac
+# The where-to-look note of the has_design_review_note question, as a path in a project.
+NOTE_PATH=.claude/design-rules/where.md
 work_dir="$(mktemp -d)"
 # A fresh user-level config directory: no Copier defaults or uv settings of the user apply.
 export XDG_CONFIG_HOME="$work_dir/xdg-config"
@@ -157,6 +170,25 @@ expect_file no-languages no .claude/settings.json
 expect_no_pyrefly no-languages
 expect_no_python_checks no-languages
 expect_file no-languages no pyproject.toml
+expect_file no-languages no "$NOTE_PATH"
+expect_line no-languages .copier-answers.yml "has_design_review_note: false"
+expect_line no-languages .gitignore "# Personal where-to-look note for the design-review skill"
+expect_line no-languages .gitignore "$NOTE_PATH"
+
+# The where-to-look note, without a language: the hooks (mdformat) pass on it, its decisions line names BASE alone, and
+# every docs path it names exists.
+copy_sample where-note --data adr_prefix=SMP --data has_design_review_note=true || fail "creating 'where-note'"
+expect_line where-note .copier-answers.yml "has_design_review_note: true"
+expect_file where-note yes "$NOTE_PATH"
+expect_line where-note "$NOTE_PATH" "## This project"
+expect_no_line where-note .gitignore "where-to-look note"
+expect_no_line where-note .gitignore "$NOTE_PATH"
+check_sample where-note
+expect_line where-note "$NOTE_PATH" '`SMP-NNNN` are this project'"'"'s own, and `BASE-NNNN` come from the template.'
+note_docs_paths="$(grep --only-matching '`docs/[^`]*`' "$work_dir/where-note/$NOTE_PATH" | tr -d '`' | sort --unique)" \
+    || fail "the note of 'where-note' names no docs path"
+while IFS= read -r docs_path; do expect_file where-note yes "$docs_path"; done <<< "$note_docs_paths"
+echo "ok: where-to-look note"
 
 # Python with Anthropic's Pyright plugin, plus HTML and CSS (no plugin).
 copy_sample python-official --data 'languages=["python", "html-css"]' --data 'python_checks=["ruff"]' || fail "creating 'python-official'"
@@ -179,14 +211,17 @@ expect_line python-pyrefly-ts docs/agents/code-lookup.md "- **SQL**: none (agent
 expect_no_python_checks python-pyrefly-ts
 expect_minimal_pyproject python-pyrefly-ts
 
-# Python with the defaults: all three checks ticked, Pyrefly's language server.
-copy_sample python-defaults --data 'languages=["python"]' || fail "creating 'python-defaults'"
+# Python with the defaults: all three checks ticked, Pyrefly's language server. The where-to-look note is added to check
+# its decisions line with every prefix of the template's ADRs.
+copy_sample python-defaults --data 'languages=["python"]' --data has_design_review_note=true || fail "creating 'python-defaults'"
 for check in ruff pyrefly uv-cooldown; do
     expect_line python-defaults .copier-answers.yml "- $check"
 done
 expect_line python-defaults .copier-answers.yml "python_language_server: pyrefly"
 expect_line python-defaults .claude/settings.json '"pyrefly-lsp@claude-pyrefly-lsp": true'
 expect_file python-defaults yes docs/architecture/decisions/PYRF-0001-pyrefly-language-server.md
+expect_line python-defaults "$NOTE_PATH" \
+    '`SMP-NNNN` are this project'"'"'s own, and `BASE-NNNN`, `PYRF-NNNN`, `PYCHK-NNNN` come from the template.'
 
 # The template-owned Ruff base, its rules doc and PYCHK-0001 come with the Ruff check (python-official ticks Ruff only).
 for name in python-defaults python-official; do

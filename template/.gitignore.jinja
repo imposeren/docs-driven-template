@@ -18,8 +18,10 @@
 
 # Claude Code local settings
 .claude/settings.local.json
-# Personal where-to-look note for the design-rules-review skill
+{%- if not has_design_review_note %}
+# Personal where-to-look note for the design-review skill
 .claude/design-rules/where.md
+{%- endif %}
 
 # Personal Claude Code notes
 CLAUDE.local.md

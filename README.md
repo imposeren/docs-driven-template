@@ -10,7 +10,8 @@ What a project gets, from [`template/`](template/):
 - language servers agents use to look up code, for the project's Python and TypeScript/JavaScript code, enabled in `.claude/settings.json`;
 - the generic architecture decisions `BASE-0001`…`BASE-0006` ([template/docs/architecture/decisions/](template/docs/architecture/decisions/index.md));
 - for Python projects, optional prebuilt checks, recorded in `PYCHK-0001`: Ruff lint and format with the template's rule set (`ruff-base.toml`, which the project's `pyproject.toml` extends, and its rules doc `docs/architecture/ruff-rules.md`), a strict Pyrefly type check, and a uv dependency cooldown (14 days, `uv_cooldown_days` in `copier.yml`) with a lock check; each comes with its commit hook and its settings in the starter `pyproject.toml`, which every Python project gets;
-- the commit hooks (`.pre-commit-config.yaml`, run by [prek](https://github.com/j178/prek)) and the docker compose services that check, build and serve the docs.
+- the commit hooks (`.pre-commit-config.yaml`, run by [prek](https://github.com/j178/prek)) and the docker compose services that check, build and serve the docs;
+- optionally, a where-to-look note for the `design-review` skill (`has_design_review_note`, see [Create a project](#create-a-project)).
 
 Docs are checked and rendered by [docspecsite](https://github.com/imposeren/docspecsite), at the version pinned in the project's `.pre-commit-config.yaml` and `compose.yaml`.
 The template is language-agnostic: a project adds its own toolchain, except the optional Python checks.
@@ -24,10 +25,13 @@ You need [uv](https://docs.astral.sh/uv/) (to run Copier) and git.
 uvx copier==9.19.1 copy https://github.com/imposeren/docs-driven-template.git <project-dir>
 ```
 
-Copier asks for the project's name, a one- or two-sentence description, its repository URL (optional), its own ADR prefix (see below), the languages its code is in (Python, TypeScript and JavaScript, HTML and CSS, or others named in the docs; for Python also which prebuilt checks to add and which language server agents use: Anthropic's `pyright-lsp`, or `pyrefly-lsp` for projects that type-check with Pyrefly) and the docspecsite release to pin (by default the one this template release was checked with), and writes `.copier-answers.yml` with the answers and the template version.
+Copier asks for the project's name, a one- or two-sentence description, its repository URL (optional), its own ADR prefix (see below), the languages its code is in (Python, TypeScript and JavaScript, HTML and CSS, or others named in the docs; for Python also which prebuilt checks to add and which language server agents use: Anthropic's `pyright-lsp`, or `pyrefly-lsp` for projects that type-check with Pyrefly), the docspecsite release to pin (by default the one this template release was checked with) and whether to add the design review note (`has_design_review_note`, see below), and writes `.copier-answers.yml` with the answers and the template version.
 It uses the template's latest release tag; `--vcs-ref <tag>` picks another one.
 
 **Python checks:** `ruff` lints and formats with the template's rule set, `pyrefly` type-checks strictly (and uses Pyrefly's language server, `pyrefly-lsp`), and `uv-cooldown` holds back new dependency releases for 14 days and checks the lock.
+
+**Design review note:** `has_design_review_note` (default no) adds `.claude/design-rules/where.md`, a note that tells the `design-review` skill of [claude-config](https://github.com/imposeren/claude-config) where the project's docs keep what a review compares a design with.
+Without it, `.gitignore` lists that path, so a person who uses the skill can keep a personal note there.
 
 The same command also applies the template to an existing repository: run it in that repository on a clean working tree, then review the changes before committing them.
 It writes every file that is not project-owned (see below), so restore from git what the project had changed in those, such as its own `.claude/settings.json` entries.
@@ -55,6 +59,8 @@ Taking the template's later changes is optional. Either:
 Files the project owns once it exists are never overwritten: its `CLAUDE.md`, `README.md`, compose and prek config, `pyproject.toml`, the layer index pages, the roadmap, components, glossaries, decisions index and contributor guide, and the architecture docs it extends with its own tools (dev environment, quality gate, versioning).
 They also never receive template changes: when an update adds a template doc, such as a new `BASE` ADR or the `PYRF-0001` of a newly chosen option, add its line to the index page yourself; `docspecsite check` names the missing entry.
 Other files, such as `.gitignore`, `docspecsite.toml` and `.claude/settings.json`, are merged, so the project's own changes stay.
+`.claude/design-rules/where.md`, the note of the `has_design_review_note` option, is merged too: keep the project's own lines under its last heading, "This project", in place of "None yet.", where an update keeps them.
+When the template changed lines right next to that section, the update can leave conflict markers there: resolve them by hand and keep the project's lines.
 `ruff-base.toml` and `docs/architecture/ruff-rules.md` come from the template, and an update overwrites changes to them: put the project's own Ruff settings in `pyproject.toml`, as the rules doc describes; a project that changes them anyway fixes them by hand after each update, or takes no updates.
 After an update that changes the base, run `ruff check` and fix its new findings in a commit of their own; when Ruff stops with "Required version … does not match the running version", raise the project's two Ruff pins (the dev group in `pyproject.toml` and the hook `rev` in `.pre-commit-config.yaml`) first.
 Later Pyrefly, uv and hook changes and other pin bumps do not reach an existing project; the release notes list them to carry over by hand.
@@ -64,6 +70,10 @@ Some changes need a manual fix after an update:
 - the template docs (`docs/meta/`, `docs/agents/`) arrive with the template's `status`, which follows what the pinned docspecsite release builds; where the project's own status differs (docspecsite itself builds ahead of its last release), set it back;
 - template files the project deleted, such as an unused `docs/reference/` section, come back; delete them again.
 - an update raises the project's recorded docspecsite pin only when asked, because Copier keeps a project's recorded answers otherwise: run `uvx copier==9.19.1 update --data docspecsite_version=<tag>`, and set the same tag in the project's own `compose.yaml` and `.pre-commit-config.yaml`.
+- turning `has_design_review_note` on (`uvx copier==9.19.1 update --data has_design_review_note=true`) replaces a personal `.claude/design-rules/where.md` without asking, and it was never in git, so it cannot be restored: move its lines aside first, and put the project's own under "This project" afterwards.
+  Everyone with such a note in another clone or worktree does the same before they pull the update's commit, because git replaces an ignored file without asking too.
+  Turning the option off again deletes the note, the project's own lines included.
+- an update to v0.14.0 or later can conflict in `.gitignore` when the project had deleted the line for `.claude/design-rules/where.md` to commit a note of its own: leave the comment and the line out.
 
 Review the result and commit it like any change.
 

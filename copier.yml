@@ -19,6 +19,7 @@ _exclude:
   - "{% if not uses_python_checks %}/docs/architecture/decisions/PYCHK-0001-prebuilt-python-checks.md{% endif %}"
   - "{% if not uses_python %}/pyproject.toml{% endif %}"
   - "{% if not has_language_servers %}/.claude/settings.json{% endif %}"
+  - "{% if not has_design_review_note %}/.claude/design-rules/where.md{% endif %}"
 # Files a project owns once it exists: created from the template, never overwritten by a later copy or update,
 # so they also never receive template changes (see README.md, "Update a project").
 # The method's own docs (docs/meta, docs/agents) are not listed: they take template updates.
@@ -231,3 +232,10 @@ spec_writer_effort:
   help: Reasoning effort for the spec-writer agent (low, medium, high); empty = the default effort.
   default: ""
   validator: "{% if spec_writer_effort and spec_writer_effort not in ['low', 'medium', 'high'] %}Use low, medium or high, or leave it empty.{% endif %}"
+
+has_design_review_note:
+  type: bool
+  help: >-
+    Add a committed where-to-look note (.claude/design-rules/where.md) for the design-review skill of
+    claude-config? Only useful to people who use that skill.
+  default: false
