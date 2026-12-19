@@ -66,6 +66,7 @@ Work that touches two or more docs of one layer still gets a task brief, also wh
    A scenario doc gets no build status ([meta/lifecycle.md](../meta/lifecycle.md#scenario-docs)).
 
 5. Write or update the [guides](../guides/index.md) for any new procedure it introduces (setup, migration, release step): whoever builds a thing writes its guide.
+   From `v1.0.0` on, a change that needs an action from users who upgrade is added to its release's entry in the upgrade guide ([meta/versioning.md](../meta/versioning.md#upgrading-between-releases)).
 
 6. Run the checks — stage the change and run `prek run` (the commit hooks, on the staged files only), and the tests — then get the change reviewed before proposing a commit ([quality-gate.md](../architecture/quality-gate.md#review-before-commit)):
 

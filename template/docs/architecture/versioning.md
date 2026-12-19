@@ -29,6 +29,7 @@ Before `v1.0.0`, the interface is not considered stable: incompatible changes bu
 
 ## Where the version lives
 
-- The **git tag** is the only source of truth; no file in the repo holds the version.
+- The **git tag** is the only source of truth for the version.
+  The headings of the upgrade guide and `CHANGELOG.md` name releases, but the build does not read the version from them.
 - The build derives the version from the tag, so what it builds reports the same version.
 - Builds from untagged commits get a development version derived from the last tag and the commit id.
