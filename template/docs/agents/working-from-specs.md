@@ -118,6 +118,8 @@ In Claude Code this is the superpowers `brainstorming` skill, then `writing-plan
 2. **Specs:** once the user approves the design, the listed docs are written as usual (the [meta rules](../meta/index.md), the agents' own rules), with the note as input, not as the spec.
    They may replace a draft, which then makes its move ([meta/lifecycle.md](../meta/lifecycle.md#drafts)).
    They stand on their own and don't copy the note's structure; technical choices become `proposed` ADRs ([below](#decision-records-adrs)).
+   The note's list of changes ("X becomes Y") describes the change, and no doc carries it as text.
+   Why an option of a technical choice was not taken goes to that choice's ADR.
    The note's open points and likely changes stay in the note, and its weighed approaches go to an architecture doc's "Ways not taken" only as far as [meta/architecture-docs.md](../meta/architecture-docs.md#ways-not-taken) allows.
    Where the note conflicts with existing docs or ADRs, the conflict goes to the user instead of the note winning.
    Then a fresh subagent that has not seen the design or the code reads the behavior, scenario and ui docs the `spec-writer` lists in its report, and rewrites what a non-developer user would not understand.
