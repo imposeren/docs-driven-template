@@ -1,6 +1,8 @@
 # Commit hooks, run by prek. See docs/architecture/quality-gate.md.
 # mdformat, docs-check{% if uses_ruff_base %}, Ruff{% endif %}{% if uses_uv_cooldown %}, uv{% endif %}{% if uses_pyrefly_check %}, Pyrefly{% endif %} run in environments prek creates; docs-check comes
 # from docspecsite's repo, pinned to the same tag as compose.yaml.
+# commit-msg: for checks a project adds that skip `wip:` commits (docs/architecture/quality-gate.md).
+default_install_hook_types: [pre-commit, commit-msg]
 repos:
   - repo: builtin
     hooks:

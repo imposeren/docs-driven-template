@@ -27,7 +27,7 @@ Why the setup looks like this: [architecture/dev-environment.md](../architecture
 
 1. Install [prek](https://github.com/j178/prek) (a single binary).
 2. In the repo, run `printf 'UID=%s\nGID=%s\n' "$(id -u)" "$(id -g)" >> .env` once, so containers run as your user ([architecture/dev-environment.md](../architecture/dev-environment.md)); bash and zsh don't export `UID` and `GID` themselves.
-3. Run `prek install`: installs the commit hooks from `.pre-commit-config.yaml`.
+3. Run `prek install`: installs the commit hooks from `.pre-commit-config.yaml`, for each hook type its `default_install_hook_types` lists.
 4. Run `docker compose run --rm docs-check`: builds the docs image on first use and checks the docs.
 
 ## Daily use
