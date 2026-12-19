@@ -74,6 +74,8 @@ Some changes need a manual fix after an update:
   Everyone with such a note in another clone or worktree does the same before they pull the update's commit, because git replaces an ignored file without asking too.
   Turning the option off again deletes the note, the project's own lines included.
 - an update to v0.14.0 or later can conflict in `.gitignore` when the project had deleted the line for `.claude/design-rules/where.md` to commit a note of its own: leave the comment and the line out.
+- docspecsite v0.9.0, the default pin since v0.15.0, reads its settings and warning kinds in snake_case only (`adr_prefix`, not `adr-prefix`).
+  The update renames the keys the template wrote into `docspecsite.toml`. Rename the keys the project added itself, and raise the pin as above in the same change, because an older docspecsite does not know the new names and v0.9.0 ignores the old ones.
 
 Review the result and commit it like any change.
 

@@ -1,9 +1,9 @@
 # docspecsite settings. See docs/architecture/docs-tooling.md.
-adr-prefix = {{ adr_prefix | tojson }}
+adr_prefix = {{ adr_prefix | tojson }}
 # ADRs that come from the template keep their IDs.
-external-adr-prefixes = {{ external_adr_prefixes | tojson }}
-{% if repo_url %}source-url = {{ repo_url | tojson }}
+external_adr_prefixes = {{ external_adr_prefixes | tojson }}
+{% if repo_url %}source_url = {{ repo_url | tojson }}
 {% endif %}
 # Warnings of this level or above fail the check (docs/behavior/check-warnings.md).
 [check]
-fail-on = 3
+fail_on = 3

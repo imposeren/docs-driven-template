@@ -48,11 +48,11 @@ A mismatch between the two is a review finding.
 docspecsite's check and build read them.
 What each key does is in docspecsite's own docs ([configuration](https://github.com/imposeren/docspecsite/blob/main/docs/behavior/configuration.md)).
 
-- `adr-prefix`: this repo's ADR prefix ([meta/structure.md](../meta/structure.md#adr-ids)).
-- `source-url`: the repo's web URL, for links to source files from the rendered site.
-- `code-dirs`: the directories that hold the project's Python packages (globs allowed, e.g. `["src"]`), for the generated code reference.
+- `adr_prefix`: this repo's ADR prefix ([meta/structure.md](../meta/structure.md#adr-ids)).
+- `source_url`: the repo's web URL, for links to source files from the rendered site.
+- `code_dirs`: the directories that hold the project's Python packages (globs allowed, e.g. `["src"]`), for the generated code reference.
   Set only once the project has code.
-- `code-components`: which components each code package belongs to, for the generated code reference.
+- `code_components`: which components each code package belongs to, for the generated code reference.
   Set only once the project has code.
 
 ## See also

@@ -206,7 +206,7 @@ expect_line python-pyrefly-ts .claude/settings.json '"pyrefly-lsp@claude-pyrefly
 expect_line python-pyrefly-ts .claude/settings.json '"repo": "imposeren/claude-pyrefly-lsp"'
 expect_line python-pyrefly-ts .claude/settings.json '"typescript-lsp@claude-plugins-official": true'
 expect_file python-pyrefly-ts yes docs/architecture/decisions/PYRF-0001-pyrefly-language-server.md
-expect_line python-pyrefly-ts docspecsite.toml 'external-adr-prefixes = ["BASE", "PYRF"]'
+expect_line python-pyrefly-ts docspecsite.toml 'external_adr_prefixes = ["BASE", "PYRF"]'
 expect_line python-pyrefly-ts docs/agents/code-lookup.md "- **SQL**: none (agents use grep)"
 expect_no_python_checks python-pyrefly-ts
 expect_minimal_pyproject python-pyrefly-ts
@@ -233,8 +233,8 @@ for name in python-defaults python-official; do
     expect_line "$name" docs/architecture/decisions/index.md "PYCHK-0001"
     expect_line "$name" docs/architecture/index.md "(ruff-rules.md)"
 done
-expect_line python-defaults docspecsite.toml 'external-adr-prefixes = ["BASE", "PYRF", "PYCHK"]'
-expect_line python-official docspecsite.toml 'external-adr-prefixes = ["BASE", "PYCHK"]'
+expect_line python-defaults docspecsite.toml 'external_adr_prefixes = ["BASE", "PYRF", "PYCHK"]'
+expect_line python-official docspecsite.toml 'external_adr_prefixes = ["BASE", "PYCHK"]'
 
 # Python files for the starter pyproject.toml: a module and a test with an assert, locked through prek's uv, then all
 # hooks (this layout passes Ruff with the base and strict Pyrefly 1.4.0).
