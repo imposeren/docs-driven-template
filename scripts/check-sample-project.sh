@@ -362,10 +362,16 @@ for language_server in official pyrefly; do
     expect_line "update-$language_server" .copier-answers.yml "python_checks: []"
     expect_line "update-$language_server" .copier-answers.yml "python_language_server: $language_server"
     expect_no_python_checks "update-$language_server"
+    expect_file "update-$language_server" yes docs/architecture/review-checklist.md
 done
 # A project without Python gaining it: nothing records a language server, so all three checks are ticked.
 copy_sample_at "$PRE_PYTHON_CHECKS_REF" update-gains-python || fail "creating 'update-gains-python'"
+# The release before has no review checklist: a project's own file at its path survives the update that brings it.
+echo "- **Project-owned item.** Kept." > "$work_dir/update-gains-python/docs/architecture/review-checklist.md"
 update_sample update-gains-python --data 'languages=["python"]' || fail "updating 'update-gains-python'"
+grep --quiet --fixed-strings --line-regexp -- "- **Project-owned item.** Kept." \
+    "$work_dir/update-gains-python/docs/architecture/review-checklist.md" \
+    || fail "the update overwrote the project's review checklist"
 for check in ruff pyrefly uv-cooldown; do
     expect_line update-gains-python .copier-answers.yml "- $check"
 done
@@ -404,9 +410,13 @@ echo "ok: updates"
 
 # A project's own content survives copying the template again.
 echo "Project-owned line." >> "$work_dir/no-languages/docs/index.md"
+echo "- **Project-owned item.** Kept." >> "$work_dir/no-languages/docs/architecture/review-checklist.md"
 copy_sample no-languages || fail "copying the template again over 'no-languages'"
 grep --quiet --fixed-strings --line-regexp "Project-owned line." "$work_dir/no-languages/docs/index.md" \
     || fail "copying again overwrote the project's docs/index.md"
+grep --quiet --fixed-strings --line-regexp -- "- **Project-owned item.** Kept." \
+    "$work_dir/no-languages/docs/architecture/review-checklist.md" \
+    || fail "copying again overwrote the project's review checklist"
 # A changed pyproject.toml survives copying the template again.
 echo "# Project-owned line." >> "$work_dir/python-uv/pyproject.toml"
 copy_sample python-uv --data 'languages=["python"]' --data 'python_checks=["uv-cooldown"]' \

@@ -41,6 +41,7 @@ _skip_if_exists:
   - docs/reference/web-api/index.md
   - docs/roadmap.md
   - docs/architecture/components.md
+  - docs/architecture/review-checklist.md
   - docs/architecture/dev-environment.md
   - docs/architecture/quality-gate.md
   - docs/architecture/versioning.md

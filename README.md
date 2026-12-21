@@ -56,7 +56,7 @@ Taking the template's later changes is optional. Either:
   in a repo whose git objects are SHA-256 (`git rev-parse --show-object-format` prints `sha256`), run it as `GIT_DEFAULT_HASH=sha256 uvx copier==9.19.1 update`, since Copier's scratch repo is SHA-1 otherwise and cannot read the project's objects; or
 - let an agent compare the template versions and carry over what fits.
 
-Files the project owns once it exists are never overwritten: its `CLAUDE.md`, `README.md`, compose and prek config, `pyproject.toml`, the layer index pages, the roadmap, components, glossaries, decisions index and contributor guide, and the architecture docs it extends with its own tools (dev environment, quality gate, versioning).
+Files the project owns once it exists are never overwritten: its `CLAUDE.md`, `README.md`, compose and prek config, `pyproject.toml`, the layer index pages, the roadmap, components, the review checklist, glossaries, decisions index and contributor guide, and the architecture docs it extends with its own tools (dev environment, quality gate, versioning).
 They also never receive template changes: when an update adds a template doc, such as a new `BASE` ADR or the `PYRF-0001` of a newly chosen option, add its line to the index page yourself; `docspecsite check` names the missing entry.
 Other files, such as `.gitignore`, `docspecsite.toml` and `.claude/settings.json`, are merged, so the project's own changes stay.
 `.claude/design-rules/where.md`, the note of the `has_design_review_note` option, is merged too: keep the project's own lines under its last heading, "This project", in place of "None yet.", where an update keeps them.
