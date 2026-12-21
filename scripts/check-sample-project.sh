@@ -167,6 +167,10 @@ expect_refused() {
 copy_sample no-languages || fail "creating the sample project 'no-languages'"
 check_sample no-languages
 expect_file no-languages no .claude/settings.json
+# The commit-msg stage is installed and has no hook of its own: the other hooks do not run a second time there.
+printf 'test: message\n' > "$work_dir/commit-message"
+commit_msg_output="$(cd "$work_dir/no-languages" && prek run --stage commit-msg --commit-msg-filename "$work_dir/commit-message" 2>&1)" || true
+! grep --quiet --extended-regexp 'Passed|Failed' <<< "$commit_msg_output" || fail "hooks of 'no-languages' run again at commit-msg: $commit_msg_output"
 expect_no_pyrefly no-languages
 expect_no_python_checks no-languages
 expect_file no-languages no pyproject.toml

@@ -65,6 +65,7 @@ When the template changed lines right next to that section, the update can leave
 After an update that changes the base, run `ruff check` and fix its new findings in a commit of their own; when Ruff stops with "Required version … does not match the running version", raise the project's two Ruff pins (the dev group in `pyproject.toml` and the hook `rev` in `.pre-commit-config.yaml`) first.
 Later Pyrefly, uv and hook changes and other pin bumps do not reach an existing project; the release notes list them to carry over by hand.
 When you carry a new hook type, such as `commit-msg`, over to `default_install_hook_types` in `.pre-commit-config.yaml`, run `prek install` once more in every clone, or its hooks never run there.
+Carry `default_stages` over with it, or every hook that names no stage runs a second time at the new type.
 An ADR is never deleted: when the project drops an option, such as Pyrefly, supersede the option's ADR instead of letting the update remove it.
 Some changes need a manual fix after an update:
 
