@@ -29,6 +29,10 @@ repos:
   - repo: https://github.com/pyrefly-org/pyrefly-pre-commit
     rev: {{ pyrefly_version }} # keep equal to the pyrefly pin
     hooks:
+      # Sees only the standard library and the project's own code: its environment holds
+      # Pyrefly alone. Once the project has third-party dependencies, switch it to
+      # `language: system` with the project's own Pyrefly (the pin in pyproject.toml),
+      # which runs where those dependencies are installed, on the host or in a container.
       - id: pyrefly-check
 {% endif %}
   - repo: https://github.com/hukkin/mdformat
@@ -56,4 +60,6 @@ repos:
   - repo: https://github.com/imposeren/docspecsite
     rev: {{ docspecsite_version }} # keep equal to the tag in compose.yaml
     hooks:
+      # Runs on every commit, whatever is staged: docspecsite's
+      # docs/architecture/distribution.md ("prek hook") says why.
       - id: docs-check
