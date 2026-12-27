@@ -80,6 +80,8 @@ Some changes need a manual fix after an update:
   The update renames the keys the template wrote into `docspecsite.toml`. Rename the keys the project added itself, and raise the pin as above in the same change, because an older docspecsite does not know the new names and v0.9.0 ignores the old ones.
 - links to docs of sibling repos (`docs/meta/linking.md`) need docspecsite v0.11.0, the default pin since v0.19.0.
   Raise the pin as above before you add `[sibling_repos]` to `docspecsite.toml` or write such a link, because an older docspecsite reports each such link as a problem.
+- an update to v0.20.0 or later adds `off_for_paths` to `docspecsite.toml`, which needs docspecsite v0.12.0, the default pin since v0.20.0.
+  Raise the pin as above in the same change, because an older docspecsite reports the key as an unknown setting and checks no doc.
 
 Review the result and commit it like any change.
 

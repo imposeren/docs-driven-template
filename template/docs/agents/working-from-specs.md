@@ -191,7 +191,7 @@ Follow these steps whenever you write or edit a doc.
    For a `text.line_length` warning on a line with none of the "Long sentences" forms, try a rewrite first.
    When the line stays, say in your summary why.
    Leave the warnings on other lines as they are, and name them in your summary.
-5. When a doc you edited is over the `doc.size` limit, review whether it should be split into a directory, and ask the user before splitting.
+5. When a doc you edited has a `doc.size` warning, review whether it should be split into a directory, and ask the user before splitting.
    The "Keep it small" item of [authoring.md](../meta/authoring.md#writing-for-agents-as-well-as-humans) says why the split is advice.
 
 Step 4 limits the fixes to your own lines, so that a small spec change does not turn into a rewrite of the doc.

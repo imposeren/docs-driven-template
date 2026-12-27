@@ -7,3 +7,7 @@ external_adr_prefixes = {{ external_adr_prefixes | tojson }}
 # Warnings of this level or above fail the check (docs/behavior/check-warnings.md).
 [check]
 fail_on = 3
+
+# Scenario docs have no size limit (docs/meta/authoring.md, "Keep it small").
+[check.warnings.doc.size]
+off_for_paths = ["docs/scenarios/**"]
