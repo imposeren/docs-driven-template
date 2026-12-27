@@ -24,6 +24,7 @@ Work that touches two or more docs of one layer still gets a task brief, also wh
 2. The brief points to the docs instead of retelling them, and adds no requirement of its own.
    It has six parts:
    - **Scope:** each doc and section to build, with its status (`specified`, `changed`, or the status notes of a partly built doc) and, for `changed` docs, the commit that changed them.
+     When the work is for one milestone, only the docs and sections due in it are in the scope ([milestone notes](../meta/lifecycle.md#milestone-notes)).
      A `draft` or `parked-draft` doc is never in the scope.
      A draft whose `related` front-matter field names a doc in the scope goes on the reading list as context, and its open questions are not the brief's open questions.
      Work the user has already described as a task (a list of code-only fixes whose spec is right, say) goes below that as one line, a link to the list or its items word for word when it is only in the request, not mapped doc by doc or turned into questions.
@@ -62,7 +63,8 @@ Work that touches two or more docs of one layer still gets a task brief, also wh
    If the project validates the references in its code (`Docs:` lines, and references to other code in docstrings), run the code check once the implementation is done (`docker compose run --rm docs check --optional-checks code`).
 
 4. Set the doc's `status: implemented` (and its parents' if all their children are done).
-   When only some sections are built, the doc's `status` lists the statuses that are left and the sections not built yet keep their [status notes](../meta/lifecycle.md#status-notes); a built section loses its status note.
+   When only some sections are built, the doc's `status` lists the statuses that are left, and the sections not built yet keep their [status notes](../meta/lifecycle.md#status-notes).
+   A built section loses its status note, and its [milestone note](../meta/lifecycle.md#milestone-notes) if it has one.
    A scenario doc gets no build status ([meta/lifecycle.md](../meta/lifecycle.md#scenario-docs)).
 
 5. Write or update the [guides](../guides/index.md) for any new procedure it introduces (setup, migration, release step): whoever builds a thing writes its guide.

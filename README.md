@@ -84,6 +84,8 @@ Some changes need a manual fix after an update:
   Raise the pin as above in the same change, because an older docspecsite reports the key as an unknown setting and checks no doc.
 - the setting `index_must_list_drafts` (`docs/meta/structure.md`) needs docspecsite v0.12.0, the default pin since v0.20.0.
   Raise the pin as above before you set it, because an older docspecsite reports it as an unknown setting and checks no doc.
+- milestone notes (`docs/meta/lifecycle.md`) need docspecsite v0.12.0, the default pin since v0.20.0: raise the pin as above before you write one.
+  An older docspecsite reads such a note as ordinary text, and its `list` and status board leave the section out of its milestone without a message.
 
 Review the result and commit it like any change.
 
