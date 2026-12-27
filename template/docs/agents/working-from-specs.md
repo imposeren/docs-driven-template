@@ -98,7 +98,7 @@ Outside the docs written from an approved design ([Designing before specifying](
    Its `related:` links go one way, from the draft ([meta/lifecycle.md](../meta/lifecycle.md#links-to-a-draft)).
 2. Set its `milestone` to the one the user names, else `later`.
    A scenario doc or glossary gets none.
-3. List it in the parent `index.md` with its entry marked as a draft ([meta/lifecycle.md](../meta/lifecycle.md#links-to-a-draft)).
+3. List it in the parent `index.md` with its entry marked as a draft, unless the project leaves drafts out of its indexes ([meta/lifecycle.md](../meta/lifecycle.md#links-to-a-draft)).
 4. Give a draft with `milestone: later` a line in the `later` list of `docs/roadmap.md`.
    An item not worth a doc yet is only that line.
 

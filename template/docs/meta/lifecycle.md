@@ -129,7 +129,7 @@ Such a placeholder waits for the project's scope, as a layer `index.md` or gloss
 
 Two places list a draft as navigation and not as a spec link:
 
-- the parent `index.md`, under "Docs in this folder" like any child, with the entry marked as a draft: `- [name.md](name.md) — draft: …`;
+- the parent `index.md`, under "Docs in this folder" like any child, with the entry marked as a draft: `- [name.md](name.md) — draft: …` (a project may let its indexes [leave drafts out](structure.md#every-directory-has-an-indexmd));
 - the roadmap's [`later` list](#the-later-milestone).
 
 A reader finds the drafts that would change a doc with the [`backlinks` command](https://github.com/imposeren/docspecsite/blob/main/docs/behavior/commands/backlinks.md) of docspecsite, on the status board, or in the roadmap's [`later` list](#the-later-milestone).
@@ -142,7 +142,7 @@ A reader finds the drafts that would change a doc with the [`backlinks` command]
 - A one-line item that gets another milestone is first written as a doc with that milestone.
 - A dropped one-line item loses its line in the list.
 - An active draft at its own part's path is rewritten in place into the agreed doc.
-  Its index entry loses the `draft:` mark, and its counterparts add their `related` links to it.
+  Its index entry loses the `draft:` mark, or is added when the index left the draft out, and its counterparts add their `related` links to it.
 - An active idea draft is merged into the agreed docs it names, each part into the doc of its own layer.
   An `implemented` agreed doc then becomes `changed` or gets [status notes](#status-notes), and a `specified` one stays `specified`.
   The idea draft is deleted or becomes a redirect with `redirect_kind: merged`.

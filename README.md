@@ -82,6 +82,8 @@ Some changes need a manual fix after an update:
   Raise the pin as above before you add `[sibling_repos]` to `docspecsite.toml` or write such a link, because an older docspecsite reports each such link as a problem.
 - an update to v0.20.0 or later adds `off_for_paths` to `docspecsite.toml`, which needs docspecsite v0.12.0, the default pin since v0.20.0.
   Raise the pin as above in the same change, because an older docspecsite reports the key as an unknown setting and checks no doc.
+- the setting `index_must_list_drafts` (`docs/meta/structure.md`) needs docspecsite v0.12.0, the default pin since v0.20.0.
+  Raise the pin as above before you set it, because an older docspecsite reports it as an unknown setting and checks no doc.
 
 Review the result and commit it like any change.
 
