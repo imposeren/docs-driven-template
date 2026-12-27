@@ -25,7 +25,7 @@ Rule: the **first use** of an abbreviation or project-specific term in a doc is 
 
 **Architecture Decision Record.**
 A short doc recording *one* technical decision: context, options considered, the decision, consequences.
-Unlike other docs it is never rewritten; a changed decision gets a new ADR that *supersedes* the old one.
+Unlike other docs, it keeps its reasoning: a changed decision gets a new ADR that *supersedes* the old one, and the text of the superseded ADR is not rewritten.
 Has a `decision` state: `proposed` → `accepted` → (`superseded`). Lives in `architecture/decisions/`. See [lifecycle.md](lifecycle.md#adrs).
 Its ID is `<PREFIX>-NNNN`: the repo's prefix and a number from that prefix's own sequence, e.g. `BASE-0002` for an ADR that comes from the template.
 IDs are unique across repos, so other repos cite an ADR by its ID.

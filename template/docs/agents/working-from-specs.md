@@ -222,3 +222,9 @@ Agents:
 - when an accepted ADR is implemented, set its `status: implemented`.
 
 Small, easily reversible choices inside one module do not need an ADR.
+
+A package needs no ADR of its own when it only serves a choice that an `accepted` ADR already made, and no other package does the same job for that choice.
+For example, `@types/node` (Node's type definitions) follows from the choice of TypeScript on Node.
+The change that adds the package names it in that ADR's Consequences and says why it is needed.
+That line does not count towards the five sentences on how the choice is used.
+Being development-only is not enough: a test runner, such as `vitest` or `jest`, is a real choice and needs an ADR.
