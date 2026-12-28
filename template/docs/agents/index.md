@@ -36,7 +36,7 @@ Agents should read this page fully, then only the deeper docs their task needs.
 
 ## Docs in this folder
 
-- [reading-strategy.md](reading-strategy.md) — How to find and read only the docs you need.
-- [working-from-specs.md](working-from-specs.md) — Designing new work, building from specified docs, and writing specs and ADRs.
-- [code-lookup.md](code-lookup.md) — Looking up code through the project's language server, and the default server per language.
-- [claude-code-setup.md](claude-code-setup.md) — Setting up and using Claude Code in this repo: project files, skills, agents.
+- [Reading strategy for agents](reading-strategy.md) — How to find and read only the docs you need.
+- [Working from specs](working-from-specs.md) — Designing new work, building from specified docs, and writing specs and ADRs.
+- [Looking up code](code-lookup.md) — Looking up code through the project's language server, and the default server per language.
+- [Claude Code setup](claude-code-setup.md) — Setting up and using Claude Code in this repo: project files, skills, agents.

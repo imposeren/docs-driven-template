@@ -18,4 +18,4 @@ What belongs here: [meta/layers.md](../meta/layers.md#guides); template: [meta/t
 
 ## Docs in this folder
 
-- [contributor-setup.md](contributor-setup.md) — One-time machine setup: host tools, commit hooks and daily use.
+- [Set up your machine to contribute](contributor-setup.md) — One-time machine setup: host tools, commit hooks and daily use.

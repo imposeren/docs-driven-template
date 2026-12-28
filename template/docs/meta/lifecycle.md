@@ -129,7 +129,7 @@ Such a placeholder waits for the project's scope, as a layer `index.md` or gloss
 
 Two places list a draft as navigation and not as a spec link:
 
-- the parent `index.md`, under "Docs in this folder" like any child, with the entry marked as a draft: `- [name.md](name.md) — draft: …` (a project may let its indexes [leave drafts out](structure.md#every-directory-has-an-indexmd));
+- the parent `index.md`, under "Docs in this folder" like any child, with the entry marked as a draft: `- [Checkout](checkout.md) — draft: …` (a project may let its indexes [leave drafts out](structure.md#every-directory-has-an-indexmd));
 - the roadmap's [`later` list](#the-later-milestone).
 
 A reader finds the drafts that would change a doc with the [`backlinks` command](https://github.com/imposeren/docspecsite/blob/main/docs/behavior/commands/backlinks.md) of docspecsite, on the status board, or in the roadmap's [`later` list](#the-later-milestone).
@@ -175,8 +175,8 @@ stateDiagram-v2
 `specified`, `changed` and `implemented` are the **build status** values: they say how far the code has caught up with a doc.
 These docs have no build status:
 
-- scenario docs, the docs of the `scenarios` layer: their cases belong to rules that behavior and UI docs own, and those docs say whether the rules are built ([below](#scenario-docs));
-- glossaries ([structure.md](structure.md#naming) says which docs they are): they define terms and ask for nothing to be built.
+- Scenario docs, the docs of the `scenarios` layer: their cases belong to rules that behavior and UI docs own, and those docs say whether the rules are built ([below](#scenario-docs));
+- Glossaries ([structure.md](structure.md#naming) says which docs they are): they define terms and ask for nothing to be built.
 
 Such a doc carries no build status in its `status`, no `milestone` or `priority` field, and no [status notes](#status-notes) or [milestone notes](#milestone-notes).
 The rules for [partly built docs](#partly-built-docs) do not apply to it.

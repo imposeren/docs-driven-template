@@ -54,7 +54,9 @@ A [draft](lifecycle.md#drafts) may propose a change to its parent.
 An `index.md` must:
 
 1. summarize the area in its document brief;
-2. list every direct child doc and child directory in a `## Docs in this folder` section, one list item each with a one-line description: `- [name.md](name.md) — …`, or `- [name/](name/index.md) — …` for a directory ([link text](linking.md#syntax-rules); redirect docs may be left out).
+2. list every direct child doc and child directory in a `## Docs in this folder` section, one list item each with a one-line description: `- [Checkout](checkout.md) — …`, or `- [Orders](orders/index.md) — …` for a directory (redirect docs may be left out).
+   The link text is the child's `title` from its [front matter](front-matter.md#fields), for a directory the `title` of its `index.md`.
+   A child whose title is a placeholder, such as a doc template, is linked by a name for what it is.
    A project that sets `index_must_list_drafts = false` in the `[check]` table of `docspecsite.toml` may leave out its draft child docs too ([lifecycle.md](lifecycle.md#links-to-a-draft)).
    A child directory is listed even when its own `index.md` is a draft, since the entry stands for the whole directory.
    The index may have other sections before or after it; links to children elsewhere do not count as listing them.

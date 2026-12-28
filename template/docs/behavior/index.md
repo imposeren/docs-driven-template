@@ -19,4 +19,4 @@ related:
 
 ## Docs in this folder
 
-- [glossary.md](glossary.md) — Product terms in plain language.
+- [Glossary — product terms](glossary.md) — Product terms in plain language.

@@ -17,8 +17,8 @@ Two parts are **generated** during the docs build and never edited by hand; one 
 
 ## Docs in this folder
 
-- [code/](code/index.md) — Generated reference for the project's code, for developers and agents working inside it.
-- [web-api/](web-api/index.md) — Generated reference for the web API, for frontend developers, API clients and agents.
-- [external/](external/index.md) — Hand-written facts about the third-party platforms the project depends on.
+- [Code reference (generated)](code/index.md) — Generated reference for the project's code, for developers and agents working inside it.
+- [HTTP API reference (generated)](web-api/index.md) — Generated reference for the web API, for frontend developers, API clients and agents.
+- [External platforms](external/index.md) — Hand-written facts about the third-party platforms the project depends on.
 
 How hand-written docs link here: `code:` links and `web-api:` links, see [meta/linking.md](../meta/linking.md#code-links).
