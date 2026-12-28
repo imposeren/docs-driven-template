@@ -161,9 +161,9 @@ A spec change to behavior, scenario or UI docs whose rules architecture docs enf
 
 3. A **traceability check** by a fresh agent that did not write the architecture docs takes each architecture doc that step 2 changed or whose `related:` field names a changed doc. It compares the doc with the behavior and UI docs its `related:` field names, and lists:
 
-   - a section of those docs with a rule that the architecture doc enforces, missing from its [Requirements fulfilled](../meta/architecture-docs.md#requirements-fulfilled) list;
-   - an entry whose places do not enforce the section's rules as that section now reads them, or whose link no longer leads to the section;
-   - a product rule, as the thought test of [meta/layers.md](../meta/layers.md#choosing-a-layer) defines it, that the architecture doc states with no behavior or UI home.
+   - A section of those docs with a rule that the architecture doc enforces, missing from its [Requirements fulfilled](../meta/architecture-docs.md#requirements-fulfilled) list;
+   - An entry whose places do not enforce the section's rules as that section now reads them, or whose link no longer leads to the section;
+   - A product rule, as the thought test of [meta/layers.md](../meta/layers.md#choosing-a-layer) defines it, that the architecture doc states with no behavior or UI home.
 
    It does not list a rule that the doc only mentions while another architecture doc enforces and lists it.
    It lists nothing for a `parked-draft` doc, nor for a `draft` doc outside the work, which is treated as a parked draft until the user answers whether to park it.

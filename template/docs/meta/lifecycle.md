@@ -129,8 +129,8 @@ Such a placeholder waits for the project's scope, as a layer `index.md` or gloss
 
 Two places list a draft as navigation and not as a spec link:
 
-- the parent `index.md`, under "Docs in this folder" like any child, with the entry marked as a draft: `- [Checkout](checkout.md) — draft: …` (a project may let its indexes [leave drafts out](structure.md#every-directory-has-an-indexmd));
-- the roadmap's [`later` list](#the-later-milestone).
+- The parent `index.md`, under "Docs in this folder" like any child, with the entry marked as a draft: `- [Checkout](checkout.md) — draft: …` (a project may let its indexes [leave drafts out](structure.md#every-directory-has-an-indexmd));
+- The roadmap's [`later` list](#the-later-milestone).
 
 A reader finds the drafts that would change a doc with the [`backlinks` command](https://github.com/imposeren/docspecsite/blob/main/docs/behavior/commands/backlinks.md) of docspecsite, on the status board, or in the roadmap's [`later` list](#the-later-milestone).
 

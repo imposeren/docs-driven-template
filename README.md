@@ -4,14 +4,14 @@ A [Copier](https://copier.readthedocs.io) template for **documentation-driven** 
 
 What a project gets, from [`template/`](template/):
 
-- the rules for writing, linking and versioning docs, the glossary and the doc templates ([template/docs/meta/](template/docs/meta/index.md));
-- empty skeletons of the documentation layers ([what layers are](template/docs/meta/layers.md): `behavior`, `scenarios`, `architecture`, `ui`, `guides`, `reference`) and a roadmap with a placeholder milestone;
-- guidance for AI agents ([template/docs/agents/](template/docs/agents/index.md)), Claude Code agents and the `/new-doc` skill (`.claude/`), and a `CLAUDE.md`;
-- language servers agents use to look up code, for the project's Python and TypeScript/JavaScript code, enabled in `.claude/settings.json`;
-- the generic architecture decisions `BASE-0001`…`BASE-0006` ([template/docs/architecture/decisions/](template/docs/architecture/decisions/index.md));
-- for Python projects, optional prebuilt checks, recorded in `PYCHK-0001`: Ruff lint and format with the template's rule set (`ruff-base.toml`, which the project's `pyproject.toml` extends, and its rules doc `docs/architecture/ruff-rules.md`), a strict Pyrefly type check, and a uv dependency cooldown (14 days, `uv_cooldown_days` in `copier.yml`) with a lock check; each comes with its commit hook and its settings in the starter `pyproject.toml`, which every Python project gets;
-- the commit hooks (`.pre-commit-config.yaml`, run by [prek](https://github.com/j178/prek)) and the docker compose services that check, build and serve the docs;
-- optionally, a where-to-look note for the `design-review` skill (`has_design_review_note`, see [Create a project](#create-a-project)).
+- The rules for writing, linking and versioning docs, the glossary and the doc templates ([template/docs/meta/](template/docs/meta/index.md));
+- Empty skeletons of the documentation layers ([what layers are](template/docs/meta/layers.md): `behavior`, `scenarios`, `architecture`, `ui`, `guides`, `reference`) and a roadmap with a placeholder milestone;
+- Guidance for AI agents ([template/docs/agents/](template/docs/agents/index.md)), Claude Code agents and the `/new-doc` skill (`.claude/`), and a `CLAUDE.md`;
+- Language servers that agents use to look up code, for the project's Python and TypeScript/JavaScript code, enabled in `.claude/settings.json`;
+- The generic architecture decisions `BASE-0001`…`BASE-0006` ([template/docs/architecture/decisions/](template/docs/architecture/decisions/index.md));
+- For Python projects, optional prebuilt checks, recorded in `PYCHK-0001`: Ruff lint and format with the template's rule set (`ruff-base.toml`, which the project's `pyproject.toml` extends, and its rules doc `docs/architecture/ruff-rules.md`), a strict Pyrefly type check, and a uv dependency cooldown (14 days, `uv_cooldown_days` in `copier.yml`) with a lock check; each comes with its commit hook and its settings in the starter `pyproject.toml`, which every Python project gets;
+- The commit hooks (`.pre-commit-config.yaml`, run by [prek](https://github.com/j178/prek)) and the docker compose services that check, build and serve the docs;
+- Optionally, a where-to-look note for the `design-review` skill (`has_design_review_note`, see [Create a project](#create-a-project)).
 
 Docs are checked and rendered by [docspecsite](https://github.com/imposeren/docspecsite), at the version pinned in the project's `.pre-commit-config.yaml` and `compose.yaml`.
 The template is language-agnostic: a project adds its own toolchain, except the optional Python checks.
