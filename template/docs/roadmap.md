@@ -1,6 +1,6 @@
 ---
 title: Roadmap
-summary: The project's milestones in order, each with its goal; docs refer to them in their `milestone` field. Draft until the project's scope is written.
+summary: The project's milestones in order, each with its goal.
 layer: root
 status: draft
 components: []

@@ -1,6 +1,6 @@
 ---
 title: Versioning and releases
-summary: Releases are named with semantic versions (vMAJOR.MINOR.PATCH) whose meaning is tied to the compatibility of the project's public interface; the git tag is the only place a version is defined, and the build reads it from the tag.
+summary: How the project's releases are versioned — what a version number means and where it is defined.
 layer: architecture
 status: specified
 components: [deploy]

@@ -1,6 +1,6 @@
 ---
 title: Docs tooling
-summary: Docs are checked and rendered by docspecsite at a pinned version — a prek hook on commit, docker compose services for listing, building and serving the site, and settings in docspecsite.toml.
+summary: How the docs are checked, rendered and served by docspecsite, and how the project sets it up.
 layer: architecture
 status: implemented
 components: [docs-system]

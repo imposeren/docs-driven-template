@@ -1,6 +1,6 @@
 ---
 title: External platforms
-summary: Hand-written reference facts about the third-party platforms the project depends on — API capabilities, limits and quotas, terms of use — one doc per platform; not written yet.
+summary: Hand-written reference facts about the third-party platforms the project depends on.
 layer: reference
 status: draft
 components: []

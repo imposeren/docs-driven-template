@@ -1,6 +1,6 @@
 ---
 title: Reference
-summary: Entry point for precise lookup information — the generated code reference and HTTP (web) API reference, and hand-written facts about the external platforms the project depends on.
+summary: Entry point for precise lookup information about the project's code, its web API and the platforms it depends on.
 layer: reference
 status: specified
 components: [docs-system]
@@ -17,8 +17,8 @@ Two parts are **generated** during the docs build and never edited by hand; one 
 
 ## Docs in this folder
 
-- [code/](code/index.md) — generated from docstrings and signatures; for developers and agents working inside the code.
-- [web-api/](web-api/index.md) — generated from the committed schema of the web API; for frontend developers, API clients, agents.
-- [external/](external/index.md) — hand-written from the platforms' own documentation: facts about the third-party platforms the project depends on (API capabilities, limits, terms).
+- [code/](code/index.md) — Generated reference for the project's code, for developers and agents working inside it.
+- [web-api/](web-api/index.md) — Generated reference for the web API, for frontend developers, API clients and agents.
+- [external/](external/index.md) — Hand-written facts about the third-party platforms the project depends on.
 
 How hand-written docs link here: `code:` links and `web-api:` links, see [meta/linking.md](../meta/linking.md#code-links).

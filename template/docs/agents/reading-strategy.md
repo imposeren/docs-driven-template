@@ -1,6 +1,6 @@
 ---
 title: Reading strategy for agents
-summary: How an agent should find relevant docs and read only as deep as the task needs — summaries first, mirrored paths, related links, and the list command.
+summary: How an agent finds the docs relevant to a task and reads them only as deep as the task needs.
 layer: agents
 status: implemented
 components: [agents]

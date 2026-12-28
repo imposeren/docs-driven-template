@@ -1,6 +1,6 @@
 ---
 title: Front matter
-summary: The YAML header every doc starts with — required fields, optional fields, allowed values, and an example.
+summary: The YAML header every doc starts with, and the meaning of its fields.
 layer: meta
 status: implemented
 components: [docs-system]

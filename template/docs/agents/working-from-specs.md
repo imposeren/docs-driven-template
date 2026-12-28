@@ -1,6 +1,6 @@
 ---
 title: Working from specs
-summary: How agents (and people) design new work with the user, prepare a task brief from the specs, turn specified docs into code, write or change specs, and record technical decisions as ADRs.
+summary: How agents and people work from the specs — designing new work, building from specified docs, and writing specs and ADRs.
 layer: agents
 status: implemented
 components: [agents]

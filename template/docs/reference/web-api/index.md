@@ -1,6 +1,6 @@
 ---
 title: HTTP API reference (generated)
-summary: Reference for the web (HTTP) API, rendered from the API schema committed in the repo; one rendered version per commit that changed the schema.
+summary: Reference for the project's web (HTTP) API, rendered from its committed schema.
 layer: reference
 status: specified
 components: [docs-system]

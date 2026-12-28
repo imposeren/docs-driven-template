@@ -1,6 +1,6 @@
 ---
 title: Directory structure and depth
-summary: How docs are laid out on disk — one directory per layer, an index.md in every directory, depth derived from the path, and mirrored paths across layers.
+summary: How docs are laid out on disk — directories and their index docs, depth, and mirrored paths across layers.
 layer: meta
 status: implemented
 components: [docs-system]

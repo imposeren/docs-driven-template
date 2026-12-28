@@ -1,6 +1,6 @@
 ---
 title: Architecture docs
-summary: The list of headings an architecture doc picks from, where a piece goes along a doc and its parents, how a doc is cut, and how it links the rules it enforces.
+summary: How architecture docs are shaped — the headings they pick from, how they are cut, and how they link the rules they enforce.
 layer: meta
 status: implemented
 components: [docs-system]

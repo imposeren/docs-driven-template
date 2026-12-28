@@ -1,6 +1,6 @@
 ---
 title: User interface
-summary: Overview of the user interface — screens, user flows and design-system rules; not written yet, starts when the user interface is designed.
+summary: Overview of the user interface — screens, user flows and design-system rules.
 layer: ui
 status: draft
 components: []

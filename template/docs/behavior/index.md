@@ -1,6 +1,6 @@
 ---
 title: Behavior
-summary: Plain-language overview of the product — what people can do with it and why; not written yet beyond this outline.
+summary: Plain-language overview of the product — what people can do with it and why.
 layer: behavior
 status: draft
 components: []

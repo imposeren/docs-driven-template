@@ -1,6 +1,6 @@
 ---
 title: User scenarios
-summary: Overview of Given/When/Then scenarios that pin down exact behavior; not written yet beyond this outline.
+summary: Overview of the Given/When/Then scenarios that pin down the product's exact behavior.
 layer: scenarios
 status: draft
 components: []

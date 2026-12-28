@@ -1,6 +1,6 @@
 ---
 title: Code reference (generated)
-summary: Reference pages for the project's modules, classes and functions, generated from docstrings during the docs build; the pages are not stored in the repo.
+summary: Reference pages for the project's code, generated from its docstrings.
 layer: reference
 status: specified
 components: [docs-system]

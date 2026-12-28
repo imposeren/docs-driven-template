@@ -1,6 +1,6 @@
 ---
 title: Glossary — product terms
-summary: Plain-language meanings of the words used to describe the product; draft until the behavior layer is written.
+summary: Plain-language meanings of the words used to describe the product.
 layer: behavior
 status: draft
 components: []

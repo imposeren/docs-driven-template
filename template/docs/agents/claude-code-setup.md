@@ -1,6 +1,6 @@
 ---
 title: Claude Code setup
-summary: How to use Claude Code in this repo — the project files it loads, the doc skill and the specialized agents; project-specific tools are listed in the architecture docs.
+summary: How Claude Code is set up and used in this repo — the project files it loads, its skills and its agents.
 layer: agents
 status: implemented
 components: [agents]

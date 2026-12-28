@@ -1,6 +1,6 @@
 ---
 title: Documentation method
-summary: Overview of the documentation system — layers, depth, front matter, linking, versioning and lifecycle — and the rules every doc follows.
+summary: Overview of the documentation system and the rules every doc follows.
 layer: meta
 status: implemented
 components: [docs-system]
@@ -45,8 +45,8 @@ What any docs tooling must provide is specified in [docspecsite's docs](https://
 - [lifecycle.md](lifecycle.md) — `status` values and how docs act as a task list.
 - [authoring.md](authoring.md) — Writing style per layer and the doc [templates](templates/index.md).
 - [templates/](templates/index.md) — Copy-and-fill starting points for each kind of doc.
-- [vocabulary.md](vocabulary.md) — How `components` and `tags` work; where the project's component list lives; conventional tags.
-- [glossary.md](glossary.md) — Documentation terms and abbreviations (ADR, layer, depth…); pointers to the product and technical glossaries.
+- [vocabulary.md](vocabulary.md) — How `components` and `tags` work, and the ones every project shares.
+- [glossary.md](glossary.md) — Documentation terms and abbreviations, and where the product and technical glossaries are.
 
 ## Forking only this layer
 
