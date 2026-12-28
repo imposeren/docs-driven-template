@@ -218,7 +218,8 @@ Each `Feature`'s intro links the section of the behavior or UI doc that owns its
 That section's status, the first value of its doc's `status` or its status note, says whether the `Feature`'s cases should already hold: a failing case is a bug when that section is `implemented`.
 
 When cases are added to or changed in an agreed scenario doc, it stays without `status` and is edited in place.
-When the owning section is `implemented`, it gets `> **Changed, not built yet.**` (or its doc becomes `changed`) until the code and the tests catch up, so the work shows among the `changed` docs. A `specified` or `changed` section keeps its status, since its cases already count as work.
+When the owning section is `implemented`, it gets `> **Changed, not built yet.**` (or its doc becomes `changed`) until the code and the tests catch up, so the work shows among the `changed` docs.
+A `specified` or `changed` section keeps its status, since its cases already count as work.
 A scenario doc is deprecated when every behavior and UI doc it gives cases for is deprecated.
 While only some of them are, it stays as it is, and the `Feature`s that link a deprecated doc are removed when that doc becomes a redirect.
 

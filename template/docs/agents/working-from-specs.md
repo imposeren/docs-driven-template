@@ -157,9 +157,12 @@ A spec change to behavior, scenario or UI docs whose rules architecture docs enf
 
 1. The behavior, scenario and UI docs get their reviews, and their fixes are applied: the plain-language rewrite, the meaning check and the builder check of [Designing before specifying](#designing-before-specifying), then the user's review.
 
-2. The architecture docs that enforce their rules are brought in line with the fixed docs: each changed rule is enforced as it now reads. A dropped rule leaves the places that enforced it. Its section's entry goes only when the doc enforces no other rule of that section, and its mechanism goes unless another rule still relies on it.
+2. The architecture docs that enforce their rules are brought in line with the fixed docs: each changed rule is enforced as it now reads.
+   A dropped rule leaves the places that enforced it.
+   Its section's entry goes only when the doc enforces no other rule of that section, and its mechanism goes unless another rule still relies on it.
 
-3. A **traceability check** by a fresh agent that did not write the architecture docs takes each architecture doc that step 2 changed or whose `related:` field names a changed doc. It compares the doc with the behavior and UI docs its `related:` field names, and lists:
+3. A **traceability check** by a fresh agent that did not write the architecture docs takes each architecture doc that step 2 changed or whose `related:` field names a changed doc.
+   It compares the doc with the behavior and UI docs its `related:` field names, and lists:
 
    - A section of those docs with a rule that the architecture doc enforces, missing from its [Requirements fulfilled](../meta/architecture-docs.md#requirements-fulfilled) list;
    - An entry whose places do not enforce the section's rules as that section now reads them, or whose link no longer leads to the section;
@@ -173,7 +176,9 @@ A spec change to behavior, scenario or UI docs whose rules architecture docs enf
 
 4. The architecture docs get their reviews: the builder check, then the user's.
 
-When step 3 or step 4 changes a behavior, scenario or UI doc, the agent proposes one more run of steps 2 and 3 to the user, limited to the rules that changed. The proposal names what could drift without it: an architecture doc that enforces the old form of a rule, or an entry that links a rule that is gone. The user decides, and steps 2 and 3 run at most twice.
+When step 3 or step 4 changes a behavior, scenario or UI doc, the agent proposes one more run of steps 2 and 3 to the user, limited to the rules that changed.
+The proposal names what could drift without it: an architecture doc that enforces the old form of a rule, or an entry that links a rule that is gone.
+The user decides, and steps 2 and 3 run at most twice.
 
 Reviewed together, the architecture is checked against behavior that is still changing: the same problem can be found in both layers, and an architecture fix can follow text that a behavior fix replaces.
 
