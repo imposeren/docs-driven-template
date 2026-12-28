@@ -60,8 +60,8 @@ Run them by hand: the tests of what changed when a piece of work is done, and th
 Commits whose message starts with `wip:` (work in progress) can get lighter handling by the hooks, such as skipping slow checks.
 The template ships no such check.
 A project that adds one makes it a `commit-msg` hook, since only that stage sees the message: it skips a `wip:` commit and runs on every other one.
-It gets no file names, so it checks the whole project and needs `always_run: true`.
-`prek run` leaves out `commit-msg` hooks, so CI runs such a check as a step of its own.
+It checks the whole project, and CI runs it as a step of its own.
+The comments in `.pre-commit-config.yaml` say why.
 
 ## Review (before commit)
 

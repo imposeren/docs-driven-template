@@ -2,6 +2,8 @@
 # mdformat, docs-check{% if uses_ruff_base %}, Ruff{% endif %}{% if uses_uv_cooldown %}, uv{% endif %}{% if uses_pyrefly_check %}, Pyrefly{% endif %} run in environments prek creates; docs-check comes
 # from docspecsite's repo, pinned to the same tag as compose.yaml.
 # commit-msg: for checks a project adds that skip `wip:` commits (docs/architecture/quality-gate.md).
+# Such a hook gets no file names, so it checks the whole project and needs `always_run: true`.
+# `prek run` leaves out commit-msg hooks, so CI runs such a check as a step of its own.
 default_install_hook_types: [pre-commit, commit-msg]
 # Hooks without `stages` run on the commit and by hand, not again at commit-msg.
 default_stages: [pre-commit, manual]
