@@ -27,7 +27,7 @@ Read **breadth-first, summaries first**, and go deeper only when the current doc
    When a doc relies on terms, parts or rules it does not explain, read the index docs above it, nearest first, and stop once the context is clear.
    A doc does not repeat what its parents say ([meta/architecture-docs.md](../meta/architecture-docs.md#where-a-piece-goes)).
 3. **Go across before going deep.**
-   The same part lives at the same path in other layers ([mirrored paths](../meta/structure.md#mirrored-paths)): behavior says *what*, scenarios say *exactly what*, ui says *what it looks like*, architecture says *how*, guides say *how to operate it*.
+   The same part lives at the same path in other layers ([mirrored paths](../meta/structure.md#mirrored-paths)): behavior says *what*, scenarios say *exactly what*, UI says *what it looks like*, architecture says *how*, guides say *how to operate it*.
    Follow `related:` links.
 4. **Go deep only for specifics** — exact rules, formats, edge cases.
 5. **Check decisions** in [architecture/decisions/](../architecture/decisions/index.md) before proposing technical approaches.
@@ -44,7 +44,7 @@ The rendered HTML site is for humans ([docspecsite](https://github.com/imposeren
 
 ## Typical reading sets
 
-- **Implement a feature**: behavior doc → scenarios doc (acceptance criteria) → ui doc (if it has a UI) → architecture doc → its ADRs ([architecture decision records](../meta/glossary.md#adr))
+- **Implement a feature**: behavior doc → scenarios doc (acceptance criteria) → UI doc (if it has a UI) → architecture doc → its ADRs ([architecture decision records](../meta/glossary.md#adr))
 - **Fix a bug**: the `implemented` behavior doc (or built section) it contradicts, or the scenario whose `Feature` links such a section ([meta/lifecycle.md](../meta/lifecycle.md#scenario-docs)) → architecture doc
 - **Write a new spec**: [meta/layers.md](../meta/layers.md) → [meta/authoring.md](../meta/authoring.md) → for architecture, [meta/architecture-docs.md](../meta/architecture-docs.md) → template → parent `index.md` → siblings' summaries
 - **Infra / tooling change**: architecture doc for the area → its ADRs → the guides for that area

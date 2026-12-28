@@ -93,8 +93,8 @@ Where each kind goes:
 - a weighed option goes to an ADR or to "Ways not taken" ([architecture-docs.md](architecture-docs.md#ways-not-taken));
 - the reasoning stays only as far as the doc's layer owns the why ([layers.md](layers.md)).
 
-A draft scenario doc still names an agreed behavior or ui doc in its `related` front-matter field ([below](#scenario-docs)).
-So an idea for a part without an agreed behavior or ui doc starts as a behavior or ui draft.
+A draft scenario doc still names an agreed behavior or UI doc in its `related` front-matter field ([below](#scenario-docs)).
+So an idea for a part without an agreed behavior or UI doc starts as a behavior or UI draft.
 
 ### Active and parked drafts
 
@@ -175,7 +175,7 @@ stateDiagram-v2
 `specified`, `changed` and `implemented` are the **build status** values: they say how far the code has caught up with a doc.
 These docs have no build status:
 
-- scenario docs, the docs of the `scenarios` layer: their cases belong to rules that behavior and ui docs own, and those docs say whether the rules are built ([below](#scenario-docs));
+- scenario docs, the docs of the `scenarios` layer: their cases belong to rules that behavior and UI docs own, and those docs say whether the rules are built ([below](#scenario-docs));
 - glossaries ([structure.md](structure.md#naming) says which docs they are): they define terms and ask for nothing to be built.
 
 Such a doc carries no build status in its `status`, no `milestone` or `priority` field, and no [status notes](#status-notes) or [milestone notes](#milestone-notes).
@@ -210,16 +210,17 @@ The status views of the docs tooling (`list --status`, the status board, the sta
 
 ### Scenario docs
 
-The behavior and ui docs a scenario doc gives cases for are in its `related` front-matter field, which may also name other docs, such as architecture docs, glossaries or other scenario docs.
-Only a doc with a build status can be one that a scenario doc gives cases for, since the cases follow its status: a glossary does not count, also in the behavior or ui directory.
-A scenario doc without `status` or with `status: draft` or `parked-draft` names at least one such doc there: a behavior or ui doc with a build status that is neither `deprecated` nor `redirect`.
+A scenario doc's `related` front-matter field names the behavior and UI docs it gives cases for, and may also name other docs, such as architecture docs, glossaries or other scenario docs.
+Only a doc with a build status can be one that a scenario doc gives cases for, since the cases follow its status: a glossary does not count, not even one in the behavior or UI directory.
+A scenario doc without `status` or with `status: draft` or `parked-draft` names at least one such doc there: a behavior or UI doc with a build status that is neither `deprecated` nor `redirect`.
 This does not apply to an `index.md`, whose children carry the links.
-Each `Feature`'s intro links the section of the behavior or ui doc that owns its rule ([authoring.md](authoring.md#style-per-layer)).
+Each `Feature`'s intro links the section of the behavior or UI doc that owns its rule ([authoring.md](authoring.md#style-per-layer)).
 That section's status, the first value of its doc's `status` or its status note, says whether the `Feature`'s cases should already hold: a failing case is a bug when that section is `implemented`.
 
 When cases are added to or changed in an agreed scenario doc, it stays without `status` and is edited in place.
-When the owning section is `implemented`, it gets `> **Changed, not built yet.**` (or its doc becomes `changed`) until the code and the tests catch up, so the work shows among the `changed` docs; a `specified` or `changed` section keeps its status, since its cases already count as work.
-A scenario doc is deprecated when every behavior and ui doc it gives cases for is deprecated; while only some of them are, it stays as it is, and the `Feature`s that link a deprecated doc are removed when that doc becomes a redirect.
+When the owning section is `implemented`, it gets `> **Changed, not built yet.**` (or its doc becomes `changed`) until the code and the tests catch up, so the work shows among the `changed` docs. A `specified` or `changed` section keeps its status, since its cases already count as work.
+A scenario doc is deprecated when every behavior and UI doc it gives cases for is deprecated.
+While only some of them are, it stays as it is, and the `Feature`s that link a deprecated doc are removed when that doc becomes a redirect.
 
 The docs check reports a scenario doc that breaks the rule on its `related` list above, also when the list is missing or empty; it does not check the links in the `Feature` intros: which section owns a rule is the author's call, which a check cannot tell, so they are a writing rule ([authoring.md](authoring.md#style-per-layer)).
 

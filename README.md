@@ -5,7 +5,7 @@ A [Copier](https://copier.readthedocs.io) template for **documentation-driven** 
 What a project gets, from [`template/`](template/):
 
 - the rules for writing, linking and versioning docs, the glossary and the doc templates ([template/docs/meta/](template/docs/meta/index.md));
-- empty skeletons of the documentation layers ([what layers are](template/docs/meta/layers.md): behavior, scenarios, architecture, ui, guides, reference) and a roadmap with a placeholder milestone;
+- empty skeletons of the documentation layers ([what layers are](template/docs/meta/layers.md): `behavior`, `scenarios`, `architecture`, `ui`, `guides`, `reference`) and a roadmap with a placeholder milestone;
 - guidance for AI agents ([template/docs/agents/](template/docs/agents/index.md)), Claude Code agents and the `/new-doc` skill (`.claude/`), and a `CLAUDE.md`;
 - language servers agents use to look up code, for the project's Python and TypeScript/JavaScript code, enabled in `.claude/settings.json`;
 - the generic architecture decisions `BASE-0001`…`BASE-0006` ([template/docs/architecture/decisions/](template/docs/architecture/decisions/index.md));

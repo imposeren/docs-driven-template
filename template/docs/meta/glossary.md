@@ -80,7 +80,7 @@ It has no [build status](#build-status).
 
 ### Layer
 
-One parallel view of the whole system for a particular reader: meta, behavior, scenarios, architecture, ui, guides, agents, reference.
+One parallel view of the whole system for a particular reader: `meta`, `behavior`, `scenarios`, `architecture`, `ui`, `guides`, `agents`, `reference`.
 See [layers.md](layers.md).
 
 ### Reference layer
