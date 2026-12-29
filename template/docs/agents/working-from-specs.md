@@ -193,15 +193,16 @@ Follow these steps whenever you write or edit a doc.
 
 1. Write one sentence per line, as [authoring.md](../meta/authoring.md#line-breaks) says.
 2. Split a long sentence by the patterns of [Long sentences](../meta/authoring.md#long-sentences) and [Parentheses](../meta/authoring.md#parentheses) while writing, not afterwards.
-3. Before handing over, run the docs check and read its warnings for the docs you touched.
-4. Fix every warning on a line you wrote or changed.
+3. Give the lists you write or change, and the names in sentences you write or change, the form of [List items](../meta/authoring.md#list-items) and [Names of files, packages and products](../meta/authoring.md#names-of-files-packages-and-products).
+4. Before handing over, run the docs check and read its warnings for the docs you touched.
+5. Fix every warning on a line you wrote or changed.
    For a `text.line_length` warning on a line with none of the "Long sentences" forms, try a rewrite first.
    When the line stays, say in your summary why.
    Leave the warnings on other lines as they are, and name them in your summary.
-5. When a doc you edited has a `doc.size` warning, review whether it should be split into a directory, and ask the user before splitting.
+6. When a doc you edited has a `doc.size` warning, review whether it should be split into a directory, and ask the user before splitting.
    The "Keep it small" item of [authoring.md](../meta/authoring.md#writing-for-agents-as-well-as-humans) says why the split is advice.
 
-Step 4 limits the fixes to your own lines, so that a small spec change does not turn into a rewrite of the doc.
+Only warnings on your own lines are fixed, so that a small spec change does not turn into a rewrite of the doc.
 A fix after a review follows the same rule as a change: it goes to the layer that owns the fact, and the other layers get at most a link.
 
 ## Decision records (ADRs)
