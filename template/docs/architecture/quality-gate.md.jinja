@@ -22,7 +22,7 @@ related:
 
 # Quality gate
 
-Changes pass three checkpoints: **review** before they are committed, **prek** hooks when committing (seconds, deterministic), and **CI** after the push.
+Changes pass three checkpoints: **review** before they are committed, **`prek`** hooks when committing (seconds, deterministic), and **CI** after the push.
 Rationale: [BASE-0002](decisions/BASE-0002-quality-gate-no-mistakes-and-prek.md) (an [architecture decision record](../meta/glossary.md#adr)).
 
 ## prek (on commit)
@@ -48,7 +48,7 @@ Rationale: [BASE-0002](decisions/BASE-0002-quality-gate-no-mistakes-and-prek.md)
 
 A project adds the hooks for its other languages and tools (linters, formatters, type checkers) next to these, with an ADR for each tool choice.
 
-The host needs only prek: every hook runs in an environment that prek creates.
+The host needs only `prek`: every hook runs in an environment that `prek` creates.
 {%- if uses_pyrefly_check %}
 Once the project has third-party dependencies, `pyrefly-check` moves to the project's own Pyrefly, as its comment in `.pre-commit-config.yaml` says, and then runs where those dependencies are installed.
 {%- endif %}
@@ -75,7 +75,7 @@ Pushing goes straight to `origin`; there is no separate push gate.
 
 ## CI (after push)
 
-CI re-runs the prek hooks and the tests on every push, as the backstop for anything committed without them.
+CI re-runs the `prek` hooks and the tests on every push, as the backstop for anything committed without them.
 The CI system is the project's own choice, recorded in an ADR.
 
 ## See also

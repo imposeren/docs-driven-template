@@ -58,8 +58,8 @@ The front matter and the title are required, and `docspecsite check` enforces th
   A doc says when a message appears, what it means for the person, and what they can do next.
   The exact wording of messages, labels and dialogs belongs to the code.
   Exact text stays in a doc in two cases:
-  - a code name that tools rely on, such as a warning kind, an exit code or a field name, and text that a parser recognizes, which a doc names as a setting with its default when it is configurable;
-  - words a person must accept, type or rely on legally, such as consent text or a phrase typed to confirm a deletion.
+  - A code name that tools rely on, such as a warning kind, an exit code or a field name, and text that a parser recognizes, which a doc names as a setting with its default when it is configurable.
+  - Words a person must accept, type or rely on legally, such as consent text or a phrase typed to confirm a deletion.
 - **Say what is *not* covered** and where it lives, when a reader is likely to look here for it: a parent or sibling doc, another part or layer, or a design not written yet.
   An `index.md` does not list its own child docs there: its folder covers them, and "Docs in this folder" maps them.
 - **Be concrete.**
@@ -167,10 +167,10 @@ An example is "don't call `make smart-run` (it sometimes triggers a full build, 
 
 A parenthesis may hold:
 
-- a short clarification or remark;
-- a few short examples, "etc." included;
-- a link;
-- an evidence stamp in an architecture doc, such as the tool versions and date of a trial.
+- A short clarification or remark.
+- A few short examples, "etc." included.
+- A link.
+- An evidence stamp in an architecture doc, such as the tool versions and date of a trial.
 
 These move out of a parenthesis:
 
@@ -187,29 +187,29 @@ The check reports a nested parenthesis as the `text.nested_parentheses` warning 
 
 ## Style per layer
 
-- **behavior** — plain language, no jargon.
+- **Behavior** — plain language, no jargon.
   Concepts, capabilities, rules, limits.
   Test: could a non-developer user review it?
   Exact encodings go to a list, a table or scenario cases, not into running prose.
-- **scenarios** — Gherkin in ```` ```gherkin ```` blocks.
+- **Scenarios** — Gherkin in ```` ```gherkin ```` blocks.
   One `Feature` per doc (or per section), one behavior per `Scenario`, actor stated in each.
   Each `Feature`'s intro, the text before its block, links the section of the behavior or UI doc whose rule it gives cases for ([lifecycle.md](lifecycle.md#scenario-docs)).
   Use `Background` for shared setup and `Scenario Outline` + `Examples` for variations.
   Steps describe *what*, not *how* ("When I place the order", not "When I click the blue button").
   A step checks what a message tells, not its words ("Then I am told that the order costs more than is left"), apart from the exact text that "Cases, not wording" keeps.
-- **architecture** — technical, with reasoning.
+- **Architecture** — technical, with reasoning.
   It names the parts that carry a design decision and leaves a full catalogue of classes or modules to the code reference.
   It holds what stays true across a rewrite of the code: which part owns what, what is written in one database transaction, the lock and its order, what a failure leaves and who repairs it, and where a setting is read.
   It holds each capability of an interface with its purpose and limits, at the place that uses it, and leaves the names, types and defaults of arguments to the docstring.
   Its headings come from [architecture-docs.md](architecture-docs.md).
   Diagrams as Mermaid code blocks.
   Decisions as ADRs ([architecture decision records](glossary.md#adr)); design docs link to the ADRs that justify them.
-- **ui** — what the user sees: screens, flows, layout; diagrams as Mermaid or committed images. No implementation details.
-- **guides** — imperative, numbered steps with exact commands, what success looks like, and how to undo.
+- **UI** — what the user sees: screens, flows, layout; diagrams as Mermaid or committed images. No implementation details.
+- **Guides** — imperative, numbered steps with exact commands, what success looks like, and how to undo.
   Link to architecture for the *why*.
-- **agents** — imperative and short.
+- **Agents** — imperative and short.
   Rules first, explanations after.
-- **docstrings** (shown in the reference layer) — the contract of the code element: what, inputs, outputs, errors, and `Docs:` links to the spec it implements.
+- **Docstrings** (shown in the reference layer) — the contract of the code element: what, inputs, outputs, errors, and `Docs:` links to the spec it implements.
 
 ## Templates
 

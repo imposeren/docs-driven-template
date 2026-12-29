@@ -29,7 +29,7 @@ Rationale: [BASE-0003](decisions/BASE-0003-docker-compose-as-entry-point.md) (an
 | -- | -- | -- |
 | Docker Engine + Compose v2 | yes | Runs everything. |
 | git | yes | Source and doc versions. |
-| prek | yes, for contributors | Commit hooks ([quality-gate.md](quality-gate.md)). |
+| `prek` | yes, for contributors | Commit hooks ([quality-gate.md](quality-gate.md)). |
 {%- if uses_uv_cooldown %}
 
 ## Dependency cooldown
@@ -43,14 +43,14 @@ exclude-newer = "{{ uv_cooldown_days }} days"
 ```
 
 - `exclude-newer = "{{ uv_cooldown_days }} days"`: `uv lock` takes only package versions uploaded to the index at least {{ uv_cooldown_days }} days before it resolves, for direct and transitive dependencies ([uv docs at tag {{ uv_version }}, "Dependency cooldowns"](https://github.com/astral-sh/uv/blob/{{ uv_version }}/docs/concepts/resolution.md#dependency-cooldowns)).
-  `uv.lock` records the span (`exclude-newer-span = "P{{ uv_cooldown_days }}D"` under `[options]`), not a date, so `uv lock --check` stays satisfied as time passes; uv resolves again only on `--upgrade`, `--refresh` or a changed requirement.
+  `uv.lock` records the span (`exclude-newer-span = "P{{ uv_cooldown_days }}D"` under `[options]`), not a date, so `uv lock --check` stays satisfied as time passes; `uv` resolves again only on `--upgrade`, `--refresh` or a changed requirement.
   Whatever installs from the lock (`uv sync`, the project's containers, CI) gets what the lock holds.
-- `required-version = ">={{ uv_version }}"`: {{ uv_version }} is the uv version the commit hooks pin, with which the cooldown was checked.
-  An older uv, from 0.9.17 on, stops with uv's version error instead of locking.
-  uv before 0.9.17 cannot read the span: it only warns that it cannot parse `pyproject.toml`'s settings, ignores the floor with them, and locks without the cooldown; the `uv-lock` commit hook ([quality-gate.md](quality-gate.md#prek-on-commit)) then reports the lock as out of date.
+- `required-version = ">={{ uv_version }}"`: {{ uv_version }} is the `uv` version the commit hooks pin, with which the cooldown was checked.
+  An older `uv`, from 0.9.17 on, stops with `uv`'s version error instead of locking.
+  `uv` before 0.9.17 cannot read the span: it only warns that it cannot parse `pyproject.toml`'s settings, ignores the floor with them, and locks without the cooldown; the `uv-lock` commit hook ([quality-gate.md](quality-gate.md#prek-on-commit)) then reports the lock as out of date.
 
-The lock is written with the uv that the `uv-lock` hook pins, so uv on the host stays optional: `prek exec uv-lock -- uv lock`.
-The same form runs any other uv command, such as `prek exec uv-lock -- uv lock --upgrade`.
+The lock is written with the `uv` that the `uv-lock` hook pins, so `uv` on the host stays optional: `prek exec uv-lock -- uv lock`.
+The same form runs any other `uv` command, such as `prek exec uv-lock -- uv lock --upgrade`.
 A new project writes its first lock this way, after setting `requires-python` in `pyproject.toml` to its Python version; the `uv-lock` hook fails until `uv.lock` exists.
 
 A release needed sooner (a security fix, or a requirement only a newer version meets) is let through for its package alone with an `exclude-newer-package` entry under `[tool.uv]` that gives a shorter duration, e.g. `exclude-newer-package = { setuptools = "2 days" }`, not `false`, which would lift the cooldown for that package for good.
@@ -62,7 +62,7 @@ Nothing removes it automatically; exemptions are rare enough to track by hand.
 
 | Service | Profile | Purpose |
 | -- | -- | -- |
-| `docs` | `docs` (run-once) | Any `docspecsite` command, e.g. `docker compose run --rm docs list --status specified`; built from docspecsite's repo at the pinned tag ([docs-tooling.md](docs-tooling.md#version)). |
+| `docs` | `docs` (run-once) | Any `docspecsite` command, e.g. `docker compose run --rm docs list --status specified`; built from `docspecsite`'s repo at the pinned tag ([docs-tooling.md](docs-tooling.md#version)). |
 | `docs-check` | `docs` (run-once) | `docspecsite check` |
 | `docs-build` | `docs` (run-once) | `docspecsite build` → `./site` |
 | `docs-serve` | `docs` | Pinned official Caddy image (`caddy:2.11.8`) serving `./site` with `docker/docs-serve/Caddyfile`, published on the host as **`127.0.0.1:8071`**. |
@@ -80,7 +80,7 @@ Conventions:
   Set them once in `.env` (gitignored): `printf 'UID=%s\nGID=%s\n' "$(id -u)" "$(id -g)" >> .env`.
 - Configuration via `.env` (gitignored) with a committed `.env.example`, once there is configuration.
 - Run-once tools use `docker compose run --rm <service>`; long-running ones `docker compose up`.
-- Machine-specific changes go in a `compose.override.yaml`, which compose loads automatically and git ignores; for example, to build docspecsite from a local checkout instead of its git tag, override `services.docs.build.context`.
+- Machine-specific changes go in a `compose.override.yaml`, which compose loads automatically and git ignores; for example, to build `docspecsite` from a local checkout instead of its git tag, override `services.docs.build.context`.
 
 ## See also
 
