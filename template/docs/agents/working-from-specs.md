@@ -21,8 +21,10 @@ Work that touches two or more docs of one layer still gets a task brief, also wh
 
 1. A fresh agent that works only over the docs (in Claude Code, the `task-collector` agent) writes the brief as the first section of the plan file, `notes/<topic>/plan.md` in the work branch's [notes folder](../meta/structure.md#outside-docs).
    It does not read the code: where the change goes in the code is for the planner and the implementer to find.
+
 2. The brief points to the docs instead of retelling them, and adds no requirement of its own.
    It has six parts:
+
    - **Scope:** each doc and section to build, with its status (`specified`, `changed`, or the status notes of a partly built doc) and, for `changed` docs, the commit that changed them.
      When the work is for one milestone, only the docs and sections due in it are in the scope ([milestone notes](../meta/lifecycle.md#milestone-notes)).
      A `draft` or `parked-draft` doc is never in the scope.
@@ -32,24 +34,38 @@ Work that touches two or more docs of one layer still gets a task brief, also wh
      A rule is quoted word for word only where one exact value or message decides the outcome.
    - **Decisions:** the ADRs that apply, and each decision the task needs that no ADR covers.
    - **Open questions:** each place where a builder would build something wrong without an answer and a wrong choice is costly to undo (stored data, an interface or message others rely on, a rule in another doc) — a rule the work needs that no doc gives, two docs that disagree, a needed decision without an ADR — each with a recommended answer.
-   - **Defaults:** each other case in the scope's sections where the choice changes what a user sees, with the default the brief proposes; a case where any reasonable choice gives the same result, and misuse the scope's docs do not touch, is not listed.
+   - **Defaults:** each other case in the scope's sections where the choice changes what a user sees, with the default the brief proposes.
+     A case where any reasonable choice gives the same result, and misuse the scope's docs do not touch, are not listed.
    - **Reading list:** each doc to read, with one line on what the implementer needs from it.
      It names an index doc above an architecture doc where that doc relies on it for context, since a doc does not repeat what its parents say ([reading-strategy.md](reading-strategy.md#steps)).
-3. The open questions go to the user in at most two rounds of dialog; the questions left after them, and the defaults, are shown in one message, each with why it should be answered or the default taken for it, and the user may answer any of them there.
-   The user accepts or replaces each default; a replaced default is handled as an answered question.
-   No new questions are prepared after that, unless one of the user's own answers opens a new point: then one follow-up question about that point, asked the same way.
+
+3. The open questions go to the user in at most two rounds of dialog.
+   The questions left after them, and the defaults, are shown in one message, each with why it should be answered or the default taken for it.
+   The user may answer any of them there.
+   The user accepts or replaces each default, and a replaced default is handled as an answered question.
+   No new questions are prepared after that.
+   The one exception is a new point that one of the user's own answers opens: it gets one follow-up question, asked the same way.
    Each answer, and each accepted default, is written into the docs by its kind:
-   a missing rule, or two docs that disagree, by a spec fix (a `spec:` commit, as in [changing what the system does](#changing-what-the-system-does)); a needed decision by a `proposed` ADR with the answer as its recommendation, which the user decides ([below](#decision-records-adrs)).
+
+   - A missing rule, or two docs that disagree, by a spec fix (a `spec:` commit, as in [changing what the system does](#changing-what-the-system-does)).
+   - A needed decision by a `proposed` ADR with the answer as its recommendation, which the user decides ([below](#decision-records-adrs)).
+
    These spec fixes get one **consistency review** of their diff by a fresh agent that did not write them, limited to consistency checks.
    It checks that the fix agrees with the docs around it, says each fact once, reads one way and describes the target state.
    Its findings are fixed or go to the user, and the fixes are not reviewed again.
    Then the brief is updated once, only where the fixes changed something, without a new search for gaps, and the user reviews it.
-4. Only then is the rest of the plan written, citing the brief and the docs; each plan task names the docs from the brief that it needs, so an implementer starts from those links; those docs are also what the task's spec review checks its code against.
-   The final review checks the code against the docs in the brief's scope ([step 6 below](#implementing-a-specified-doc)).
+
+4. Only then is the rest of the plan written, citing the brief and the docs.
+   Each plan task names the docs from the brief that it needs, so an implementer starts from those links.
+   The task's spec review checks its code against those same docs.
+   The final review checks the code against the docs in the brief's scope ([the review before a commit](#implementing-a-specified-doc)).
+
+When no doc or section is left for the scope, because the request names only drafts or docs that are already `implemented`, no brief is written, and the agent reports the docs it found with their statuses.
 
 ## Implementing a `specified` doc
 
-1. Read the task brief, if there is one, and the docs it lists; otherwise read the doc and its counterparts ([reading-strategy.md](reading-strategy.md)).
+1. Read the task brief, if there is one, and the docs it lists.
+   Otherwise read the doc and its counterparts ([reading-strategy.md](reading-strategy.md)).
    The scenarios whose `Feature` intros link the sections being built are the acceptance criteria ([meta/lifecycle.md](../meta/lifecycle.md#scenario-docs)).
 
 2. If anything needed to build it is ambiguous or missing, **fix the spec first** (or ask) — don't encode a guess only in code.
@@ -57,7 +73,8 @@ Work that touches two or more docs of one layer still gets a task brief, also wh
 3. Write tests from the scenarios first, then the code:
 
    - A change to existing logic starts with a test that fails — run it and see it fail before changing the code.
-   - New code (a new function, class or module) also gets its tests first, but don't run them while they can only fail on a missing import or attribute; run them once the code exists.
+   - New code (a new function, class or module) also gets its tests first, but don't run them while they can only fail on a missing import or attribute.
+     Run them once the code exists.
 
    Add `Docs: <path>` lines to docstrings of the main code elements, and `code:` entries to the doc.
    If the project validates the references in its code (`Docs:` lines, and references to other code in docstrings), run the code check once the implementation is done (`docker compose run --rm docs check --optional-checks code`).
@@ -70,7 +87,7 @@ Work that touches two or more docs of one layer still gets a task brief, also wh
 5. Write or update the [guides](../guides/index.md) for any new procedure it introduces (setup, migration, release step): whoever builds a thing writes its guide.
    From `v1.0.0` on, a change that needs an action from users who upgrade is added to its release's entry in the upgrade guide ([meta/versioning.md](../meta/versioning.md#upgrading-between-releases)).
 
-6. Run the checks — stage the change and run `prek run` (the commit hooks, on the staged files only), and the tests — then get the change reviewed before proposing a commit ([quality-gate.md](../architecture/quality-gate.md#review-before-commit)):
+6. **Review before a commit:** run the checks — stage the change and run `prek run` (the commit hooks, on the staged files only), and the tests — then get the change reviewed before proposing a commit ([quality-gate.md](../architecture/quality-gate.md#review-before-commit)):
 
    - The **spec review**: a review in a fresh context checks the change against the docs it implements (for a planned task, the docs the task names): does the code do what they say, are statuses honest, and does nothing contradict an `implemented` doc the changed code relates to (its `Docs:` lines and `code:` entries).
      It does not judge the change against the plan, the brief or code-quality rules.
@@ -79,7 +96,8 @@ Work that touches two or more docs of one layer still gets a task brief, also wh
      The review may suggest a new item as a finding when the change brings a step no tool can detect, and the user decides whether it is added.
    - The **code review**: the code itself is reviewed separately, by the project's code review (in Claude Code, `/code-review` or an equivalent review skill).
    - A change to behavior is also checked live: run the changed command or endpoint and look at its output.
-   - Fix what the review finds, and say in the summary what it found and what was left; if the review was skipped, say so and why.
+   - Fix what the review finds, and say in the summary what it found and what was left.
+     If the review was skipped, say so and why.
 
 ## Changing what the system does
 
@@ -88,7 +106,7 @@ A scenario doc is edited in place without a build status, and the section that o
 A change is written in the layer that owns the fact ([meta/layers.md](../meta/layers.md)).
 The other layers change only where their own part changes.
 Commit them together with a subject like `spec: <what changed>`.
-That commit is the change request; implementing it follows the steps above.
+That commit is the change request, and implementing it follows the steps of [Implementing a `specified` doc](#implementing-a-specified-doc).
 Write and edit the doc text as [Writing and editing doc text](#writing-and-editing-doc-text) says.
 
 ## Sharing a draft or an idea
@@ -106,8 +124,8 @@ Outside the docs written from an approved design ([Designing before specifying](
 
 What a draft may hold, its moves, and where an idea for a scenario doc starts are in [meta/lifecycle.md](../meta/lifecycle.md#drafts).
 
-A draft gets the docs check (hard rule 6 in [index.md](index.md#hard-rules)).
-The plain-language review and the builder check of [Designing before specifying](#designing-before-specifying) run on its move to `specified`, not on each edit.
+A draft gets the docs check (the hard rule on running the docs checks in [index.md](index.md#hard-rules)).
+The plain-language rewrite, the meaning check and the builder check of [Designing before specifying](#designing-before-specifying) run on its move to `specified`, not on each edit.
 
 When the user takes a draft up, its status becomes `draft`, and the work goes through [Designing before specifying](#designing-before-specifying) with the draft as input.
 The draft then makes the move that [meta/lifecycle.md](../meta/lifecycle.md#drafts) gives for its kind.
@@ -117,27 +135,45 @@ When work on it stops before it is agreed, its status becomes `parked-draft` ([m
 
 New design work (a feature, a component, a cross-cutting change) is first worked out with the user in a **design note**, and only then written down as specs.
 A technical choice is design work too, once its discussion decides what gets built with it ([decision records](#decision-records-adrs)).
-In Claude Code this is the superpowers `brainstorming` skill, then `writing-plans`; the rules below replace those skills' default locations and steps.
+In Claude Code this is the `brainstorming` skill of the [superpowers](https://github.com/obra/superpowers) plugin, then its `writing-plans` skill.
+The rules below replace those skills' default locations and steps.
+Without the plugin, follow the steps below by hand.
 
 1. **Design note:** `notes/<topic>/design.md` in the work branch's [notes folder](../meta/structure.md#outside-docs).
    One design may cover several specs; it ends with the list of docs to create or change (path and layer; the `spec-writer` agent writes them).
    It is a working note of the branch: nothing under `docs/` links to it.
+
 2. **Specs:** once the user approves the design, the listed docs are written as usual (the [meta rules](../meta/index.md), the agents' own rules), with the note as input, not as the spec.
    They may replace a draft, which then makes its move ([meta/lifecycle.md](../meta/lifecycle.md#drafts)).
-   They stand on their own and don't copy the note's structure; technical choices become `proposed` ADRs ([below](#decision-records-adrs)).
-   The note's list of changes ("X becomes Y") describes the change, and no doc carries it as text.
-   Why an option of a technical choice was not taken goes to that choice's ADR.
-   The note's open points and likely changes stay in the note, and its weighed approaches go to an architecture doc's "Ways not taken" only as far as [meta/architecture-docs.md](../meta/architecture-docs.md#ways-not-taken) allows.
+   They stand on their own and don't copy the note's structure.
+   Each part of the note has its own place:
+
+   - Technical choices become `proposed` ADRs ([below](#decision-records-adrs)).
+   - Why an option of a technical choice was not taken goes to that choice's ADR.
+   - The weighed approaches go to an architecture doc's "Ways not taken" only as far as [meta/architecture-docs.md](../meta/architecture-docs.md#ways-not-taken) allows.
+   - The open points and likely changes stay in the note.
+   - The list of changes ("X becomes Y") describes the change, and no doc carries it as text.
+
    Where the note conflicts with existing docs or ADRs, the conflict goes to the user instead of the note winning.
-   Then a fresh subagent that has not seen the design or the code reads the behavior, scenario and UI docs the `spec-writer` lists in its report, and rewrites what a non-developer user would not understand.
-   Its rewrite is checked for meaning: another fresh subagent compares the text before and after it and lists every rule, case, condition, default or message that was lost, added or changed; each one is fixed or goes to the user.
-   Then comes a builder check on the specs: a fresh subagent that can read the code, and look up its symbols and their uses with the language server where the project has one, reads the new and changed specs as the planner of their implementation would, and lists every place where it would have to guess: a missing message or rule, a case two requirements answer differently, a planned code location that does not fit the code.
-   Each one is fixed in the spec or goes to the user.
-   A library's or tool's own effect that [meta/layers.md](../meta/layers.md#architecture) keeps out of architecture is removed instead.
-   A missing rule is fixed in the layer that owns it, and the other layer gets at most a link.
-   When behavior, scenario or UI specs have rules that architecture docs enforce, these steps and the user's review run layer by layer, as [Reviewing across layers](#reviewing-across-layers) says.
-   The user reviews each layer after its steps, so they read its text once, in its final form; each step is its own commit on the spec branch, so its changes show as a plain diff.
-3. **Plan:** only once those docs are `specified` (scenario docs: agreed, without `status`), an implementation plan in `notes/<topic>/plan.md` that cites them as its spec, starting with a [task brief](#preparing-a-task-brief) for work that touches two or more docs in one layer, or sections of a partly built doc; then [implementing](#implementing-a-specified-doc) as above.
+
+   The written docs then go through these steps, in this order:
+
+   1. **Plain-language rewrite:** a fresh subagent that has not seen the design or the code reads the behavior, scenario and UI docs the `spec-writer` lists in its report, and rewrites what a non-developer user would not understand.
+   2. **Meaning check:** another fresh subagent compares the text before and after the rewrite and lists every rule, case, condition, default or message that was lost, added or changed.
+      Each one is fixed or goes to the user.
+   3. **Builder check:** a fresh subagent that can read the code, and look up its symbols and their uses with the language server where the project has one, reads the new and changed specs as the planner of their implementation would.
+      It lists every place where it would have to guess: a missing message or rule, a case two requirements answer differently, a planned code location that does not fit the code.
+      Each one is fixed in the spec or goes to the user.
+      A library's or tool's own effect that [meta/layers.md](../meta/layers.md#architecture) keeps out of architecture is removed instead.
+      A missing rule is fixed in the layer that owns it, and the other layer gets at most a link.
+   4. **The user's review:** the user reviews each layer after its other steps, so they read its text once, in its final form.
+
+   Each step is its own commit on the spec branch, so its changes show as a plain diff.
+   When behavior, scenario or UI specs have rules that architecture docs enforce, the steps run layer by layer, as [Reviewing across layers](#reviewing-across-layers) says.
+
+3. **Plan:** only once those docs are `specified` (scenario docs: agreed, without a `status` field), an implementation plan in `notes/<topic>/plan.md` that cites them as its spec.
+   It starts with a [task brief](#preparing-a-task-brief) for work that touches two or more docs in one layer, or sections of a partly built doc.
+   Then comes [implementing](#implementing-a-specified-doc) as above.
 
 ### Thinking ahead
 
@@ -155,13 +191,13 @@ Every design, in a design note or written straight into specs, questions each as
 
 A spec change to behavior, scenario or UI docs whose rules architecture docs enforce is reviewed layer by layer, whether the change edits those architecture docs or not:
 
-1. The behavior, scenario and UI docs get their reviews, and their fixes are applied: the plain-language rewrite, the meaning check and the builder check of [Designing before specifying](#designing-before-specifying), then the user's review.
+1. **Product reviews:** the behavior, scenario and UI docs get their reviews, and their fixes are applied: the plain-language rewrite, the meaning check and the builder check of [Designing before specifying](#designing-before-specifying), then the user's review.
 
-2. The architecture docs that enforce their rules are brought in line with the fixed docs: each changed rule is enforced as it now reads.
+2. **Architecture update:** the architecture docs that enforce their rules are brought in line with the fixed docs: each changed rule is enforced as it now reads.
    A dropped rule leaves the places that enforced it.
    Its section's entry goes only when the doc enforces no other rule of that section, and its mechanism goes unless another rule still relies on it.
 
-3. A **traceability check** by a fresh agent that did not write the architecture docs takes each architecture doc that step 2 changed or whose `related:` field names a changed doc.
+3. **Traceability check:** a fresh agent that did not write the architecture docs takes each architecture doc that the architecture update changed or whose `related:` field names a changed doc.
    It compares the doc with the behavior and UI docs its `related:` field names, and lists:
 
    - A section of those docs with a rule that the architecture doc enforces, missing from its [Requirements fulfilled](../meta/architecture-docs.md#requirements-fulfilled) list.
@@ -174,17 +210,23 @@ A spec change to behavior, scenario or UI docs whose rules architecture docs enf
    Each item is fixed in the layer that owns the fact, or goes to the user.
    A library's or tool's own effect that [meta/layers.md](../meta/layers.md#architecture) keeps out of architecture is removed instead.
 
-4. The architecture docs get their reviews: the builder check, then the user's.
+4. **Architecture reviews:** the architecture docs get the builder check, then the user's review.
 
-When step 3 or step 4 changes a behavior, scenario or UI doc, the agent proposes one more run of steps 2 and 3 to the user, limited to the rules that changed.
+When the traceability check or the architecture reviews change a behavior, scenario or UI doc, the agent proposes one more run of the architecture update and the traceability check to the user, limited to the rules that changed.
 The proposal names what could drift without it: an architecture doc that enforces the old form of a rule, or an entry that links a rule that is gone.
-The user decides, and steps 2 and 3 run at most twice.
+The user decides, and those two steps run at most twice.
 
 Reviewed together, the architecture is checked against behavior that is still changing: the same problem can be found in both layers, and an architecture fix can follow text that a behavior fix replaces.
 
 ## Writing a new doc
 
-Use the `/new-doc` skill (Claude Code) or copy a [template](../meta/templates/index.md); place it at the mirrored path, or for an architecture doc as [meta/structure.md](../meta/structure.md#mirrored-paths) says; list it in the parent `index.md` with a one-line description; add `related:` links both ways, except to a draft ([meta/lifecycle.md](../meta/lifecycle.md#links-to-a-draft)).
+Use the `/new-doc` skill (Claude Code), or do its steps by hand:
+
+- Copy a [template](../meta/templates/index.md).
+- Place the doc at the mirrored path, or for an architecture doc as [meta/structure.md](../meta/structure.md#mirrored-paths) says.
+- List it in the parent `index.md` with a one-line description.
+- Add `related:` links both ways, except to a draft ([meta/lifecycle.md](../meta/lifecycle.md#links-to-a-draft)).
+
 Write its text as [Writing and editing doc text](#writing-and-editing-doc-text) says.
 
 ## Writing and editing doc text
@@ -220,7 +262,8 @@ A choice has become design work once its discussion decides more than that of wh
 It then continues as a design note ([designing before specifying](#designing-before-specifying)).
 What gets built with the choice goes into a design doc, and the ADR keeps the choice and names that design doc in its `related:` list.
 
-Unlike other docs it keeps its reasoning forever; when a decision changes, a **new** ADR supersedes the old one ([meta/lifecycle.md](../meta/lifecycle.md#adrs)).
+Unlike other docs it keeps its reasoning forever.
+When a decision changes, a **new** ADR supersedes the old one ([meta/lifecycle.md](../meta/lifecycle.md#adrs)).
 Its ID uses this repo's prefix and the next number of that prefix ([meta/structure.md](../meta/structure.md#adr-ids)).
 
 Agents:

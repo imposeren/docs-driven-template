@@ -37,7 +37,8 @@ Each layer below says what it owns and what it leaves to which layer.
 
 ## meta
 
-Rules of the documentation system itself. Tool-agnostic.
+Rules of the documentation system itself.
+They hold for any docs tooling.
 Changes here change how every other doc is written, so they should be rare and deliberate.
 
 ## behavior
@@ -54,10 +55,9 @@ Concrete, checkable situations in **Gherkin** (Feature / Scenario / Given / When
 Each scenario names its actor ("As an anonymous visitor", "As a signed-in customer with a saved payment method").
 Scenarios are precise enough to become automated acceptance tests later.
 They own the exact cases: concrete values in, a concrete outcome out.
-They leave the rule in general words to behavior, which each `Feature` links, and add no rule of their own.
-A scenario doc has no build status.
-Each `Feature` links the section of the behavior or UI doc that owns its rule ([lifecycle.md](lifecycle.md#scenario-docs)).
-**Not here:** implementation details; UI pixel specifics unless they *are* the behavior.
+They leave the rule in general words to behavior or UI, whose section each `Feature` links ([authoring.md](authoring.md#style-per-layer)), and add no rule of their own.
+A scenario doc has no build status ([lifecycle.md](lifecycle.md#scenario-docs)).
+**Not here:** implementation details, or UI pixel specifics unless they *are* the behavior.
 
 ## architecture
 
@@ -67,7 +67,7 @@ It also owns the rules that only the system has, such as a lock order, and the g
 It names each of them, and the place where each product rule is enforced, by their exact names.
 It says why this way, links the ADRs, and names the ways not taken that a builder would likely try ([architecture-docs.md](architecture-docs.md#ways-not-taken)).
 Its headings and how a doc is cut are in [architecture-docs.md](architecture-docs.md).
-An ADR owns one technology choice: the options, the pick, the reasons, and a short note on its use ([working-from-specs.md](../agents/working-from-specs.md#decision-records-adrs)).
+An ADR owns one technology choice: the options, the pick, the reasons, and a short note on its use ([agents/working-from-specs.md](../agents/working-from-specs.md#decision-records-adrs)).
 What is built with the choice is architecture's.
 **Not here:**
 
@@ -80,7 +80,7 @@ What is built with the choice is architecture's.
 ## ui
 
 The user interface: screens, user flows between them, layout and wireframes, and design-system rules (components, colors, typography).
-Describes what users *see*; the behavior layer says what the system *does*, scenarios say exactly what happens.
+Describes what users *see*, while the behavior layer says what the system *does* and scenarios say exactly what happens.
 UI owns what is on a screen and how a person moves: screens, controls and their states.
 The words a UI doc shows on a screen are placeholders that make the screen readable, and the build may word them differently.
 It leaves whether something is allowed, and when, to behavior.
@@ -91,7 +91,7 @@ Wireframes and flows are kept as text-based diagrams (Mermaid) or images committ
 
 Step-by-step procedures for tasks people and agents perform on the project: "add an API endpoint", "add a database migration", "release and roll back", "rotate a secret".
 A guide describes the **current** way to do something (target state, like every doc), not a one-off change.
-Guides link to the architecture docs that explain *why*; architecture docs link to the guides that say *how to*.
+Guides link to the architecture docs that explain *why*, and architecture docs link to the guides that say *how to*.
 The upgrade guide is current in the same way: it says how to reach the current release from an earlier one ([versioning.md](versioning.md#upgrading-between-releases)).
 **Not here:** explanations of design (architecture) or one-time instructions.
 
@@ -104,9 +104,12 @@ Complements the short root `CLAUDE.md`, which points here.
 
 Precise lookup information. Three parts:
 
-- `reference/code/` — **generated** from the code and its docstrings (the programming interface of the code); never edited by hand.
-- `reference/web-api/` — **generated** from the committed, machine-readable schema of the web (HTTP) API; never edited by hand.
-- `reference/external/` — **hand-written** facts about third-party platforms the project depends on: what their APIs offer, limits and quotas, terms of use, quirks; one doc (or directory) per platform, with links to the platform's own documentation and the date facts were checked.
+- `reference/code/` — **generated** from the code and its docstrings (the programming interface of the code).
+  It is never edited by hand.
+- `reference/web-api/` — **generated** from the committed, machine-readable schema of the web (HTTP) API.
+  It is never edited by hand.
+- `reference/external/` — **hand-written** facts about third-party platforms the project depends on: what their APIs offer, limits and quotas, terms of use, quirks.
+  Each platform has one doc (or directory), with links to the platform's own documentation and the date facts were checked.
   Hand-written docs link *into* it with `code:` and `web-api:` links, and code docstrings link *back* to hand-written docs (see [linking.md](linking.md#code-links)).
 
 ## Choosing a layer

@@ -22,6 +22,6 @@ A project adds its own components in sections, e.g. **Product** (the parts users
 
 | Component | Meaning |
 | -- | -- |
-| `quality-gate` | Pre-commit checks, CI and review. |
-| `dev-environment` | Local development setup (docker compose). |
+| `quality-gate` | Review, commit hooks and, once the project has it, CI. |
+| `dev-environment` | Local development setup (Docker Compose). |
 | `deploy` | Releasing and deploying the project. |

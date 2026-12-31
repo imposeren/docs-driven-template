@@ -13,14 +13,15 @@ related:
 
 # Reading strategy for agents
 
-Context is limited; the docs are built so you can stop early.
+Context is limited, and the docs are built so you can stop early.
 Read **breadth-first, summaries first**, and go deeper only when the current doc does not answer your question.
 
 ## Steps
 
 1. **Locate.**
    If you were given a doc, start there.
-   Otherwise open the relevant layer's `index.md`, or use the docs tooling's `list` query (see [architecture/docs-tooling.md](../architecture/docs-tooling.md)).
+   Otherwise open the relevant layer's `index.md`, or list docs by a value such as their status: `docker compose run --rm docs list --status specified` ([architecture/docs-tooling.md](../architecture/docs-tooling.md)).
+   `--layer`, `--component` and `--tag` filter the same way.
    Without tooling, grep front matter: `grep -rl "components: \[.*<c>" docs/`.
 2. **Read the summary.**
    Front-matter `summary` plus the document brief (the first paragraph). Often enough.
@@ -34,13 +35,14 @@ Read **breadth-first, summaries first**, and go deeper only when the current doc
 
 ## History and diffs: use git, not the site
 
-The rendered HTML site is for humans ([docspecsite](https://github.com/imposeren/docspecsite/blob/main/docs/behavior/index.md)); read raw Markdown and use git:
+The rendered HTML site is for humans ([docspecsite](https://github.com/imposeren/docspecsite/blob/main/docs/behavior/index.md)).
+Read raw Markdown and use Git:
 
 - **A doc's versions**: `git log --format='%h %as %s' -- docs/<path>`.
 - **What changed in each version**: `git log -p -- docs/<path>`.
 - **A doc as of a commit**: `git show <sha>:docs/<path>`.
 - **Changes between two versions**: `git diff <old> <new> -- docs/<path>`.
-- **Which docs link here (before changing or redirecting a doc)**: the docs tooling's `backlinks` query ([architecture/docs-tooling.md](../architecture/docs-tooling.md)), or, without tooling, a grep for the file name.
+- **Which docs link here (before changing or redirecting a doc)**: `docker compose run --rm docs backlinks docs/<path>`, or, without tooling, a grep for the file name.
 
 ## Typical reading sets
 
@@ -55,4 +57,4 @@ The rendered HTML site is for humans ([docspecsite](https://github.com/imposeren
 - Don't load whole layers "for context".
 - Don't treat an **old version** page or a `draft`/`parked-draft`/`deprecated`/`redirect` doc as current spec.
   A draft shows what is being considered, not what to build ([meta/lifecycle.md](../meta/lifecycle.md#drafts)).
-- Don't infer requirements from code alone; code may lag behind a `specified` or `changed` doc or section.
+- Don't infer requirements from code alone, because code may lag behind a `specified` or `changed` doc or section.

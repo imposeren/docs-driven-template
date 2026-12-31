@@ -13,6 +13,6 @@ related:
 # Glossary — product terms
 
 Plain-language meanings of product words.
-Developer terms are in [architecture/glossary.md](../architecture/glossary.md); documentation terms in [meta/glossary.md](../meta/glossary.md).
+Developer terms are in [architecture/glossary.md](../architecture/glossary.md), and documentation terms are in [meta/glossary.md](../meta/glossary.md).
 
 <!-- Entries follow meta/authoring.md, "Terms and abbreviations" and "Two columns are a list". -->

@@ -12,13 +12,14 @@ related:
 
 # Architecture decision records
 
-An **ADR** ([architecture decision record](../../meta/glossary.md#adr)) records one decision: context, options considered, decision, consequences.
-Each ADR has an ID `<PREFIX>-NNNN` that is never reused ([meta/structure.md](../../meta/structure.md#adr-ids)); a changed decision gets a **new** ADR and the old one becomes `decision: superseded` ([meta/lifecycle.md](../../meta/lifecycle.md#adrs)).
+An **ADR** ([architecture decision record](../../meta/glossary.md#adr)) records one decision: context, options considered, decision and consequences.
+Each ADR has an ID `<PREFIX>-NNNN` that is never reused ([meta/structure.md](../../meta/structure.md#adr-ids)).
+A changed decision gets a **new** ADR, and the old one becomes `decision: superseded` ([meta/lifecycle.md](../../meta/lifecycle.md#adrs)).
 New ADRs start from [the template](../../meta/templates/adr.md) and use this repo's prefix (`adr_prefix` in `docspecsite.toml`).
 
 ## Docs in this folder
 
-Each line gives the ADR's `decision` and `status`, then its title ([meta/lifecycle.md](../../meta/lifecycle.md#adrs)).
+Each line gives the values of the ADR's front-matter fields `decision` and `status`, then its title ([meta/lifecycle.md](../../meta/lifecycle.md#adrs)).
 
 ### BASE — from the template
 

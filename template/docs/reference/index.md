@@ -13,7 +13,7 @@ related:
 # Reference
 
 Precise lookup information.
-Two parts are **generated** during the docs build and never edited by hand; one is **hand-written**.
+Two parts are **generated** during the docs build and never edited by hand, and one is **hand-written**.
 
 ## Docs in this folder
 
@@ -21,4 +21,4 @@ Two parts are **generated** during the docs build and never edited by hand; one 
 - [HTTP API reference (generated)](web-api/index.md) — Generated reference for the web API, for frontend developers, API clients and agents.
 - [External platforms](external/index.md) — Hand-written facts about the third-party platforms the project depends on.
 
-How hand-written docs link here: `code:` links and `web-api:` links, see [meta/linking.md](../meta/linking.md#code-links).
+Hand-written docs link here with `code:` links and `web-api:` links, as in [meta/linking.md](../meta/linking.md#code-links).

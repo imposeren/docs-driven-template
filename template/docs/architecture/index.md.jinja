@@ -18,18 +18,19 @@ The **application architecture** is added as behavior and scenario docs are writ
 ## Solution strategy
 
 - **Documentation first.**
-  Docs are the spec; code follows ([meta/](../meta/index.md)).
-- **Docker everywhere.**
-  Every task — dev, tests, docs, CI steps — runs in containers defined in the repo ([dev-environment.md](dev-environment.md)).
+  Docs are the spec, and code follows them ([meta/](../meta/index.md)).
+- **Docker for the project's services and tools.**
+  The docs tools and the project's own services and tools run in containers defined in the repo ([dev-environment.md](dev-environment.md)).
+  The commit hooks run with `prek` on the host ([quality-gate.md](quality-gate.md#prek-on-commit)).
 - **Few dependencies in custom tooling.**
-  Reach for an established library before writing code; keep custom scripts small.
+  Reach for an established library before writing code, and keep custom scripts small.
 
 ## Docs in this folder
 
 - [Docs tooling](docs-tooling.md) — How docs are checked, rendered with per-doc history, and served, by `docspecsite`.
-- [Quality gate](quality-gate.md) — How every change is checked: the review against its spec, commit hooks and CI.
+- [Quality gate](quality-gate.md) — How every change is checked: the review against its spec, commit hooks and, once the project has it, CI.
 {% if uses_ruff_base %}- [Ruff rules](ruff-rules.md) — The Ruff rules every Python file is checked against, and how the project adapts them.
-{% endif %}- [Development environment](dev-environment.md) — docker compose as the single entry point, and what the host needs.
+{% endif %}- [Development environment](dev-environment.md) — Docker Compose as the single entry point, and what the host needs.
 - [Versioning and releases](versioning.md) — Release versions (SemVer tied to the public interface) and where they are defined.
 - [Architecture decision records](decisions/index.md) — Architecture decision records ([ADRs](../meta/glossary.md#adr)).
 - [Components](components.md) — The list of components (front-matter values and path segments).

@@ -13,9 +13,11 @@ related:
 # User interface
 
 What users see and how they move between screens: screen descriptions, user flows, wireframes (Mermaid diagrams or committed images), and design-system rules.
-It complements [behavior](../behavior/index.md) (what the system does) and [scenarios](../scenarios/index.md) (exactly what happens); see [meta/layers.md](../meta/layers.md#ui).
+It complements [behavior](../behavior/index.md) (what the system does) and [scenarios](../scenarios/index.md) (exactly what happens).
+What belongs here is in [meta/layers.md](../meta/layers.md#ui).
 
-> This layer is not written yet; it starts when the user interface is designed.
+> This layer is not written yet.
+> It starts when the user interface is designed.
 
 ## Docs in this folder
 

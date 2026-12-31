@@ -1,7 +1,7 @@
 [project]
 name = "{{ python_project_name }}"
 version = "0.1.0"
-requires-python = ">=3.14" # the project's Python; edit before the first lock
+requires-python = ">=3.14" # The project's Python. Edit it before the first lock.
 dependencies = []
 {%- set dev_pins = [] %}
 {%- if uses_pyrefly_check %}{% set dev_pins = dev_pins + [("pyrefly", pyrefly_version)] %}{% endif %}
@@ -24,7 +24,7 @@ exclude-newer = "{{ uv_cooldown_days }} days"
 {%- if uses_ruff_base %}
 
 [tool.ruff]
-# Rules come from ruff-base.toml; what a project may set here: docs/architecture/ruff-rules.md.
+# Rules come from `ruff-base.toml`. What a project may set here is in `docs/architecture/ruff-rules.md`.
 extend = "ruff-base.toml"
 {%- endif %}
 {%- if uses_pyrefly_check %}

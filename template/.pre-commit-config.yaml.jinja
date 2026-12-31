@@ -1,11 +1,12 @@
-# Commit hooks, run by prek. See docs/architecture/quality-gate.md.
-# mdformat, docs-check{% if uses_ruff_base %}, Ruff{% endif %}{% if uses_uv_cooldown %}, uv{% endif %}{% if uses_pyrefly_check %}, Pyrefly{% endif %} run in environments prek creates; docs-check comes
-# from docspecsite's repo, pinned to the same tag as compose.yaml.
-# commit-msg: for checks a project adds that skip `wip:` commits (docs/architecture/quality-gate.md).
+# Commit hooks, run by `prek`. See `docs/architecture/quality-gate.md`.
+# `mdformat`, `docs-check`{% if uses_ruff_base %}, Ruff{% endif %}{% if uses_uv_cooldown %}, `uv`{% endif %}{% if uses_pyrefly_check %}, Pyrefly{% endif %} run in environments `prek` creates. `docs-check` comes
+# from `docspecsite`'s repo, pinned to the same tag as `compose.yaml`.
+# `commit-msg`: for checks a project adds that skip `wip:` commits (`docs/architecture/quality-gate.md`).
 # Such a hook gets no file names, so it checks the whole project and needs `always_run: true`.
-# `prek run` leaves out commit-msg hooks, so CI runs such a check as a step of its own.
+# `prek run` leaves out `commit-msg` hooks, so such a check is a step of its own in the full checks
+# (`docs/guides/contributor-setup.md`) and, once the project has it, in CI.
 default_install_hook_types: [pre-commit, commit-msg]
-# Hooks without `stages` run on the commit and by hand, not again at commit-msg.
+# Hooks without `stages` run on the commit and by hand, not again at `commit-msg`.
 default_stages: [pre-commit, manual]
 repos:
   - repo: builtin
@@ -33,7 +34,7 @@ repos:
     hooks:
       # Sees only the standard library and the project's own code: its environment holds
       # Pyrefly alone. Once the project has third-party dependencies, switch it to
-      # `language: system` with the project's own Pyrefly (the pin in pyproject.toml),
+      # `language: system` with the project's own Pyrefly (the pin in `pyproject.toml`),
       # which runs where those dependencies are installed, on the host or in a container.
       - id: pyrefly-check
 {% endif %}
@@ -41,7 +42,7 @@ repos:
     rev: 1.0.0
     hooks:
       - id: mdformat
-        # Not docs: templates hold <placeholder> text that mdformat would escape, and a
+        # Not docs: templates hold <placeholder> text that `mdformat` would escape, and a
         # branch's working notes never reach the default branch.
         exclude: ^(docs/meta/templates|notes)/
         additional_dependencies:
@@ -60,8 +61,8 @@ repos:
         exclude: ^(\.pre-commit-config\.yaml|notes/.*)$
 
   - repo: https://github.com/imposeren/docspecsite
-    rev: {{ docspecsite_version }} # keep equal to the tag in compose.yaml
+    rev: {{ docspecsite_version }} # keep equal to the tag in `compose.yaml`
     hooks:
-      # Runs on every commit, whatever is staged: docspecsite's
-      # docs/architecture/distribution.md ("prek hook") says why.
+      # Runs on every commit, whatever is staged: `docspecsite`'s
+      # `docs/architecture/distribution.md` ("prek hook") says why.
       - id: docs-check

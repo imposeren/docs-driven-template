@@ -1,6 +1,6 @@
 ---
 title: Quality gate
-summary: How every change is checked on its way in — the review against its spec, commit hooks and CI.
+summary: How every change is checked on its way in — the review against its spec, commit hooks and, once the project has it, CI.
 layer: architecture
 status: specified
 milestone: foundation
@@ -22,13 +22,14 @@ related:
 
 # Quality gate
 
-Changes pass three checkpoints: **review** before they are committed, **`prek`** hooks when committing (seconds, deterministic), and **CI** after the push.
+Changes pass two checkpoints from the start: **review** before they are committed, and **`prek`** hooks when committing (seconds, deterministic).
+[**CI**](#ci-after-push) after the push becomes the third once the project adds it.
 Rationale: [BASE-0002](decisions/BASE-0002-quality-gate-no-mistakes-and-prek.md) (an [architecture decision record](../meta/glossary.md#adr)).
 
 ## prek (on commit)
 
-[prek](https://github.com/j178/prek), a fast drop-in reimplementation of `pre-commit`, runs these checks on every commit.
-[`.pre-commit-config.yaml`](../../.pre-commit-config.yaml) says what each hook runs and for which files, and [prek's docs](https://prek.j178.dev/) how it works.
+[`prek`](https://github.com/j178/prek), a fast drop-in reimplementation of `pre-commit`, runs these checks on every commit.
+[`.pre-commit-config.yaml`](../../.pre-commit-config.yaml) says what each hook runs and for which files, and [`prek`'s docs](https://prek.j178.dev/) say how it works.
 
 | Hook | Checks |
 | -- | -- |
@@ -52,7 +53,8 @@ The host needs only `prek`: every hook runs in an environment that `prek` create
 {%- if uses_pyrefly_check %}
 Once the project has third-party dependencies, `pyrefly-check` moves to the project's own Pyrefly, as its comment in `.pre-commit-config.yaml` says, and then runs where those dependencies are installed.
 {%- endif %}
-A rebase does not run the hooks, so after one `prek run --from-ref <base> --to-ref HEAD` checks every file the branch changed.
+A rebase does not run the hooks.
+[The setup guide](../guides/contributor-setup.md#daily-use) has the command that checks the files of a rebased branch.
 
 Tests do not run on a commit: work in progress is committed often, and a test run would slow down each of those commits.
 Run them by hand: the tests of what changed when a piece of work is done, and the full suite before a branch is merged.
@@ -60,23 +62,29 @@ Run them by hand: the tests of what changed when a piece of work is done, and th
 Commits whose message starts with `wip:` (work in progress) can get lighter handling by the hooks, such as skipping slow checks.
 The template ships no such check.
 A project that adds one makes it a `commit-msg` hook, since only that stage sees the message: it skips a `wip:` commit and runs on every other one.
-It checks the whole project, and CI runs it as a step of its own.
+It checks the whole project, and `prek run` leaves it out, so it is a step of its own in the [full checks](../guides/contributor-setup.md#full-checks) and, once the project has it, in CI.
 The comments in `.pre-commit-config.yaml` say why.
 
 ## Review (before commit)
 
-Every change is reviewed against the docs it implements before it is committed: does the code do what its `specified` docs say, are statuses honest (`specified` → `implemented`), and does nothing contradict an `implemented` doc ([agents/working-from-specs.md](../agents/working-from-specs.md)).
-Agent work gets two agent reviews, each in a fresh context: a spec review against the docs it implements, and a code review of the code itself (in Claude Code, `/code-review` or an equivalent review skill), as [step 6 of implementing a doc](../agents/working-from-specs.md#implementing-a-specified-doc) describes; then the maintainer's review.
+Every change is reviewed against the docs it implements before it is committed: does the code do what its `specified` docs say, are statuses honest (`specified` → `implemented`), and does nothing contradict an `implemented` doc ([agents/working-from-specs.md](../agents/working-from-specs.md))?
+Agent work gets two agent reviews, a spec review and a code review, each in a fresh context, as [Implementing a `specified` doc](../agents/working-from-specs.md#implementing-a-specified-doc) describes.
+The maintainer's review comes after them.
 Nothing is committed before all of them.
 The spec review and the maintainer's review also read the project's [review checklist](review-checklist.md) of steps no tool can detect.
 A change that alters behavior is also checked live — the changed command or endpoint is run and its output inspected — not only through its tests.
 
-Pushing goes straight to `origin`; there is no separate push gate.
+Pushing goes straight to `origin`, because there is no separate push gate.
 
 ## CI (after push)
 
-CI re-runs the `prek` hooks and the tests on every push, as the backstop for anything committed without them.
+> **Milestone:** `later`
+
+CI (continuous integration) re-runs the `prek` hooks and the tests on every push, as the backstop for anything committed without them.
 The CI system is the project's own choice, recorded in an ADR.
+
+A new project has no CI, and usually adds it later.
+Until then, a person or an agent runs the [full checks](../guides/contributor-setup.md#full-checks) by hand before a branch is merged and before a release.
 
 ## See also
 

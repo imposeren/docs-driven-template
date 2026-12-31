@@ -1,13 +1,13 @@
-# docspecsite settings. See docs/architecture/docs-tooling.md.
+# Settings of `docspecsite`. See `docs/architecture/docs-tooling.md`.
 adr_prefix = {{ adr_prefix | tojson }}
 # ADRs that come from the template keep their IDs.
 external_adr_prefixes = {{ external_adr_prefixes | tojson }}
 {% if repo_url %}source_url = {{ repo_url | tojson }}
 {% endif %}
-# Warnings of this level or above fail the check (docs/behavior/check-warnings.md).
+# Warnings of this level or above fail the check (`docs/behavior/check-warnings.md` in `docspecsite`'s repo).
 [check]
 fail_on = 3
 
-# Scenario docs have no size limit (docs/meta/authoring.md, "Keep it small").
+# Scenario docs have no size limit (`docs/meta/authoring.md`, "Keep it small").
 [check.warnings.doc.size]
 off_for_paths = ["docs/scenarios/**"]

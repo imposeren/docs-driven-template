@@ -54,13 +54,17 @@ A [draft](lifecycle.md#drafts) may propose a change to its parent.
 An `index.md` must:
 
 1. Summarize the area in its document brief.
-2. List every direct child doc and child directory in a `## Docs in this folder` section, one list item each with a one-line description: `- [Checkout](checkout.md) — …`, or `- [Orders](orders/index.md) — …` for a directory (redirect docs may be left out).
+2. List every direct child doc and child directory in a `## Docs in this folder` section, one list item each with a one-line description: `- [Checkout](checkout.md) — …`, or `- [Orders](orders/index.md) — …` for a directory.
    The link text is the child's `title` from its [front matter](front-matter.md#fields), for a directory the `title` of its `index.md`.
-   A child whose title is a placeholder, such as a doc template, is linked by a name for what it is.
-   The ADR index is the exception: it links each ADR by its ID, in the form that [lifecycle.md](lifecycle.md#adrs) gives.
-   A project that sets `index_must_list_drafts = false` in the `[check]` table of `docspecsite.toml` may leave out its draft child docs too ([lifecycle.md](lifecycle.md#links-to-a-draft)).
-   A child directory is listed even when its own `index.md` is a draft, since the entry stands for the whole directory.
-   The index may have other sections before or after it; links to children elsewhere do not count as listing them.
+   The index may have other sections before or after this one, but links to children elsewhere do not count as listing them.
+
+Special cases of an entry:
+
+- A redirect doc may be left out.
+- A child whose title is a placeholder, such as a doc template, is linked by a name for what it is.
+- The ADR index links each ADR by its ID instead of its title, in the form that [lifecycle.md](lifecycle.md#adrs) gives.
+- A project that sets `index_must_list_drafts = false` in the `[check]` table of `docspecsite.toml` may leave out its draft child docs too ([lifecycle.md](lifecycle.md#links-to-a-draft)).
+- A child directory is listed even when its own `index.md` is a draft, since the entry stands for the whole directory.
 
 An entry states the child's role or main purpose, as its general idea, like the child's [summary](front-matter.md#fields).
 It does not describe how the child's subject works: its rules, cases, steps, conditions or values.
@@ -68,7 +72,8 @@ Naming a few of the child's topics is fine.
 The entry does not copy a long `summary` front-matter field either.
 A redirect doc that must name all its targets is exempt.
 
-No doc links up to its parent by hand: the parent is always derivable from the path (the `index.md` of the same directory, or of the directory above for an `index.md`), editors and GitHub show the directory tree, and rendered pages show a generated breadcrumb.
+No doc links up to its parent by hand, because the parent always follows from the path ([linking.md](linking.md#link-kinds)).
+Editors and GitHub show the directory tree, and rendered pages show a generated breadcrumb.
 
 ## Mirrored paths
 
@@ -101,7 +106,8 @@ When it needs sub-docs:
 - Lowercase, words separated by `-`: `order-sync.md`.
 - No `#`, `%` or `?` in file or directory names: they have a meaning in URLs and break links to the rendered page.
 - Name the *thing*, not an action: `checkout.md`, not `add-checkout.md`.
-- A glossary is named `glossary.md`, in any directory; one that grows into a directory becomes `glossary/` ([growing a doc into a directory](#growing-a-doc-into-a-directory)).
+- A glossary is named `glossary.md`, in any directory.
+  One that grows into a directory becomes `glossary/` ([growing a doc into a directory](#growing-a-doc-into-a-directory)).
   Every doc named `glossary.md`, and every doc below a directory named `glossary/` at any depth, is a glossary: a doc that defines terms and has no build status ([lifecycle.md](lifecycle.md#docs-without-a-build-status)).
 - ADRs ([architecture decision records](glossary.md#adr)): `architecture/decisions/<PREFIX>-NNNN-<slug>.md`, see [ADR IDs](#adr-ids).
 
@@ -110,9 +116,10 @@ When it needs sub-docs:
 Every ADR has an ID `<PREFIX>-NNNN`, e.g. `BASE-0002`, used in its file name (`architecture/decisions/BASE-0002-<slug>.md`), its title and every citation.
 
 - **Prefix:** each repo has its own, set by `adr_prefix` in `docspecsite.toml` at the repo root.
-  A repo can also hold **external ADRs**: ADRs that come from elsewhere and keep the ID they have there; `external_adr_prefixes` in `docspecsite.toml` lists their prefixes.
+  A repo can also hold **external ADRs**: ADRs that come from elsewhere and keep the ID they have there.
+  `external_adr_prefixes` in `docspecsite.toml` lists their prefixes.
   `BASE` is the prefix of the template's own ADRs, which every project created from the template holds.
-  A template option can bring ADRs under a prefix of its own, such as `PYRF` for the Pyrefly language server; only projects that chose the option hold them.
+  A template option can bring ADRs under a prefix of its own, such as `PYRF` for the Pyrefly language server, and only projects that chose the option hold them.
 - **Number:** each prefix has its own gap-free sequence, starting at `0001`.
   A number is never reused, not even after its ADR is superseded.
   A repo has one sequence for all its ADRs, whatever layer or part of the system they are about.
@@ -124,7 +131,8 @@ Every ADR has an ID `<PREFIX>-NNNN`, e.g. `BASE-0002`, used in its file name (`a
 `README.md` (humans) and `CLAUDE.md` (Claude Code) at the repo root are short entry points that link into `docs/`.
 From `v1.0.0` on, `CHANGELOG.md` is there too ([versioning.md](versioning.md#upgrading-between-releases)).
 Working notes of a branch (its design note, its plan) live in `notes/<topic>/`, where `<topic>` is the branch's name with every `/` replaced by `--` (`spec/login` → `spec--login`).
-They are committed on that branch only and never reach the default branch; they are not part of the spec and do not follow these rules.
+They are committed on that branch only and never reach the default branch.
+They are not part of the spec and do not follow these rules.
 Outside the docs written from an approved design ([Designing before specifying](../agents/working-from-specs.md#designing-before-specifying)), what a note describes becomes a [draft doc](lifecycle.md#drafts) only when the user asks for it.
 An agent may propose it once, when the conversation suggests that the user wants co-authors to see something, and never writes a draft doc on its own.
 The note file is not moved, and nothing under `docs/` links to it.
