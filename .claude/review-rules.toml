@@ -1,0 +1,7 @@
+# The review rules that this repo turns on.
+[code]
+extend-select = ["common"]
+
+[design]
+# `extra`: the review rules of the docs template's method.
+extend-select = ["common", "extra"]
