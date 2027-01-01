@@ -70,7 +70,7 @@ With these values, the **same content** lives on elsewhere:
 
 With these, the content is **gone**:
 
-- `replaced`: something different now does its job (a new subsystem, a third-party service, a redesign).
+- `replaced`: something different now does its job (a new subsystem, a third-party service, or a redesign).
   The `redirect_to` field points to the doc describing the replacement, and the `reason` field says what replaced it and why.
 - `removed`: **nothing** replaces it.
   There is no `redirect_to` field, and the `reason` field says why.
@@ -78,16 +78,16 @@ With these, the content is **gone**:
 
 A delete costs more than a redirect doc: from the deleting commit on, the deleted doc has no pages on the site, its old versions included.
 Links to it from old versions of other docs follow [Links in old versions](#links-in-old-versions).
-A path used again after a delete keeps the history from before the delete: the doc at that path, whether the old doc restored or a new one, has those older versions too.
+A path used again after a delete keeps the history from before the delete: the doc at that path, whether it is the old doc restored or a new one, has those older versions too.
 The deleting commit is no version of the doc.
 
 ## Viewing history
 
-For each doc, readers can see the list of its versions (date, short revision id, commit subject without its `spec:`/`docs:` prefix), open any old version, and see what changed relative to the previous version.
+For each doc, readers can see the list of its versions (date, short revision ID, commit subject without its `spec:`/`docs:` prefix), open any old version, and see what changed relative to the previous version.
 
 ## Old versions are loud
 
-An old version must be impossible to mistake for the current spec: it carries a lasting warning that links to the latest version, as `docspecsite`'s [DSR-9](https://github.com/imposeren/docspecsite/blob/main/docs/behavior/site.md#rendering) specifies.
+An old version must be impossible to mistake for the current spec: it carries a lasting warning that links to the latest version, as [DSR-9](https://github.com/imposeren/docspecsite/blob/main/docs/behavior/site.md#rendering) of `docspecsite` specifies.
 
 ## Links in old versions
 

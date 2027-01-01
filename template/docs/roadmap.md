@@ -13,7 +13,7 @@ related:
 
 Milestones in the order they are reached.
 A milestone is a target state, not a list of tasks: it is reached when nothing that is due in it with the priority `must` is left to build ([meta/lifecycle.md](meta/lifecycle.md#using-status-as-a-task-list)).
-Milestone ids (the values used in the `milestone` field) never change once used.
+Milestone IDs (the values used in the `milestone` field) never change once used.
 
 | Id | Goal |
 | -- | -- |

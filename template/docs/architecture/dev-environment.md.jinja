@@ -13,6 +13,9 @@ related:
 {%- if uses_uv_cooldown %}
   - architecture/decisions/PYCHK-0001-prebuilt-python-checks.md
 {%- endif %}
+{%- if uses_coverage_check %}
+  - architecture/decisions/COV-0001-diff-cover-for-changed-lines.md
+{%- endif %}
   - architecture/docs-tooling.md
   - guides/contributor-setup.md
 ---
@@ -20,7 +23,7 @@ related:
 # Development environment
 
 The docs tools run through **Docker Compose**, defined in `compose.yaml` at the repo root, and so do the project's own services and tools as they are added.
-The commit hooks{% if uses_uv_cooldown %}, and `uv` through them,{% endif %} run with `prek` on the host.
+The commit hooks{% if uses_uv_cooldown %}, and `uv` through them,{% endif %} run with `prek` on the host{% if uses_coverage_check %}, and the [coverage check](quality-gate.md#coverage-of-changed-lines) runs there with `uvx`{% endif %}.
 Once the project has [CI](quality-gate.md#ci-after-push), it uses the same images.
 Rationale: [BASE-0003](decisions/BASE-0003-docker-compose-as-entry-point.md) (an [architecture decision record](../meta/glossary.md#adr)).
 
@@ -33,6 +36,13 @@ Rationale: [BASE-0003](decisions/BASE-0003-docker-compose-as-entry-point.md) (an
 | `prek` | yes, for contributors | Commit hooks ([quality-gate.md](quality-gate.md)). |
 {%- if uses_pyrefly %}
 | Pyrefly | only for agent-assisted work | The language server that agents use ([PYRF-0001](decisions/PYRF-0001-pyrefly-language-server.md)). |
+{%- endif %}
+{%- if uses_coverage_check and uses_pyrefly %}
+| `uv` | only for the coverage check and a global install of Pyrefly | Runs `diff-cover` ([COV-0001](decisions/COV-0001-diff-cover-for-changed-lines.md)), and installs Pyrefly globally ([setup guide](../guides/contributor-setup.md#steps)). |
+{%- elif uses_coverage_check %}
+| `uv` | only for the coverage check | Runs `diff-cover` ([COV-0001](decisions/COV-0001-diff-cover-for-changed-lines.md)). |
+{%- elif uses_pyrefly %}
+| `uv` | only for a global install of Pyrefly | Installs Pyrefly globally ([setup guide](../guides/contributor-setup.md#steps)). |
 {%- endif %}
 {%- if uses_uv_cooldown %}
 
@@ -55,7 +65,7 @@ exclude-newer = "{{ uv_cooldown_days }} days"
   `uv` before 0.9.17 cannot read the span: it only warns that it cannot parse `pyproject.toml`'s settings, ignores the floor with them, and locks without the cooldown.
   The `uv-lock` commit hook ([quality-gate.md](quality-gate.md#prek-on-commit)) then reports the lock as out of date.
 
-The lock is written with the `uv` that the `uv-lock` hook pins, so `uv` on the host stays optional: `prek exec uv-lock -- uv lock`.
+The lock is written with the `uv` that the `uv-lock` hook pins, so `uv` on the host is optional for writing the lock: `prek exec uv-lock -- uv lock`.
 The same form runs any other `uv` command, such as `prek exec uv-lock -- uv lock --upgrade`.
 A new project writes its first lock this way, after setting `requires-python` in `pyproject.toml` to its Python version.
 The `uv-lock` hook fails until `uv.lock` exists.
@@ -95,4 +105,4 @@ Conventions:
 
 ## See also
 
-- [docs-tooling.md](docs-tooling.md) — docs commands.
+- [docs-tooling.md](docs-tooling.md) — the docs tool, its pinned version and its settings.

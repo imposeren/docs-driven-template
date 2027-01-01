@@ -1,11 +1,10 @@
 ---
 title: "BASE-0003: docker compose as the single entry point"
-summary: The docs tools and the project's services and tools are Docker Compose services, so the host needs only Docker, Git and, for the commit hooks, `prek`.
+summary: The project's services and tools run through Docker Compose, so that the same commands work on any machine and in CI.
 layer: architecture
 status: implemented
 milestone: foundation
 priority: must
-decision: accepted
 date: 2026-11-16
 components: [dev-environment]
 tags: [adr, docker, compose]
@@ -30,7 +29,9 @@ The project should be runnable on any machine and in CI with the same commands, 
 Option 3: the same commands then work on any machine and in CI, while host-native toolchains drift and dev containers depend on the editor.
 `compose.yaml` defines tool services (docs) and the application stack.
 Native toolchains stay optional for speed and IDE support.
-The commit hooks are the exception: `prek` runs them on the host ([BASE-0002](BASE-0002-quality-gate-no-mistakes-and-prek.md)).
+The commit hooks are the exception: `prek` runs them on the host ([BASE-0002](BASE-0002-quality-gate-no-mistakes-and-prek.md)), because it creates each hook's environment itself, so a commit needs no container and no language toolchain.
+This costs one more host tool.
+The way back is a Docker Compose service that runs the same hooks.
 Design: [dev-environment.md](../dev-environment.md).
 
 ## Consequences

@@ -52,7 +52,7 @@ In the layer's `index.md`, "Solution strategy" holds the approaches that everyth
   A reader who misses context in a doc finds it in the index docs above it, nearest first.
 - A doc describes what its own part does.
   It says what another part does only where that is a constraint its choices need ([authoring.md](authoring.md#writing-for-agents-as-well-as-humans)).
-  When a choice would be right even if the other part did not exist, the doc gives as its reason the part's own job or an approach of the layer's Solution strategy, not the other part, even when the other part prompted the choice.
+  When a choice would be right even if the other part did not exist, the doc gives as its reason the part's own job or an approach of the layer's "Solution strategy", not the other part, even when the other part prompted the choice.
 - The aim: for each heading of the list, the doc or a doc above it answers the question, or the question does not arise for this part.
   It is an aim for the writer and a question a reviewer may ask.
   A missing heading is never a finding by itself.
@@ -62,7 +62,7 @@ In the layer's `index.md`, "Solution strategy" holds the approaches that everyth
 ## How a doc is cut
 
 - The headings of the list are the top level.
-  Under "Building blocks" and "Runtime", each section is named after a thing or a flow of the system: a record, a component, a lookup, a check, a lock, a scheduled run.
+  Under "Building blocks" and "Runtime", each section is named after a thing or a flow of the system: a record, a component, a lookup, a check, a lock, or a scheduled run.
 - No section is named after a situation that the person meets, such as "A card that is declined".
   A situation is a behavior topic.
   In architecture it appears as an entry of "Requirements fulfilled", and as a step or a case inside the thing that handles it, such as the payment check.
@@ -109,7 +109,7 @@ The content picks the form:
 - A flow of three or more parties: a sequence diagram (Mermaid) and a few notes.
 - A decision with several inputs: a table of the inputs, the answer and what is written.
 - A guarantee: one sentence with its mechanism.
-- A check that enforces a rule: optionally the lead-ins **Enforces**, **Where**, **Reads**, **Decides / writes**, **Fails how**.
+- A check that enforces a rule: optionally the lead-ins **Enforces**, **Where**, **Reads**, **Decides / writes**, and **Fails how**.
 
 ## Ways not taken
 
@@ -127,11 +127,15 @@ The list borrows from these conventions, each read on 2026-12-10:
 - **`arc42`**, template version 9.1.3: <https://arc42.org/download> and <https://docs.arc42.org/home/>.
   Requirements are referred to and not restated (section 1.1).
   Building blocks, runtime and crosscutting concepts come from sections 5, 6 and 8.
-- **The C4 model**: <https://c4model.com/>. Zoom levels, and no code level in long-lived docs.
+- **The C4 model**: <https://c4model.com/>.
+  From it come the zoom levels, and the advice to leave the code level out of long-lived docs.
 - **Philippe Kruchten, "Architectural Blueprints — The 4+1 View Model of Software Architecture"**, IEEE Software 12(6), 1995: <https://www.cs.ubc.ca/~gregor/teaching/papers/4+1view-architecture.pdf>.
-  The process view: concurrency, integrity, fault tolerance.
+  From it comes the process view, which covers concurrency, integrity and fault tolerance.
 - **ISO/IEC/IEEE 42010**: <http://www.iso-architecture.org/42010/>.
-  Concerns, views and correspondences between them.
+  From it come the concerns, the views and the correspondences between them.
   The 2022 text was not read, so the points come from the site's pages on the 2011 requirements and the 2022 changes.
 - **Malte Ubl, "Design Docs at Google"**, 2020: <https://www.industrialempathy.com/posts/design-docs-at-google/>.
-  Not a requirements doc, non-goals, alternatives considered.
+  These points come from this post:
+  - A design doc is not a requirements doc (section "Context and scope").
+  - It names its non-goals (section "Goals and non-goals").
+  - It describes the alternatives that were considered (section "Alternatives considered").

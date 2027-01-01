@@ -15,7 +15,7 @@ related:
 
 The docs are checked and rendered by [`docspecsite`](https://github.com/imposeren/docspecsite), a separate tool that implements the rules in [meta/](../meta/index.md).
 It reads `docs/` and Git history, checks every doc, and writes a static site with every version of every doc to `site/` (gitignored).
-What it provides and how it works is in [`docspecsite`'s docs](https://github.com/imposeren/docspecsite/blob/main/docs/behavior/index.md).
+What it provides and how it works are in [the docs of `docspecsite`](https://github.com/imposeren/docspecsite/blob/main/docs/behavior/index.md).
 Why this tool: [BASE-0001](decisions/BASE-0001-docs-checked-and-rendered-by-docspecsite.md) (an [architecture decision record](../meta/glossary.md#adr)).
 
 ## Where it runs

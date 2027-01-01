@@ -21,14 +21,14 @@ The **application architecture** is added as behavior and scenario docs are writ
   Docs are the spec, and code follows them ([meta/](../meta/index.md)).
 - **Docker for the project's services and tools.**
   The docs tools and the project's own services and tools run in containers defined in the repo ([dev-environment.md](dev-environment.md)).
-  The commit hooks run with `prek` on the host ([quality-gate.md](quality-gate.md#prek-on-commit)).
+  What runs on the host instead, such as the commit hooks, is in [dev-environment.md](dev-environment.md#host-requirements).
 - **Few dependencies in custom tooling.**
   Reach for an established library before writing code, and keep custom scripts small.
 
 ## Docs in this folder
 
 - [Docs tooling](docs-tooling.md) — How docs are checked, rendered with per-doc history, and served, by `docspecsite`.
-- [Quality gate](quality-gate.md) — How every change is checked: the review against its spec, commit hooks and, once the project has it, CI.
+- [Quality gate](quality-gate.md) — How every change is checked on its way into the project, by people, agents and automatic checks.
 {% if uses_ruff_base %}- [Ruff rules](ruff-rules.md) — The Ruff rules every Python file is checked against, and how the project adapts them.
 {% endif %}- [Development environment](dev-environment.md) — Docker Compose as the single entry point, and what the host needs.
 - [Versioning and releases](versioning.md) — Release versions (SemVer tied to the public interface) and where they are defined.

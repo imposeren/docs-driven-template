@@ -58,8 +58,8 @@ Every doc should let a reader move up, down, across and to code, by the kinds of
 - **In docstrings**, a line `Docs: <path relative to docs/>` (one or more) links the code back to hand-written docs.
 - `Docs:` lines belong to the code, not to the docs: one may be stale for any reason, and that is not an error of the docs.
   Whoever works on the code can find stale ones with the code check (`docspecsite check --optional-checks code`, [agents/working-from-specs.md](../agents/working-from-specs.md#implementing-a-specified-doc)).
-- **`web-api:<operationId>`** in a Markdown link target refers to one endpoint of the web API, by its operation id in the committed HTTP API schema.
-  An unknown operation id is an error, with the same "specified but not written yet" exception as `code:` links.
+- **`web-api:<operationId>`** in a Markdown link target refers to one endpoint of the web API, by its operation ID in the committed HTTP API schema.
+  An unknown operation ID is an error, with the same "specified but not written yet" exception as `code:` links.
 
 ## Derived links (provided by tooling)
 

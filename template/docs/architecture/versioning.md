@@ -21,7 +21,7 @@ The project's own architecture docs say what its public interface is and how an 
 
 The part a release bumps:
 
-- **MAJOR**: the public interface changes incompatibly (something is removed or renamed, an input becomes required, an output changes shape).
+- **MAJOR**: the public interface changes incompatibly (something is removed or renamed, an input becomes required, or an output changes shape).
 - **MINOR**: new features, including backward-compatible additions to the interface.
 - **PATCH**: fixes and internal changes with no new features and an unchanged interface.
 
@@ -33,4 +33,4 @@ Before `v1.0.0`, the interface is not considered stable: incompatible changes bu
   The headings of the upgrade guide and `CHANGELOG.md` name releases, but the build does not read the version from them.
 - The build derives the version from the tag, so what it builds reports the same version.
 - Builds from untagged commits get a development version.
-  It is derived from the commit id and, once a release tag exists, from the last tag.
+  It is derived from the commit ID and, once a release tag exists, from the last tag.

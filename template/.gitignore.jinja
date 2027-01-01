@@ -1,6 +1,11 @@
 # Generated docs site
 /site/
 /.docspecsite-cache/
+{%- if uses_coverage_check %}
+
+# Coverage report, written by a run of the full test suite
+/{{ coverage_report }}
+{%- endif %}
 
 # Env / secrets
 .env

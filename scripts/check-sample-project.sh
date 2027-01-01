@@ -20,6 +20,8 @@ COPIER_VERSION=9.19.1
 RUFF_VERSION=0.17.3
 PYREFLY_VERSION=1.4.0
 UV_VERSION=0.13.7
+# Keep equal to diff_cover_version in copier.yml.
+DIFF_COVER_VERSION=12.0.0
 # The last template release without the python_checks question: the update samples start from it. Needs the
 # release tags in the clone (not a shallow or tagless one).
 PRE_PYTHON_CHECKS_REF=v0.2.9
@@ -140,6 +142,22 @@ expect_no_python_checks() {
     done
 }
 
+# Assert that the sample project <name> has none of the coverage option's parts (COV-0001). The section in
+# working-from-specs.md comes with every project.
+expect_no_coverage() {
+    local name="$1" path
+    expect_file "$name" no docs/architecture/decisions/COV-0001-diff-cover-for-changed-lines.md
+    expect_line "$name" .copier-answers.yml "coverage_report: ''"
+    expect_line "$name" docs/agents/working-from-specs.md "## Coverage of changed lines"
+    expect_no_line "$name" CLAUDE.md "Coverage report:"
+    expect_no_line "$name" docspecsite.toml "COV"
+    expect_no_line "$name" .gitignore "Coverage report"
+    for path in decisions/index quality-gate dev-environment; do
+        expect_no_line "$name" "docs/architecture/$path.md" "COV-0001"
+    done
+    expect_no_line "$name" docs/guides/contributor-setup.md "coverage check"
+}
+
 # Assert that the sample project <name> has the minimal starter pyproject.toml: a [project] table, no tool settings.
 expect_minimal_pyproject() {
     local name="$1"
@@ -173,6 +191,7 @@ commit_msg_output="$(cd "$work_dir/no-languages" && prek run --stage commit-msg 
 ! grep --quiet --extended-regexp 'Passed|Failed' <<< "$commit_msg_output" || fail "hooks of 'no-languages' run again at commit-msg: $commit_msg_output"
 expect_no_pyrefly no-languages
 expect_no_python_checks no-languages
+expect_no_coverage no-languages
 expect_file no-languages no pyproject.toml
 expect_file no-languages no "$NOTE_PATH"
 expect_line no-languages .copier-answers.yml "has_design_review_note: false"
@@ -194,11 +213,37 @@ note_docs_paths="$(grep --only-matching '`docs/[^`]*`' "$work_dir/where-note/$NO
 while IFS= read -r docs_path; do expect_file where-note yes "$docs_path"; done <<< "$note_docs_paths"
 echo "ok: where-to-look note"
 
+# The coverage option: every part of it, with the pinned command in both files that give it. The where-to-look note is
+# added to check its decisions line.
+copy_sample coverage --data coverage_report=coverage/lcov.info --data has_design_review_note=true || fail "creating 'coverage'"
+check_sample coverage
+coverage_command="uvx diff-cover==$DIFF_COVER_VERSION coverage/lcov.info --compare-branch=main --include-untracked"
+expect_line coverage CLAUDE.md 'Coverage report: `coverage/lcov.info`'
+expect_line coverage CLAUDE.md "Lines that need no test: none"
+expect_line coverage CLAUDE.md "$coverage_command"
+expect_line coverage docs/architecture/quality-gate.md "## Coverage of changed lines"
+expect_line coverage docs/architecture/quality-gate.md "$coverage_command"
+expect_line coverage docs/agents/working-from-specs.md "## Coverage of changed lines"
+expect_file coverage yes docs/architecture/decisions/COV-0001-diff-cover-for-changed-lines.md
+expect_line coverage docs/architecture/decisions/index.md "[COV-0001](COV-0001-diff-cover-for-changed-lines.md) — implemented — "
+expect_line coverage docspecsite.toml 'external_adr_prefixes = ["BASE", "COV"]'
+expect_line coverage .gitignore "/coverage/lcov.info"
+expect_line coverage docs/architecture/dev-environment.md '| `uv` | only for the coverage check |'
+expect_line coverage docs/guides/contributor-setup.md "only if you run the [coverage check]"
+for path in quality-gate dev-environment; do
+    expect_line coverage "docs/architecture/$path.md" "  - architecture/decisions/COV-0001-diff-cover-for-changed-lines.md"
+done
+expect_line coverage "$NOTE_PATH" '`SMP-NNNN` are this project'"'"'s own, and `BASE-NNNN`, `COV-NNNN` come from the template.'
+# The README repeats the command for projects that turn the option on by hand.
+[ "$(grep --count --fixed-strings "uvx diff-cover==$DIFF_COVER_VERSION <path> --compare-branch=main" "$template_dir/README.md")" = 2 ] \
+    || fail "README.md does not give the coverage command twice with diff-cover $DIFF_COVER_VERSION"
+echo "ok: coverage option"
+
 # Python with Anthropic's Pyright plugin, plus HTML and CSS (no plugin).
 copy_sample python-official --data 'languages=["python", "html-css"]' --data 'python_checks=["ruff"]' || fail "creating 'python-official'"
 check_sample python-official
 expect_line python-official .claude/settings.json '"pyright-lsp@claude-plugins-official": true'
-expect_line python-official docs/agents/code-lookup.md "- **HTML and CSS**: none (agents use grep)"
+expect_line python-official docs/agents/code-lookup.md '- **HTML and CSS**: none (agents use `grep`)'
 expect_no_pyrefly python-official
 expect_line python-official .copier-answers.yml "python_language_server: official"   # the default follows the tick
 
@@ -211,12 +256,12 @@ expect_line python-pyrefly-ts .claude/settings.json '"repo": "imposeren/claude-p
 expect_line python-pyrefly-ts .claude/settings.json '"typescript-lsp@claude-plugins-official": true'
 expect_file python-pyrefly-ts yes docs/architecture/decisions/PYRF-0001-pyrefly-language-server.md
 expect_line python-pyrefly-ts docspecsite.toml 'external_adr_prefixes = ["BASE", "PYRF"]'
-expect_line python-pyrefly-ts docs/agents/code-lookup.md "- **SQL**: none (agents use grep)"
+expect_line python-pyrefly-ts docs/agents/code-lookup.md '- **SQL**: none (agents use `grep`)'
 expect_no_python_checks python-pyrefly-ts
 expect_minimal_pyproject python-pyrefly-ts
 
 # Python with the defaults: all three checks ticked, Pyrefly's language server. The where-to-look note is added to check
-# its decisions line with every prefix of the template's ADRs.
+# its decisions line with several prefixes of the template's ADRs.
 copy_sample python-defaults --data 'languages=["python"]' --data has_design_review_note=true || fail "creating 'python-defaults'"
 for check in ruff pyrefly uv-cooldown; do
     expect_line python-defaults .copier-answers.yml "- $check"
@@ -362,6 +407,7 @@ for language_server in official pyrefly; do
     expect_line "update-$language_server" .copier-answers.yml "python_checks: []"
     expect_line "update-$language_server" .copier-answers.yml "python_language_server: $language_server"
     expect_no_python_checks "update-$language_server"
+    expect_no_coverage "update-$language_server"
     expect_file "update-$language_server" yes docs/architecture/review-checklist.md
 done
 # A project without Python gaining it: nothing records a language server, so all three checks are ticked.
@@ -376,6 +422,7 @@ for check in ruff pyrefly uv-cooldown; do
     expect_line update-gains-python .copier-answers.yml "- $check"
 done
 expect_line update-gains-python .copier-answers.yml "python_language_server: pyrefly"
+expect_no_coverage update-gains-python
 expect_file update-gains-python yes ruff-base.toml
 expect_file update-gains-python yes docs/architecture/ruff-rules.md
 expect_file update-gains-python yes docs/architecture/decisions/PYCHK-0001-prebuilt-python-checks.md
@@ -426,7 +473,7 @@ grep --quiet --fixed-strings --line-regexp "# Project-owned line." "$work_dir/py
 echo "ok: project-owned files are kept"
 
 # The prefixes of the template's ADRs are refused as a project's ADR prefix, by the question's validator.
-for template_prefix in BASE PYRF PYCHK; do
+for template_prefix in BASE PYRF PYCHK COV; do
     expect_refused "adr_prefix=$template_prefix" "$template_prefix is a prefix of the template's ADRs" \
         --data adr_prefix="$template_prefix"
     echo "ok: adr_prefix=$template_prefix is refused"

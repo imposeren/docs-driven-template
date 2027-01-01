@@ -14,7 +14,7 @@ related:
 Copy a template to its target path, then replace every `<placeholder>`.
 Leave out a `related` or "See also" line whose doc does not exist, or is a draft while this doc is not one.
 Template files are excluded from indexes and checks for placeholder values.
-The `status` in a template is the starting value for the new doc, and says nothing about the template itself.
+The `status` field in a template holds the starting value for the new doc, and says nothing about the template itself.
 
 ## Docs in this folder
 

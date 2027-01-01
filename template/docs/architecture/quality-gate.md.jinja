@@ -1,8 +1,8 @@
 ---
 title: Quality gate
-summary: How every change is checked on its way in — the review against its spec, commit hooks and, once the project has it, CI.
+summary: How every change is checked on its way into the project, by people, agents and automatic checks.
 layer: architecture
-status: specified
+status: [implemented, specified]
 milestone: foundation
 priority: must
 components: [quality-gate]
@@ -12,6 +12,9 @@ related:
   - architecture/decisions/BASE-0004-mdformat-for-markdown.md
 {%- if uses_python_checks %}
   - architecture/decisions/PYCHK-0001-prebuilt-python-checks.md
+{%- endif %}
+{%- if uses_coverage_check %}
+  - architecture/decisions/COV-0001-diff-cover-for-changed-lines.md
 {%- endif %}
 {%- if uses_ruff_base %}
   - architecture/ruff-rules.md
@@ -49,7 +52,7 @@ Rationale: [BASE-0002](decisions/BASE-0002-quality-gate-no-mistakes-and-prek.md)
 
 A project adds the hooks for its other languages and tools (linters, formatters, type checkers) next to these, with an ADR for each tool choice.
 
-The host needs only `prek`: every hook runs in an environment that `prek` creates.
+The hooks need only `prek` on the host: every hook runs in an environment that `prek` creates.
 {%- if uses_pyrefly_check %}
 Once the project has third-party dependencies, `pyrefly-check` moves to the project's own Pyrefly, as its comment in `.pre-commit-config.yaml` says, and then runs where those dependencies are installed.
 {%- endif %}
@@ -65,26 +68,53 @@ A project that adds one makes it a `commit-msg` hook, since only that stage sees
 It checks the whole project, and `prek run` leaves it out, so it is a step of its own in the [full checks](../guides/contributor-setup.md#full-checks) and, once the project has it, in CI.
 The comments in `.pre-commit-config.yaml` say why.
 
-## Review (before commit)
+{% if uses_coverage_check %}## Coverage of changed lines
+
+A run of the full suite writes a coverage report, `{{ coverage_report }}`, which says which lines the tests ran.
+A run of a part of the tests does not write it, because it would show lines as missed that other tests cover.
+<One or two sentences on how the test tool of the project writes the report.>
+
+The report names each file by a path that leads to it from the repo root, such as `src/app.py`.
+A path inside a container, such as `/repo/src/app.py`, is not found on the host, so a test tool that writes such paths is set to write relative ones.
+
+`diff-cover` compares the report with the branch's changed lines ([COV-0001](decisions/COV-0001-diff-cover-for-changed-lines.md)).
+Run it from the repo root:
+
+```
+uvx diff-cover=={{ diff_cover_version }} {{ coverage_report }} --compare-branch=main --include-untracked
+```
+
+`main` is the project's default branch: a project with another one writes that name here and in the command in `CLAUDE.md`.
+
+It runs no tests.
+It lists the changed lines that no test ran, only in files that the report contains.
+The output `No lines with coverage information in this diff.` has two possible causes: the branch changes no measured line, or the paths in the report are wrong.
+A file with a wrong path is left out without a message, so after a change to how the report is written, check once that the output names a changed file.
+
+No commit hook and no CI step reads the report.
+Which lines need a test, and when the check is run: [agents/working-from-specs.md](../agents/working-from-specs.md#coverage-of-changed-lines).
+
+{% endif %}## Review (before commit)
 
 Every change is reviewed against the docs it implements before it is committed: does the code do what its `specified` docs say, are statuses honest (`specified` → `implemented`), and does nothing contradict an `implemented` doc ([agents/working-from-specs.md](../agents/working-from-specs.md))?
 Agent work gets two agent reviews, a spec review and a code review, each in a fresh context, as [Implementing a `specified` doc](../agents/working-from-specs.md#implementing-a-specified-doc) describes.
 The maintainer's review comes after them.
 Nothing is committed before all of them.
 The spec review and the maintainer's review also read the project's [review checklist](review-checklist.md) of steps no tool can detect.
-A change that alters behavior is also checked live — the changed command or endpoint is run and its output inspected — not only through its tests.
+A change that alters behavior is checked through its tests and also live: the changed command or endpoint is run, and its output is inspected.
 
 Pushing goes straight to `origin`, because there is no separate push gate.
 
 ## CI (after push)
 
+> **Not built yet.**
 > **Milestone:** `later`
 
-CI (continuous integration) re-runs the `prek` hooks and the tests on every push, as the backstop for anything committed without them.
+CI (continuous integration) reruns the `prek` hooks and the tests on every push, as the backstop for anything committed without them.
 The CI system is the project's own choice, recorded in an ADR.
 
 A new project has no CI, and usually adds it later.
-Until then, a person or an agent runs the [full checks](../guides/contributor-setup.md#full-checks) by hand before a branch is merged and before a release.
+Until then, the [full checks](../guides/contributor-setup.md#full-checks) are run by hand.
 
 ## See also
 

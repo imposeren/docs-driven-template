@@ -29,7 +29,8 @@ Repo: {{ repo_url }}.{% endif %}
 
 ## Hard rules
 
-`docs/agents/index.md#hard-rules` owns the rules on docs, decisions and commits.
+`docs/agents/index.md#hard-rules` holds the full form of the rules on specs, deleting docs, `status`, technical decisions and committing.
+The rules on front matter, links and reviews name the doc that owns them.
 The short form here is what every session needs at once.
 
 01. Docs before (or with) code, and code must not contradict an `implemented` doc.
@@ -40,11 +41,12 @@ The short form here is what every session needs at once.
     No TODOs, change requests or bug reports in docs.
 04. Keep `status` honest: `specified` = to do, `changed` = to do over an older form, `implemented` = true in the code.
     A partly built doc lists several and gives the sections that differ status notes (`docs/meta/lifecycle.md#partly-built-docs`).
-05. A technical choice not covered by an ADR (architecture decision record, in `docs/architecture/decisions/`) → write a `decision: proposed` ADR and ask.
-06. Every doc has front matter (`title, summary, layer, status, components, tags, related`, but scenario docs and glossaries have no build status: `docs/meta/lifecycle.md#docs-without-a-build-status`).
+05. A technical choice not covered by an ADR (architecture decision record, in `docs/architecture/decisions/`) → write an ADR with `status: proposed` and ask.
+06. Every doc has front matter (`title, summary, layer, status, components, tags, related`), as `docs/meta/front-matter.md` says.
+    Scenario docs and glossaries have no build status (`docs/meta/lifecycle.md#docs-without-a-build-status`).
     Components come from `docs/architecture/components.md`.
 07. Body links are relative to the file, and front-matter paths are relative to `docs/`.
-    All links must resolve.
+    All links must resolve (`docs/meta/linking.md`).
 08. Don't commit unless asked.
     Each commit becomes a permanent doc version, so subjects for doc changes describe the spec change (`spec: …`).
 09. Before handing code over for review or proposing a commit, run the commit hooks (`prek run` on the staged change) and the tests, get it reviewed in a fresh context against the docs it implements and the triggered items of `docs/architecture/review-checklist.md`, and its code reviewed separately, and check behavior changes live (`docs/agents/working-from-specs.md#implementing-a-specified-doc`, "Review before a commit").
@@ -56,9 +58,9 @@ The short form here is what every session needs at once.
 ## Design and planning (superpowers skills)
 
 Design → specs → plan, as in `docs/agents/working-from-specs.md#designing-before-specifying`, which overrides the skills' defaults.
-An idea goes to a draft doc only when the user asks, and an agent may propose it (`docs/agents/working-from-specs.md#sharing-a-draft-or-an-idea`); design notes and plans stay in `notes/<topic>/`.
+An idea goes to a draft doc only when the user asks, and an agent may propose it (`docs/agents/working-from-specs.md#sharing-a-draft-or-an-idea`).
 A plan for work that touches two or more docs in one layer, or sections of a partly built doc starts with a task brief from the `task-collector` agent (`docs/agents/working-from-specs.md#preparing-a-task-brief`).
-Design notes and plans go to `notes/<topic>/design.md` and `plan.md` on the work branch (`docs/meta/structure.md#outside-docs`), never `docs/superpowers/`.
+Design notes and plans go to the branch's `notes/<topic>/` folder (`docs/agents/working-from-specs.md#designing-before-specifying`), never `docs/superpowers/`.
 
 ## Commands (via docker compose; see docs/architecture/dev-environment.md)
 
@@ -69,11 +71,20 @@ docker compose run --rm docs list --status specified       # what's left to do
 docker compose run --rm docs list --status changed         # what's left to redo
 docker compose run --rm docs-build && docker compose up docs-serve   # site on http://127.0.0.1:8071
 ```
+{% if uses_coverage_check %}
+Coverage report: `{{ coverage_report }}`, written by a run of the full suite (`<the command of the full suite>`).
 
+Lines that need no test: none, so every line that the coverage check lists gets one.
+<Replace the sentence above with a list of one kind per item when some kinds of lines need no test in this project and otherwise delete only this line.>
+
+Summary of [Coverage of changed lines](docs/architecture/quality-gate.md#coverage-of-changed-lines) (open it only if you need a fact missing here): after a run of the full suite, run `uvx diff-cover=={{ diff_cover_version }} {{ coverage_report }} --compare-branch=main --include-untracked` from the repo root.
+It lists the changed lines that no test ran, only in files that the report contains.
+The output `No lines with coverage information in this diff.` means that the branch changes no measured line, or that the paths in the report are wrong.
+{% endif %}
 Status: <one line on what works today and what is specified but not built.>
 
 ## Agents and skills
 
-- The `spec-writer` agent writes the spec in every layer: behavior, scenarios, UI and architecture docs, `proposed` ADRs, external platform facts (no code).
+- The `spec-writer` agent writes the spec in every layer: behavior, scenarios, UI and architecture docs, `proposed` ADRs, and external platform facts (no code).
 - The `task-collector` agent writes the task brief that starts a plan: the docs to build, acceptance criteria, ADRs, open questions, proposed defaults and a reading list (docs only, no code).
 - `/new-doc` scaffolds a doc at the right mirrored path with valid front matter.

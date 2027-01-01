@@ -30,9 +30,9 @@ Agents should read this page fully, then only the deeper docs their task needs.
    A doc edited to describe new behavior becomes `changed`, or, when only some sections change, those sections get status notes ([meta/lifecycle.md](../meta/lifecycle.md#partly-built-docs)).
    Scenario docs and glossaries have no build status ([meta/lifecycle.md](../meta/lifecycle.md#docs-without-a-build-status)).
 5. **Don't silently make technical decisions.**
-   If a task requires a choice not covered by an existing ADR ([architecture decision record](../meta/glossary.md#adr)), write a `decision: proposed` ADR and ask.
+   If a task requires a choice not covered by an existing ADR ([architecture decision record](../meta/glossary.md#adr)), write an ADR with `status: proposed` and ask.
    Check [architecture/decisions/](../architecture/decisions/index.md) first.
-6. **Run the docs checks** after editing docs: `docker compose run --rm docs-check` ([architecture/docs-tooling.md](../architecture/docs-tooling.md)).
+6. **Run the docs checks** after editing docs: `docker compose run --rm docs-check` ([architecture/dev-environment.md](../architecture/dev-environment.md#services)).
 7. **Commit only when asked.**
    Every commit becomes a permanent doc version, so commit subjects for docs describe the spec change.
 
@@ -41,4 +41,4 @@ Agents should read this page fully, then only the deeper docs their task needs.
 - [Reading strategy for agents](reading-strategy.md) — How to find and read only the docs you need.
 - [Working from specs](working-from-specs.md) — Designing new work, building from specified docs, and writing specs and ADRs.
 - [Looking up code](code-lookup.md) — Looking up code through the project's language server, and the default server per language.
-- [Claude Code setup](claude-code-setup.md) — Setting up and using Claude Code in this repo: project files, skills, agents.
+- [Claude Code setup](claude-code-setup.md) — Setting up and using Claude Code in this repo: project files, skills and agents.

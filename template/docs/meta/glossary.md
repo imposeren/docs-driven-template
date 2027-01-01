@@ -17,14 +17,14 @@ Each glossary covers its own kind of term:
 - **Product terms** (what users see and talk about) — [behavior/glossary.md](../behavior/glossary.md).
 - **Technical terms and tools** — [architecture/glossary.md](../architecture/glossary.md).
 
-Rule: the **first use** of an abbreviation or project-specific term in a doc is either spelled out or linked to where the term is defined, its home or its glossary entry ([authoring.md](authoring.md#terms-and-abbreviations)).
+Rule: the **first use** of an abbreviation or project-specific term in a doc is either spelled out or linked to where the term is defined, which is its home or its glossary entry ([authoring.md](authoring.md#terms-and-abbreviations)).
 
 ## Terms
 
 ### ADR
 
 **Architecture decision record**: a short doc in `architecture/decisions/` that records *one* technical decision and its reasoning.
-See [lifecycle.md](lifecycle.md#adrs), and [structure.md](structure.md#adr-ids) for its ID, such as `BASE-0002`.
+See [lifecycle.md](lifecycle.md#adrs) for its statuses, and [structure.md](structure.md#adr-ids) for its ID, such as `BASE-0002`.
 
 ### Backlink
 
@@ -54,7 +54,7 @@ See [authoring.md](authoring.md#page-shape).
 
 ### Draft
 
-A doc that is not agreed: its `status` is `draft` or `parked-draft`.
+A doc whose `status` is `draft` or `parked-draft`: it is not agreed.
 An **active draft** has `status: draft`: work on it is under way.
 A **parked draft** has `status: parked-draft`: it is set aside, and no work on it is under way.
 See [lifecycle.md](lifecycle.md#drafts).

@@ -42,7 +42,7 @@ What each depth should contain:
 - **Depth 0** — what this layer covers overall, a map of its parts, and cross-cutting rules.
   Readable in a couple of minutes.
 - **Depth 1** — one part of the system: purpose, main concepts, boundaries, and links to its sub-parts.
-- **Depth 2+** — specifics: rules, edge cases, exact formats, detailed flows.
+- **Depth 2+** — specifics: rules, edge cases, exact formats and detailed flows.
 
 A reader should get a correct (if coarse) picture from any depth without reading deeper.
 Deeper agreed docs refine their parent and never contradict it.
@@ -88,7 +88,7 @@ architecture/orders/checkout.md   how it is implemented
 This lets humans and agents guess where the counterpart lives, and lets tooling flag missing counterparts.
 Not every part needs a doc in every layer — e.g. most infrastructure topics exist only in architecture.
 An architecture doc takes the mirrored path when its part implements that one capability.
-A part that serves several capabilities, or none directly, such as a job queue, is named after the part, and `related:` links it with the behavior docs whose rules it enforces, both ways, except to a draft ([lifecycle.md](lifecycle.md#links-to-a-draft)).
+The architecture doc of a part that serves several capabilities, or none directly, such as a job queue, is named after the part, and its `related` field links it with the behavior docs whose rules the part enforces, both ways, except to a draft ([lifecycle.md](lifecycle.md#links-to-a-draft)).
 A doc mirrors the path, never the headings: an architecture doc's sections come from [architecture-docs.md](architecture-docs.md), not from the behavior doc's outline.
 A part's path segments should come from the project's components (see [vocabulary.md](vocabulary.md)) where possible.
 
@@ -121,7 +121,9 @@ Every ADR has an ID `<PREFIX>-NNNN`, e.g. `BASE-0002`, used in its file name (`a
   `BASE` is the prefix of the template's own ADRs, which every project created from the template holds.
   A template option can bring ADRs under a prefix of its own, such as `PYRF` for the Pyrefly language server, and only projects that chose the option hold them.
 - **Number:** each prefix has its own gap-free sequence, starting at `0001`.
-  A number is never reused, not even after its ADR is superseded.
+  The number of an ADR that reached the default branch is never reused, not even after the ADR is superseded or rejected.
+  When two branches take the same number, the ADR that reaches the default branch first keeps it.
+  The other branch renumbers its ADR and fixes the links to it before it merges.
   A repo has one sequence for all its ADRs, whatever layer or part of the system they are about.
 - **Across repos:** IDs are unique across all repos that share the template, so a doc cites an ADR of another repo by its ID, linked to that ADR in its repo.
 - **In text:** cite an ADR by its ID ("BASE-0002"), not by "ADR 0002".
@@ -130,7 +132,7 @@ Every ADR has an ID `<PREFIX>-NNNN`, e.g. `BASE-0002`, used in its file name (`a
 
 `README.md` (humans) and `CLAUDE.md` (Claude Code) at the repo root are short entry points that link into `docs/`.
 From `v1.0.0` on, `CHANGELOG.md` is there too ([versioning.md](versioning.md#upgrading-between-releases)).
-Working notes of a branch (its design note, its plan) live in `notes/<topic>/`, where `<topic>` is the branch's name with every `/` replaced by `--` (`spec/login` → `spec--login`).
+Working notes of a branch (its design note, its decisions log, and its plan) live in `notes/<topic>/`, where `<topic>` is the branch's name with every `/` replaced by `--` (`spec/login` → `spec--login`).
 They are committed on that branch only and never reach the default branch.
 They are not part of the spec and do not follow these rules.
 Outside the docs written from an approved design ([Designing before specifying](../agents/working-from-specs.md#designing-before-specifying)), what a note describes becomes a [draft doc](lifecycle.md#drafts) only when the user asks for it.

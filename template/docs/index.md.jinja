@@ -22,7 +22,7 @@ Where docs and code disagree, the docs say what the code should become (see [lif
 Documentation is organized in parallel **layers**.
 Each one describes the same system from a different angle, and each has its own overview (`index.md`) with deeper docs below it.
 
-- [Documentation method](meta/index.md) — How documentation itself works: structure, front matter, linking, versioning.
+- [Documentation method](meta/index.md) — How documentation itself works: structure, front matter, linking and versioning.
 - [Behavior](behavior/index.md) — What the system does and why, in plain non-technical language.
 - [User scenarios](scenarios/index.md) — Concrete user scenarios in Given / When / Then form.
 - [Architecture](architecture/index.md) — Technical design, infrastructure, and recorded decisions ([ADRs](meta/glossary.md#adr) — architecture decision records).
@@ -39,5 +39,5 @@ Each one describes the same system from a different angle, and each has its own 
 - **Doing a specific task (setup, migration, release…):** [guides/](guides/index.md).
 - **Writing or changing docs:** [meta/](meta/index.md).
 - **Unfamiliar term?**
-  See the glossaries: [docs](meta/glossary.md), [product](behavior/glossary.md), [technical](architecture/glossary.md).
-- **AI agent:** [agents/](agents/index.md) — and read only as deep as your task needs.
+  See the glossaries: [docs](meta/glossary.md), [product](behavior/glossary.md), and [technical](architecture/glossary.md).
+- **AI agent:** start at [agents/](agents/index.md), and read only as deep as your task needs.

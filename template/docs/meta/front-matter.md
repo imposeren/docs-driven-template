@@ -39,24 +39,23 @@ code: [my_project.orders.checkout]
 | `title` | yes | Human title. Usually also the text of the doc's title ([authoring.md](authoring.md#page-shape)). |
 | `summary` | yes | **One sentence** with the doc's general idea, for indexes and listings. Agents use it to decide whether to open the doc. See the field details below the table. |
 | `layer` | yes | `root`, `meta`, `behavior`, `scenarios`, `architecture`, `ui`, `guides`, `agents`, `reference`. Must match the directory. |
-| `status` | yes, except in a [doc without a build status](lifecycle.md#docs-without-a-build-status) | Lifecycle state, see [lifecycle.md](lifecycle.md): one value, or a list for a partly built doc (see below the table). |
+| `status` | yes, except in a [doc without a build status](lifecycle.md#docs-without-a-build-status) | Lifecycle state, see [lifecycle.md](lifecycle.md): one value, or a list for a partly built doc (see below the table). ADRs ([architecture decision records](glossary.md#adr)) have [statuses of their own](lifecycle.md#adrs). |
 | `components` | yes (may be `[]`) | Parts of the system this doc is about. Values from the project's component list (see [vocabulary.md](vocabulary.md)). |
 | `tags` | yes (may be `[]`) | Free keywords for search and tag indexes. Lowercase, `-`-separated. |
 | `related` | yes (may be `[]`, except in a current, `draft` or `parked-draft` scenario doc: [lifecycle.md](lifecycle.md#scenario-docs)) | Sideways / cross-layer links: paths **relative to `docs/`**. Parent and children are implied by directories and are not listed. See [linking.md](linking.md). For a scenario doc, see below the table. |
-| `milestone` | no | The roadmap milestone of this doc's target state (*when*), from the project's roadmap: one value. See the field details below the table. Not used in a [doc without a build status](lifecycle.md#docs-without-a-build-status). |
-| `priority` | no | How important the doc's target state is **within its milestone**: `must`, `should` or `could` (see below the table). Not used in a [doc without a build status](lifecycle.md#docs-without-a-build-status). |
+| `milestone` | no | The roadmap milestone of this doc's target state (*when*): one value (see below the table). Not used in a [doc without a build status](lifecycle.md#docs-without-a-build-status) or in a [`rejected` or `superseded` ADR](lifecycle.md#adrs). |
+| `priority` | no | How important the doc's target state is **within its milestone**: `must`, `should` or `could` (see below the table). Not used in a [doc without a build status](lifecycle.md#docs-without-a-build-status) or in a [`rejected` or `superseded` ADR](lifecycle.md#adrs). |
 | `code` | no | Dotted code paths (modules, classes, functions) this doc describes. Creates links to code reference pages and "described in" backlinks on them. |
 | `redirect_kind` | when `status: redirect` | What happened to the doc: one of the values in [versioning.md](versioning.md#deleting-and-renaming). |
 | `redirect_to` | when `status: redirect`, except `removed` | Path (relative to `docs/`) of the doc with the content now (or, for `replaced`, of the doc describing the replacement). For `split`, a list of paths. |
 | `reason` | when `status: redirect` | One sentence on why, shown on the redirect page. |
-| `decision` | ADRs ([architecture decision records](glossary.md#adr)) only | `proposed`, `accepted`, `superseded`. See [lifecycle.md](lifecycle.md#adrs). |
-| `superseded_by` | ADRs with `decision: superseded` | Path of the superseding ADR. |
-| `date` | ADRs only | `YYYY-MM-DD` of the decision. |
+| `superseded_by` | ADRs with `status: superseded` | Path of the superseding ADR. |
+| `date` | ADRs only | `YYYY-MM-DD` of the decision. In an ADR with `status: rejected`, the day it was turned down or dropped. |
 
 Field details:
 
 - `summary`: what the doc is for, as its general idea, at a level general enough that a later addition inside the doc's scope fits without an edit.
-  - It may name a few topics when the general idea alone does not tell the doc apart from its neighbours, after the general idea and never as a list of the doc's sections.
+  - When the general idea alone does not tell the doc apart from its neighbors, it may name a few topics after the general idea, but never as a list of the doc's sections.
   - It does not say how the doc's subject works: no rules, cases, steps, conditions or values.
   - When an edit adds content that the summary no longer covers, the summary is rewritten one level more general, so that it covers the old content and the new, and does not gain a clause for the new topic.
   - It stays short, about 200 characters at most.

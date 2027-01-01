@@ -29,7 +29,7 @@ Docs list the components they are about in the `components` front-matter field, 
 
 ## Tags
 
-Tags are free-form keywords (lowercase, `-`-separated) for search and tag indexes.
+Tags are free-form keywords (lowercase, with words separated by `-`) for search and tag indexes.
 Prefer these conventional tags where they fit:
 
 | Tag | Use for |

@@ -3,7 +3,6 @@ title: "BASE-0005: Semantic versions tied to public-interface compatibility, def
 summary: Releases get semantic versions tied to the compatibility of the project's public interface, defined only by Git tags.
 layer: architecture
 status: specified
-decision: accepted
 date: 2026-11-16
 components: [deploy]
 tags: [adr, versioning, releases, semver]
@@ -27,7 +26,7 @@ Package managers can bump a version in a project file but do not choose a scheme
    It is meaningful when something depends on you, but someone has to judge compatibility at each release.
 2. **CalVer** (`v2026.11.0`): by release date.
    It is simple for continuously deployed apps, but says nothing about compatibility.
-3. **No versions**, commit ids only: releases and rollbacks have no names.
+3. **No versions**, commit IDs only: releases and rollbacks have no names.
 
 **Source of truth**
 

@@ -43,7 +43,7 @@ code: []
 
 ## Concurrency and failure
 
-<Only what spans several things or flows: transactions, the lock order, leases, timeouts, recovery.>
+<Only what spans several things or flows: transactions, the lock order, leases, timeouts and recovery.>
 
 ## Settings and limits
 
@@ -63,7 +63,7 @@ code: []
 
 ## Interfaces
 
-<Through which calls, events or files it offers and uses that.>
+<Through which calls, events or files it offers what it offers, and uses what it relies on.>
 
 ## Operational notes
 

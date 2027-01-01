@@ -5,7 +5,6 @@ layer: architecture
 status: implemented
 milestone: foundation
 priority: must
-decision: accepted
 date: 2026-11-16
 components: [docs-system]
 tags: [adr, docs, tooling, versioning]
@@ -26,7 +25,7 @@ Several projects follow the same method, in different languages, and each should
 1. **A general doc generator** (MkDocs, Sphinx, with multi-version plugins) — polished, but versions are whole-site snapshots per branch or tag: no per-doc history, no version-aware links, and the method's checks would still have to be written.
 2. **A copy of the tool inside each project** — works offline and can be changed freely, but every fix and rule change has to be copied into every project, and the copies drift.
 3. **`docspecsite`, a separate tool in its own repo, pinned per project** — one implementation of the rules, and no package or container registry is needed.
-   Projects pin a Git tag and use the tool through a `prek` hook (checks) and Docker Compose services built from its repo (list, build, serve).
+   Projects pin a Git tag and use the tool through a `prek` hook (checks) and Docker Compose services built from its repo (list, build and serve).
    But a change to a rule that the tool enforces has to be made in the template and in `docspecsite`, and each project has to raise its pin.
 
 ## Decision

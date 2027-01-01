@@ -17,9 +17,9 @@ What each doc layer keeps, as the method's `docs/meta/layers.md` says.
 
 **Tags:** core
 
-## `requirements-traced`: an architecture doc's Requirements fulfilled list matches the behavior it enforces
+## `requirements-traced`: an architecture doc's "Requirements fulfilled" list matches the behavior it enforces
 
-**Rule:** an architecture doc's "Requirements fulfilled" list has an entry for each section of the behavior and UI docs its `related:` field names whose rules the doc enforces, and the places each entry names enforce those rules as that section states them.
+**Rule:** an architecture doc's `related:` field names behavior and UI docs. The doc's "Requirements fulfilled" list has an entry for each section of those docs whose rules the doc enforces, and the places each entry names enforce those rules as that section states them.
 
 **Why:** a behavior change the architecture does not follow leaves the builder enforcing a rule that is gone, or missing one that is new.
 
@@ -29,13 +29,13 @@ What each doc layer keeps, as the method's `docs/meta/layers.md` says.
 
 **Tags:** core
 
-## `requirements-list-terse`: a Requirements fulfilled entry is a heading and its places
+## `requirements-list-terse`: a "Requirements fulfilled" entry is a heading and its places
 
 **Rule:** an entry of an architecture doc's "Requirements fulfilled" list links one behavior or UI section, with that section's heading as its link text, and names the places here that enforce it, as the template's `docs/meta/architecture-docs.md#requirements-fulfilled` says.
 
 **Why:** an entry that restates the rule or explains its mechanism copies the behavior doc and the sections here into the list, so the list grows as long as both and drifts from them.
 
-**How to check:** flag an entry whose link text is not the linked section's heading, such as a heading followed by a restated rule; an entry with a clause that says how the rule is enforced or what the rule says; two entries for the same behavior or UI section; in an `index.md`, an entry for a section that only one doc of the folder enforces. Not: a step or a case written after a place's link, such as "step 2".
+**How to check:** flag an entry whose link text is not the linked section's heading, such as a heading followed by a restated rule; an entry with a clause that says how the rule is enforced or what the rule says; two entries for the same behavior or UI section; or, in an `index.md`, an entry for a section that only one doc of the folder enforces. Not: a step or a case written after a place's link, such as "step 2".
 
 **Fix:** one entry per section, its heading as the link text, and its places listed.
 

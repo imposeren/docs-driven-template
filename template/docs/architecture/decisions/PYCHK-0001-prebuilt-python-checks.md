@@ -5,7 +5,6 @@ layer: architecture
 status: implemented
 milestone: foundation
 priority: should
-decision: accepted
 date: 2026-11-28
 components: [quality-gate]
 tags: [adr, quality, python, ruff, pyrefly, uv]
@@ -32,7 +31,7 @@ A commit in a project must not depend on the template repo being reachable, and 
    Everything else is rendered once.
    Later rule changes reach projects with a template update, but later Pyrefly, `uv` and hook changes do not.
 3. **Option 2 plus a Pyrefly base and hooks published from the template repo**: also carries hook and pin changes.
-   But every commit then depends on the template repo, it re-wraps hooks that the tools' own repos already publish, it adds a second pin next to the tool versions, and it does not suit projects that run their hooks on the host.
+   But every commit then depends on the template repo, it rewraps hooks that the tools' own repos already publish, it adds a second pin next to the tool versions, and it does not suit projects that run their hooks on the host.
    A Pyrefly base would share one line, and Pyrefly replaces lists from a base wholesale, so project paths could not build on it.
 
 ## Decision

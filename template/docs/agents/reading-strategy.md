@@ -20,7 +20,7 @@ Read **breadth-first, summaries first**, and go deeper only when the current doc
 
 1. **Locate.**
    If you were given a doc, start there.
-   Otherwise open the relevant layer's `index.md`, or list docs by a value such as their status: `docker compose run --rm docs list --status specified` ([architecture/docs-tooling.md](../architecture/docs-tooling.md)).
+   Otherwise open the relevant layer's `index.md`, or list docs by a value such as their status: `docker compose run --rm docs list --status specified` ([architecture/dev-environment.md](../architecture/dev-environment.md#services)).
    `--layer`, `--component` and `--tag` filter the same way.
    Without tooling, grep front matter: `grep -rl "components: \[.*<c>" docs/`.
 2. **Read the summary.**
@@ -28,9 +28,9 @@ Read **breadth-first, summaries first**, and go deeper only when the current doc
    When a doc relies on terms, parts or rules it does not explain, read the index docs above it, nearest first, and stop once the context is clear.
    A doc does not repeat what its parents say ([meta/architecture-docs.md](../meta/architecture-docs.md#where-a-piece-goes)).
 3. **Go across before going deep.**
-   The same part lives at the same path in other layers ([mirrored paths](../meta/structure.md#mirrored-paths)): behavior says *what*, scenarios say *exactly what*, UI says *what it looks like*, architecture says *how*, guides say *how to operate it*.
+   The same part lives at the same path in other layers ([mirrored paths](../meta/structure.md#mirrored-paths)): behavior says *what*, scenarios say *exactly what*, UI says *what it looks like*, architecture says *how*, and guides say *how to operate it*.
    Follow `related:` links.
-4. **Go deep only for specifics** — exact rules, formats, edge cases.
+4. **Go deep only for specifics** — exact rules, formats and edge cases.
 5. **Check decisions** in [architecture/decisions/](../architecture/decisions/index.md) before proposing technical approaches.
 
 ## History and diffs: use git, not the site
@@ -42,7 +42,7 @@ Read raw Markdown and use Git:
 - **What changed in each version**: `git log -p -- docs/<path>`.
 - **A doc as of a commit**: `git show <sha>:docs/<path>`.
 - **Changes between two versions**: `git diff <old> <new> -- docs/<path>`.
-- **Which docs link here (before changing or redirecting a doc)**: `docker compose run --rm docs backlinks docs/<path>`, or, without tooling, a grep for the file name.
+- **Which docs link here (before changing or redirecting a doc)**: `docker compose run --rm docs backlinks docs/<path>`, or, without tooling, a `grep` for the file name.
 
 ## Typical reading sets
 
@@ -55,6 +55,6 @@ Read raw Markdown and use Git:
 ## Don't
 
 - Don't load whole layers "for context".
-- Don't treat an **old version** page or a `draft`/`parked-draft`/`deprecated`/`redirect` doc as current spec.
+- Don't treat an **old version** page or a `draft`/`parked-draft`/`deprecated`/`redirect` doc as current spec, nor a `proposed`/`rejected`/`superseded` ADR.
   A draft shows what is being considered, not what to build ([meta/lifecycle.md](../meta/lifecycle.md#drafts)).
 - Don't infer requirements from code alone, because code may lag behind a `specified` or `changed` doc or section.

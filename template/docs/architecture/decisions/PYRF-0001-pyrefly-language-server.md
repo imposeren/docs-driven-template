@@ -5,7 +5,6 @@ layer: architecture
 status: implemented
 milestone: foundation
 priority: should
-decision: accepted
 date: 2026-11-19
 components: [agents]
 tags: [adr, agents, python, language-server]
@@ -38,7 +37,7 @@ It is preferred to the community plugins because the template's maintainer also 
 
 ## Consequences
 
-- The type errors agents see after an edit are the project's own type check's.
+- The type errors that agents see after an edit are those of the project's own type check.
 - Contributors who work with agents need the pinned Pyrefly on their `PATH`.
   The setup is in [the setup guide](../../guides/contributor-setup.md#steps) and in [the plugin's README](https://github.com/imposeren/claude-pyrefly-lsp).
 - This ADR comes with the template's Pyrefly option: only projects that chose Pyrefly as their Python language server hold it.

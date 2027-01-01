@@ -17,6 +17,6 @@ The docs build renders each version as a reference page.
 
 In raw form, read the committed schema file directly.
 The project's architecture docs say where it lives.
-A `web-api:<operationId>` link refers to one endpoint by its operation id.
+A `web-api:<operationId>` link refers to one endpoint by its operation ID.
 
 No web API exists yet, so there is no schema or rendered page.

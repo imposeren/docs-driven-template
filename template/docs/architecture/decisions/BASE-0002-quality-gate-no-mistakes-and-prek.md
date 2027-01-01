@@ -1,11 +1,10 @@
 ---
 title: "BASE-0002: Quality gate — review before commit, prek on commit, CI after push"
-summary: Changes pass a review against their specs before commit, `prek` hooks on commit and, once the project adds it, CI after the push, with no push gate.
+summary: Changes are reviewed against their specs before they are committed, and automatic checks back the review up, with no push gate.
 layer: architecture
 status: specified
 milestone: later
 priority: must
-decision: accepted
 date: 2026-11-16
 components: [quality-gate]
 tags: [adr, quality, agents]
@@ -32,10 +31,12 @@ We need (a) fast deterministic checks — especially the docs checks for front m
 ## Decision
 
 `prek` (2) for commit-time hooks, and review before commit (5).
-CI re-runs `prek` as the backstop.
+`prek` runs the same hooks as `pre-commit`, faster and from a single binary.
+The review before commit judges a change against its spec before the code reaches the shared remote, which CI-only review cannot do.
+CI reruns `prek` as the backstop.
 `no-mistakes` (4) was set up and tried on a throwaway branch, then dropped:
 
-- Every change is already reviewed against its specs before it is committed, so its review, test and docs stages repeated checks that had already run.
+- Every change is already reviewed against its specs before it is committed, so the review, test and docs stages of `no-mistakes` repeated checks that had already run.
 - What it added beyond that — checking a change live, and running in a clean worktree — is done without it: live checks are part of review, and agents use a Git worktree or a fresh-context reviewer.
 - It cost a background daemon, Git 2.40+, workarounds for its handling of `CLAUDE_CONFIG_DIR`, and a script to get past its guard against rewritten history (amend, squash).
 - It is not enforced anyway: pushing straight to `origin` skips it, so CI stays the real backstop.
@@ -45,6 +46,6 @@ Design: [quality-gate.md](../quality-gate.md).
 ## Consequences
 
 - Contributors install one host tool for the gate (`prek`).
-- A new project has no CI and usually adds it later, so until then nothing re-runs the hooks and the tests unless someone runs them by hand ([quality-gate.md](../quality-gate.md#ci-after-push)).
+- A new project has no CI and usually adds it later, so until then nothing reruns the hooks and the tests unless someone runs them by hand ([quality-gate.md](../quality-gate.md#ci-after-push)).
 - Review is a step of the workflow, not a mechanism: nothing technical stops an unreviewed push, and CI catches only what `prek` and the tests check.
 - If agents later push without the maintainer reviewing each change, a push gate is reconsidered through a new ADR.

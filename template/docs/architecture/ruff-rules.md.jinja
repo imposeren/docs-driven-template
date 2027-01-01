@@ -26,7 +26,7 @@ Its rules come from a base the template owns, which the project's own settings e
 
 - Changes to the base and to this doc arrive together with `copier update` (Copier's command that brings a project up to a newer template release).
   The project fixes new findings in a commit of its own.
-- The base's name and place are fixed: the `extend` line names it, and its tests pattern is matched from the directory it sits in.
+- The base's name and place are fixed: the `extend` line names it, and its pattern for the tests is matched from the directory it sits in.
 - The base sets a Ruff version floor, `required-version = ">={{ ruff_version }}"`, so an older Ruff stops at once with a version message instead of failing on rule names it does not know.
   It is the one base setting a project cannot override.
   After an update raises it, Ruff stops until the project raises its two Ruff pins: the dev dependency in `pyproject.toml` and the hook's `rev` in `.pre-commit-config.yaml`.
@@ -61,7 +61,7 @@ The rule sets below are listed even where the default set already has some of th
   A deliberate import inside a function is for an optional dependency and carries a `# noqa: PLC0415` with its reason.
 - `ERA001`: no commented-out code.
 - `TD003`: a `TODO` comment links to an issue.
-- `C901`, `PLR0912`, `PLR0915`: size limits per function, at Ruff's defaults: McCabe complexity at most 10, at most 12 branches, at most 50 statements.
+- `C901`, `PLR0912`, `PLR0915`: size limits per function, at Ruff's defaults: McCabe complexity at most 10, at most 12 branches, and at most 50 statements.
   A function kept over a limit carries a `# noqa: <code>` with its reason.
 - `RUF006`: a started `asyncio` task is kept in a variable or a collection, since the event loop does not keep it alive.
 - `ASYNC212`, `ASYNC240`, `ASYNC250`: no blocking `httpx` call, no blocking call of `os.path` or `pathlib.Path` and no `input()` in an `async` function.

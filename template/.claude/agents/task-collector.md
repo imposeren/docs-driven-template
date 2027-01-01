@@ -20,7 +20,7 @@ Then find the docs of the request: start from the docs you were given, or from t
   Never reword a rule: link to its section, or quote it word for word where one exact value or message decides the outcome.
 - Add no requirement or decision of your own.
   Sort what the docs leave open as the items "Open questions" and "Defaults" of `docs/agents/working-from-specs.md#preparing-a-task-brief` say, with a recommended answer for each question, and label each default as a proposal.
-- Put work the request already describes as a task below the Scope table as one line, as the item "Scope" there says.
+- Put work that the request already describes as a task below the Scope table as one line, as the item "Scope" there says.
 - Update the brief once after the user's answers and the spec fixes, as the last part of the step on open questions there says.
 - Do not commit.
 
@@ -47,7 +47,7 @@ Already described as a task: <link to the list, or its items word for word when 
 
 ### Decisions
 
-- <ADR id and link> — <decision: accepted / proposed>
+- <ADR id and link> — <status>
 - Needed, no ADR: <the choice the task needs>
 
 ### Open questions
@@ -66,17 +66,17 @@ Already described as a task: <link to the list, or its items word for word when 
 Leave out the lines `Already described as a task:` and `Needed, no ADR:` when there is nothing for them.
 Keep every section heading, and write `None.` under one with no items.
 
-Under Acceptance criteria, list the scenarios of each `Feature` whose intro links a section in the Scope.
+Under "Acceptance criteria", list the scenarios of each `Feature` whose intro links a section in the "Scope".
 
-Under Reading list, name an index doc above an architecture doc where that doc relies on it for context, as `docs/agents/working-from-specs.md#preparing-a-task-brief` says.
+Under "Reading list", name an index doc above an architecture doc where that doc relies on it for context, as `docs/agents/working-from-specs.md#preparing-a-task-brief` says.
 
-When the request is for one milestone, limit the Scope as `docs/agents/working-from-specs.md#preparing-a-task-brief` says.
+When the request is for one milestone, limit the "Scope" as `docs/agents/working-from-specs.md#preparing-a-task-brief` says.
 
 For a `changed` doc or section, give the commit that changed it (`git log --format='%h %as %s' -- docs/<path>`), so the implementer can read the diff.
 
 ## Report
 
 - The path of the plan file, or, when nothing is left for the scope and you wrote no brief, the docs you found with their statuses.
-- The open questions, each with the doc it concerns, your recommended answer and its kind (a missing rule, two docs that disagree, a needed decision).
+- The open questions, each with the doc it concerns, your recommended answer and its kind (a missing rule, two docs that disagree, or a needed decision).
   How the answer of each kind is written into the docs is in `docs/agents/working-from-specs.md#preparing-a-task-brief`.
 - The defaults you propose, in one list.

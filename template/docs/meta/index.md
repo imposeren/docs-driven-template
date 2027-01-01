@@ -33,7 +33,7 @@ This project's tooling choices live in [architecture/docs-tooling.md](../archite
 6. **A commit is a version** (in the project's version control, usually Git).
    Edit freely, commit deliberately → [versioning.md](versioning.md).
 7. **A doc may be deleted or renamed**, with the reason in the commit message, or kept as a redirect doc → [versioning.md](versioning.md#deleting-and-renaming).
-8. **Docs describe the target state**, not changes or bugs, and `status` tracks how far the code has caught up → [lifecycle.md](lifecycle.md).
+8. **Docs describe the target state**, not changes or bugs, and the `status` field tracks how far the code has caught up → [lifecycle.md](lifecycle.md).
 9. **Brief first.**
    A reader (human or agent) should be able to stop after the document brief, the first paragraph → [authoring.md](authoring.md).
 
@@ -53,5 +53,5 @@ This project's tooling choices live in [architecture/docs-tooling.md](../archite
 
 ## Forking only this layer
 
-If you copy this layer into another project: keep or edit the rules above, replace [vocabulary.md](vocabulary.md), and record your tooling choice in your own architecture layer.
+If you copy this layer into another project, keep or edit the rules above, replace [vocabulary.md](vocabulary.md), and record your tooling choice in your own architecture layer.
 The requirements for the tooling are part of [docspecsite's docs](https://github.com/imposeren/docspecsite/blob/main/docs/behavior/index.md), so check them against your own constraints.

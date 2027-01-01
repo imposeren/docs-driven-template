@@ -5,7 +5,6 @@ layer: architecture
 status: implemented
 milestone: foundation
 priority: must
-decision: accepted
 date: 2026-11-19
 components: [docs-system]
 tags: [adr, template, copier]
@@ -38,7 +37,7 @@ Updates from the template are useful but optional: a project may take the templa
    But files that the project owns get no template changes, and an update can leave conflicts to resolve.
 3. **Cookiecutter, with `cruft` for updates**: popular, but it creates new directories from one template only.
    `cruft` adds updates and has not had a release since December 2024.
-4. **Yeoman**: needs Node and has no updates.
+4. **Yeoman**: needs Node.js and has no updates.
 
 ## Decision
 
@@ -51,7 +50,8 @@ Updates from the template are useful but optional: a project may take the templa
   Either way, the project reviews the result before committing it.
 - Files a project owns after it is created are written only when they don't exist yet, so an update never overwrites the project's content.
   They also don't receive template changes, which the project adds by hand.
-  These files are its `CLAUDE.md`, README, Docker Compose and `prek` config, layer index pages, components, glossaries, roadmap, decisions index, contributor guide, and the architecture docs it extends with its own tools: dev environment, quality gate, and versioning.
+  These are the files that a project fills with its own content.
+  The template's README lists them under "Update a project".
 
 ## Consequences
 
